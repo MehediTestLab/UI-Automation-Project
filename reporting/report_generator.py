@@ -1,0 +1,769 @@
+"""Shared Executive Light Colorful Graphical HTML Report Generator for UI Automation Tests.
+
+Used across all three Python UI testing frameworks:
+  - Playwright (Python + pytest-playwright)
+  - Selenium (Python + Pytest)
+  - Robot Framework (SeleniumLibrary)
+
+Produces a 100% offline, self-contained, print/PDF-ready HTML dashboard with
+semantic color coding, SVG Donut & gradient Bar Charts, per-website breakdown
+cards, interactive filters, natural TC-XX ordering, and expandable step details.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import re
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+from jinja2 import Template
+
+HTML_TEMPLATE = r"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ title }}</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --emerald: #10b981;
+      --emerald-dark: #047857;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --rose: #f43f5e;
+      --rose-dark: #be123c;
+      --rose-bg: #fff1f2;
+      --rose-border: #fecdd3;
+      --blue: #3b82f6;
+      --blue-dark: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+      --indigo: #6366f1;
+      --indigo-dark: #4338ca;
+      --indigo-bg: #eef2ff;
+      --indigo-border: #c7d2fe;
+      --teal: #14b8a6;
+      --teal-dark: #0f766e;
+      --teal-bg: #f0fdfa;
+      --teal-border: #99f6e4;
+      --amber: #f59e0b;
+      --amber-dark: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --violet: #8b5cf6;
+      --violet-dark: #6d28d9;
+      --violet-bg: #f5f3ff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 28px 20px 64px;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    .num { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.81rem; }
+    .container { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.025);
+    }
+
+    /* Executive Header */
+    .header-card { overflow: hidden; }
+    .header-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 52%, #0f172a 100%);
+      color: #ffffff;
+      padding: 26px 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #6ee7b7;
+      margin-bottom: 10px;
+    }
+    .header-pill.warn { color: #fda4af; }
+    .header-banner h1 { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; }
+    .header-sub {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+    .header-sub strong { color: #ffffff; font-weight: 600; }
+    .print-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #0f172a;
+      border: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .print-btn:hover { background: #eff6ff; transform: translateY(-1px); }
+    .meta-strip {
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      padding: 11px 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+    .meta-strip-left { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+
+    /* 5 KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 15px;
+    }
+    @media (max-width: 1024px) { .kpi-grid { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); } }
+    .kpi-card {
+      padding: 18px 20px;
+      border-top: 4px solid var(--blue);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kpi-card.emerald { border-top-color: var(--emerald); }
+    .kpi-card.rose { border-top-color: var(--rose); }
+    .kpi-card.indigo { border-top-color: var(--indigo); }
+    .kpi-card.teal { border-top-color: var(--teal); }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; }
+    .kpi-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .kpi-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--blue-bg); color: var(--blue-dark);
+    }
+    .kpi-card.emerald .kpi-icon { background: var(--emerald-bg); color: var(--emerald-dark); }
+    .kpi-card.rose .kpi-icon { background: var(--rose-bg); color: var(--rose-dark); }
+    .kpi-card.indigo .kpi-icon { background: var(--indigo-bg); color: var(--indigo-dark); }
+    .kpi-card.teal .kpi-icon { background: var(--teal-bg); color: var(--teal-dark); }
+    .kpi-value { font-size: 1.95rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text); line-height: 1.1; }
+    .kpi-card.emerald .kpi-value { color: var(--emerald-dark); }
+    .kpi-card.rose .kpi-value { color: var(--rose-dark); }
+    .kpi-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .mini-pill {
+      padding: 2px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
+      background: var(--blue-bg); color: var(--blue-dark);
+    }
+    .kpi-card.emerald .mini-pill { background: var(--emerald-bg); color: var(--emerald-dark); }
+    .kpi-card.rose .mini-pill { background: var(--rose-bg); color: var(--rose-dark); }
+    .kpi-card.indigo .mini-pill { background: var(--indigo-bg); color: var(--indigo-dark); }
+    .kpi-card.teal .mini-pill { background: var(--teal-bg); color: var(--teal-dark); }
+    .kpi-hint { font-size: 0.72rem; color: var(--muted); }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 880px) { .charts-grid { grid-template-columns: 1fr; } }
+    .panel { padding: 22px 24px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 16px; }
+    .panel h2 { font-size: 1.02rem; font-weight: 700; color: var(--text); }
+    .panel-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .tag-pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+      background: var(--indigo-bg); color: var(--indigo-dark); white-space: nowrap;
+    }
+    .donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 4px; }
+    .legend { display: flex; gap: 16px; font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); }
+    .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    /* Colorful Bar Chart */
+    .bar-list { display: flex; flex-direction: column; gap: 15px; padding-top: 4px; }
+    .bar-row { display: grid; grid-template-columns: 235px 1fr 88px; align-items: center; gap: 12px; font-size: 0.84rem; }
+    @media (max-width: 620px) { .bar-row { grid-template-columns: 1fr; gap: 5px; } }
+    .bar-label {
+      display: flex; align-items: center; gap: 8px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      color: var(--text); font-weight: 600;
+    }
+    .bar-tc {
+      font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+      background: var(--surface-soft); color: var(--indigo-dark); border: 1px solid var(--border);
+    }
+    .bar-track {
+      background: #f1f5f9; border-radius: 999px; height: 15px; overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .bar-fill.pass-0 { background: linear-gradient(90deg, #3b82f6, #6366f1); }
+    .bar-fill.pass-1 { background: linear-gradient(90deg, #14b8a6, #10b981); }
+    .bar-fill.pass-2 { background: linear-gradient(90deg, #6366f1, #8b5cf6); }
+    .bar-fill.pass-3 { background: linear-gradient(90deg, #0ea5e9, #14b8a6); }
+    .bar-fill.fail { background: linear-gradient(90deg, #f59e0b, #f43f5e); }
+    .bar-val { text-align: right; color: var(--text-secondary); font-weight: 700; font-size: 0.82rem; }
+
+    /* Per-Website Cards */
+    .site-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .site-card {
+      padding: 20px 22px;
+      border-left: 4px solid var(--indigo);
+    }
+    .site-card.alt { border-left-color: var(--teal); }
+    .site-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .site-name { font-weight: 800; font-size: 1.02rem; color: var(--text); }
+    .site-url { font-size: 0.78rem; color: var(--muted); word-break: break-all; margin-bottom: 12px; }
+    .progress-track { height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #10b981, #14b8a6); border-radius: 999px; }
+    .site-stats { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-secondary); font-weight: 600; }
+
+    /* Toolbar & Filters */
+    .toolbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px;
+    }
+    .toolbar h2 { font-size: 1.15rem; font-weight: 800; color: var(--text); }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      background: #ffffff; color: var(--text-secondary); border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .filter-btn:hover { border-color: var(--indigo); color: var(--indigo-dark); background: var(--indigo-bg); }
+    .filter-btn.active { background: var(--indigo); color: #ffffff; border-color: var(--indigo); }
+
+    /* Test Case Cards */
+    .test-list { display: flex; flex-direction: column; gap: 16px; }
+    .test-card {
+      border-left: 5px solid var(--emerald);
+      overflow: hidden;
+    }
+    .test-card.failed { border-left-color: var(--rose); }
+    .test-summary {
+      padding: 16px 22px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; cursor: pointer; user-select: none; background: #ffffff;
+    }
+    .test-summary:hover { background: #f8fafc; }
+    .test-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .tc-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem; font-weight: 800; padding: 3px 9px; border-radius: 7px;
+      background: var(--indigo-bg); color: var(--indigo-dark); border: 1px solid var(--indigo-border);
+    }
+    .cat-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 7px;
+      background: var(--blue-bg); color: var(--blue-dark); border: 1px solid var(--blue-border);
+    }
+    .cat-NEGATIVE { background: var(--amber-bg); color: var(--amber-dark); border-color: var(--amber-border); }
+    .cat-DYNAMIC { background: var(--violet-bg); color: var(--violet-dark); border-color: #ddd6fe; }
+    .site-tag {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: var(--teal-bg); color: var(--teal-dark); border: 1px solid var(--teal-border);
+    }
+    .test-title { font-weight: 700; font-size: 0.98rem; color: var(--text); }
+    .test-right { display: flex; align-items: center; gap: 10px; }
+    .status-pill {
+      padding: 4px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.04em;
+    }
+    .status-pill.passed { background: var(--emerald-bg); color: var(--emerald-dark); border: 1px solid var(--emerald-border); }
+    .status-pill.failed { background: var(--rose-bg); color: var(--rose-dark); border: 1px solid var(--rose-border); }
+    .dur-pill {
+      font-size: 0.78rem; font-weight: 700; color: var(--text-secondary);
+      background: var(--surface-soft); padding: 4px 10px; border-radius: 999px;
+    }
+    .chevron { color: var(--muted); font-size: 0.82rem; transition: transform 0.2s; }
+    .test-card.open .chevron { transform: rotate(180deg); }
+
+    .test-details {
+      display: none;
+      padding: 18px 22px 22px;
+      border-top: 1px solid var(--border);
+      background: #fbfdff;
+    }
+    .test-card.open .test-details { display: block; }
+    .detail-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px; margin-bottom: 14px;
+    }
+    .info-box {
+      background: #ffffff; border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px 14px;
+    }
+    .info-box .lbl { font-size: 0.7rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+    .info-box .val { font-size: 0.86rem; color: var(--text); font-weight: 600; word-break: break-word; }
+
+    .callout-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px; margin-bottom: 14px;
+    }
+    .callout {
+      border-radius: 12px; padding: 12px 15px; font-size: 0.84rem; line-height: 1.5;
+    }
+    .callout.blue { background: var(--blue-bg); border: 1px solid var(--blue-border); color: #1e3a8a; }
+    .callout.teal { background: var(--teal-bg); border: 1px solid var(--teal-border); color: #134e4a; }
+    .callout-title { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+
+    .assertions-title { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 8px; }
+    .assertions { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px; margin-bottom: 16px; }
+    .assertions li {
+      font-size: 0.82rem; font-weight: 500; padding: 8px 12px; border-radius: 10px;
+      background: #ffffff; border: 1px solid var(--border);
+      display: flex; align-items: center; gap: 8px; color: var(--text-secondary);
+    }
+    .assertions li.ok { background: #f7fefb; border-color: #bbf7d0; }
+    .assertions li.bad { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-dark); }
+
+    .code-lbl { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 6px; }
+    pre {
+      background: #0f172a; border: 1px solid #1e293b; border-radius: 12px;
+      padding: 13px 15px; overflow-x: auto; font-size: 0.77rem; color: #e2e8f0;
+      max-height: 270px; overflow-y: auto; line-height: 1.5;
+    }
+    .error-box {
+      background: var(--rose-bg); border: 1px solid var(--rose-border);
+      color: var(--rose-dark); border-radius: 12px; padding: 13px 15px; margin-top: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem;
+      white-space: pre-wrap;
+    }
+
+    .footer {
+      padding: 16px 22px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      font-size: 0.78rem; color: var(--muted); background: #f8fafc;
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #ffffff !important; padding: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .no-print { display: none !important; }
+      .card { box-shadow: none !important; break-inside: avoid; page-break-inside: avoid; }
+      .test-details { display: block !important; }
+      .kpi-grid { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 8px !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Executive Header -->
+    <header class="card header-card">
+      <div class="header-banner">
+        <div>
+          <div class="header-pill {% if failed > 0 %}warn{% endif %}">
+            <span>{% if failed == 0 %}&#10004; All UI Checks Passing{% else %}&#9888; Attention Needed ({{ failed }} Failed){% endif %}</span>
+            <span>&middot;</span>
+            <span>{{ framework }}</span>
+          </div>
+          <h1>{{ title }}</h1>
+          <div class="header-sub">
+            <span>Target Websites: <strong>SauceDemo</strong> &amp; <strong>The Internet</strong></span>
+            <span>Total Suite Time: <strong class="num">{{ total_duration_s }} s</strong></span>
+            <span>Pass Rate: <strong class="num">{{ pass_rate }}%</strong></span>
+          </div>
+        </div>
+        <button type="button" class="print-btn no-print" onclick="window.print()">
+          <span>&#128424; Print / Save as PDF</span>
+        </button>
+      </div>
+      <div class="meta-strip">
+        <div class="meta-strip-left">
+          <span>
+            <span class="status-dot" style="background:{% if failed == 0 %}#10b981{% else %}#f43f5e{% endif %};"></span>
+            <strong>Execution Status:</strong> {{ passed }} of {{ total }} Passed
+          </span>
+          <span><strong>Execution Mode:</strong> Manual On-Demand Run</span>
+          <span><strong>Format:</strong> 100% Offline Self-Contained SVG Report</span>
+        </div>
+        <span class="num">Generated: {{ generated_at }}</span>
+      </div>
+    </header>
+
+    <!-- Top 5 Color-Accented KPI Cards -->
+    <section class="kpi-grid">
+      <div class="card kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Total Tests</span>
+          <span class="kpi-icon" aria-hidden="true">&#9776;</span>
+        </div>
+        <div class="kpi-value num">{{ total }}</div>
+        <div class="kpi-foot">
+          <span class="mini-pill">{{ sites | length }} Websites</span>
+          <span class="kpi-hint">2 per website</span>
+        </div>
+      </div>
+
+      <div class="card kpi-card emerald">
+        <div class="kpi-top">
+          <span class="kpi-label">Passed</span>
+          <span class="kpi-icon" aria-hidden="true">&#10004;</span>
+        </div>
+        <div class="kpi-value num">{{ passed }}</div>
+        <div class="kpi-foot">
+          <span class="mini-pill">Verified</span>
+          <span class="kpi-hint">All checks green</span>
+        </div>
+      </div>
+
+      <div class="card kpi-card rose">
+        <div class="kpi-top">
+          <span class="kpi-label">Failed</span>
+          <span class="kpi-icon" aria-hidden="true">&#10008;</span>
+        </div>
+        <div class="kpi-value num">{{ failed }}</div>
+        <div class="kpi-foot">
+          <span class="mini-pill">{% if failed == 0 %}Zero Defects{% else %}Action Needed{% endif %}</span>
+          <span class="kpi-hint">Error count</span>
+        </div>
+      </div>
+
+      <div class="card kpi-card indigo">
+        <div class="kpi-top">
+          <span class="kpi-label">Pass Rate</span>
+          <span class="kpi-icon" aria-hidden="true">&#9733;</span>
+        </div>
+        <div class="kpi-value num">{{ pass_rate }}%</div>
+        <div class="kpi-foot">
+          <span class="mini-pill">{{ passed }}/{{ total }} Suite</span>
+          <span class="kpi-hint">Reliability</span>
+        </div>
+      </div>
+
+      <div class="card kpi-card teal">
+        <div class="kpi-top">
+          <span class="kpi-label">Avg Duration</span>
+          <span class="kpi-icon" aria-hidden="true">&#9201;</span>
+        </div>
+        <div class="kpi-value num">{{ avg_duration_s }}<span style="font-size:0.95rem;font-weight:700;color:#64748b;"> s</span></div>
+        <div class="kpi-foot">
+          <span class="mini-pill">Total {{ total_duration_s }} s</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Charts Section -->
+    <section class="charts-grid">
+      <div class="card panel">
+        <div class="panel-head">
+          <div>
+            <h2>Pass / Fail Distribution</h2>
+            <div class="panel-sub">Overall UI verification health across all test cases</div>
+          </div>
+          <span class="tag-pill">{{ pass_rate }}%</span>
+        </div>
+        <div class="donut-wrap">
+          <svg width="196" height="196" viewBox="0 0 196 196" aria-label="Pass/Fail Donut Chart">
+            <circle cx="98" cy="98" r="72" fill="none" stroke="#ffe4e6" stroke-width="22" />
+            {% if failed > 0 %}
+            <circle cx="98" cy="98" r="72" fill="none" stroke="#f43f5e" stroke-width="22" />
+            {% endif %}
+            <circle cx="98" cy="98" r="72" fill="none" stroke="#10b981" stroke-width="22"
+              stroke-dasharray="{{ pass_arc }} {{ circumference }}"
+              transform="rotate(-90 98 98)"
+              stroke-linecap="butt" />
+            <text x="98" y="94" text-anchor="middle" fill="#0f172a" font-size="28" font-weight="800">{{ pass_rate }}%</text>
+            <text x="98" y="116" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700">{{ passed }}/{{ total }} PASSED</text>
+          </svg>
+          <div class="legend">
+            <span class="legend-item"><span class="dot" style="background:#10b981;"></span>Passed ({{ passed }})</span>
+            <span class="legend-item"><span class="dot" style="background:#f43f5e;"></span>Failed ({{ failed }})</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card panel">
+        <div class="panel-head">
+          <div>
+            <h2>UI Execution Time by Test Case</h2>
+            <div class="panel-sub">End-to-end browser execution duration measured per test case</div>
+          </div>
+          <span class="tag-pill">Lower is faster</span>
+        </div>
+        <div class="bar-list">
+          {% for tc in results %}
+          <div class="bar-row">
+            <div class="bar-label" title="{{ tc.test_id }}: {{ tc.name }}">
+              <span class="bar-tc">{{ tc.test_id }}</span>
+              <span>{{ tc.short_name }}</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill {% if tc.status == 'passed' %}pass-{{ loop.index0 % 4 }}{% else %}fail{% endif %}" style="width: {{ tc.bar_pct }}%;"></div>
+            </div>
+            <div class="bar-val num">{{ tc.duration_s }} s</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Per-Website Breakdown Cards -->
+    <section class="site-grid">
+      {% for site in sites %}
+      <div class="card site-card {% if loop.index0 % 2 == 1 %}alt{% endif %}">
+        <div class="site-card-head">
+          <span class="site-name">{{ site.name }}</span>
+          <span class="status-pill {% if site.failed == 0 %}passed{% else %}failed{% endif %}">
+            {{ site.passed }}/{{ site.total }} Passed
+          </span>
+        </div>
+        <div class="site-url mono">{{ site.base_url }}</div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width: {{ site.pass_rate }}%;"></div>
+        </div>
+        <div class="site-stats num">
+          <span>Pass rate: {{ site.pass_rate }}%</span>
+          <span>Avg duration: {{ site.avg_s }} s</span>
+        </div>
+      </div>
+      {% endfor %}
+    </section>
+
+    <!-- Filter Toolbar -->
+    <section class="toolbar">
+      <h2>Detailed UI Test Case Verification</h2>
+      <div class="filter-group no-print">
+        <button class="filter-btn active" onclick="filterTests('all', this)">All ({{ total }})</button>
+        <button class="filter-btn" onclick="filterTests('passed', this)">Passed ({{ passed }})</button>
+        <button class="filter-btn" onclick="filterTests('failed', this)">Failed ({{ failed }})</button>
+        {% for site in sites %}
+        <button class="filter-btn" onclick="filterTests('site:{{ site.name }}', this)">{{ site.name }}</button>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Expandable Test Case Cards -->
+    <section class="test-list" id="test-list">
+      {% for tc in results %}
+      <article class="card test-card {{ tc.status }} open" data-status="{{ tc.status }}" data-site="{{ tc.site_name }}">
+        <div class="test-summary" onclick="this.parentElement.classList.toggle('open')">
+          <div class="test-left">
+            <span class="tc-id">{{ tc.test_id }}</span>
+            <span class="cat-pill cat-{{ tc.category_class }}">{{ tc.category }}</span>
+            <span class="site-tag">{{ tc.site_name }}</span>
+            <span class="test-title">{{ tc.name }}</span>
+          </div>
+          <div class="test-right">
+            <span class="dur-pill num">{{ tc.duration_s }} s</span>
+            <span class="status-pill {{ tc.status }}">{{ tc.status | upper }}</span>
+            <span class="chevron no-print">&#9660;</span>
+          </div>
+        </div>
+
+        <div class="test-details">
+          <div class="detail-grid">
+            <div class="info-box">
+              <div class="lbl">Target Website</div>
+              <div class="val">{{ tc.site_name }}</div>
+            </div>
+            <div class="info-box">
+              <div class="lbl">Target URL</div>
+              <div class="val mono">{{ tc.url }}</div>
+            </div>
+            <div class="info-box">
+              <div class="lbl">Browser / Engine</div>
+              <div class="val mono">{{ tc.browser }}</div>
+            </div>
+            <div class="info-box">
+              <div class="lbl">Execution Time</div>
+              <div class="val mono num">{{ tc.duration_s }} s ({{ tc.duration_ms }} ms)</div>
+            </div>
+          </div>
+
+          <div class="callout-grid">
+            <div class="callout blue">
+              <div class="callout-title">What This Test Checks</div>
+              <div>{{ tc.description }}</div>
+            </div>
+            <div class="callout teal">
+              <div class="callout-title">Why It Matters</div>
+              <div>{{ tc.why_important }}</div>
+            </div>
+          </div>
+
+          {% if tc.assertions %}
+          <div class="assertions-title">Verified Assertions ({{ tc.assertions | length }})</div>
+          <ul class="assertions">
+            {% for a in tc.assertions %}
+            <li class="{% if a.passed %}ok{% else %}bad{% endif %}">
+              <span style="color: {% if a.passed %}#059669{% else %}#e11d48{% endif %}; font-weight:800;">
+                {% if a.passed %}&#10004;{% else %}&#10008;{% endif %}
+              </span>
+              <span>{{ a.label }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+
+          {% if tc.evidence_json %}
+          <div>
+            <div class="code-lbl">Captured UI State &amp; Evidence (JSON)</div>
+            <pre>{{ tc.evidence_json }}</pre>
+          </div>
+          {% endif %}
+
+          {% if tc.error_message %}
+          <div class="error-box"><strong>Error Details:</strong>&#10;{{ tc.error_message }}</div>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+
+    <footer class="card footer">
+      <span>Generated locally with <strong>{{ framework }}</strong> &bull; Free &amp; Open-Source UI Automation Suite</span>
+      <span class="num">Executive Light Dashboard &bull; Print / PDF Ready</span>
+    </footer>
+  </div>
+
+  <script>
+    function filterTests(filter, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.test-card').forEach(card => {
+        const st = card.getAttribute('data-status');
+        const site = card.getAttribute('data-site');
+        let show = true;
+        if (filter === 'passed' || filter === 'failed') show = (st === filter);
+        else if (filter.startsWith('site:')) show = (site === filter.slice(5));
+        card.style.display = show ? 'block' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
+"""
+
+
+def _pretty_json(obj: Any) -> str:
+    if obj is None:
+        return ""
+    try:
+        return json.dumps(obj, indent=2, ensure_ascii=False)
+    except Exception:
+        return str(obj)
+
+
+def _natural_key(item: dict[str, Any]) -> list[Any]:
+    text = str(item.get("test_id") or item.get("name") or "")
+    return [int(part) if part.isdigit() else part.lower() for part in re.split(r"(\d+)", text)]
+
+
+def generate_html_report(
+    results: list[dict[str, Any]],
+    output_path: Path,
+    framework: str,
+    title: str,
+) -> Path:
+    results = sorted(results, key=_natural_key)
+    total = len(results)
+    passed = sum(1 for r in results if r["status"] == "passed")
+    failed = total - passed
+    pass_rate = round((passed / total) * 100, 1) if total else 0.0
+    total_duration_ms = round(sum(float(r.get("duration_ms", 0)) for r in results), 1)
+    avg_duration_ms = round(total_duration_ms / total, 1) if total else 0.0
+    total_duration_s = round(total_duration_ms / 1000.0, 2)
+    avg_duration_s = round(avg_duration_ms / 1000.0, 2)
+    max_dur = max((float(r.get("duration_ms", 0)) for r in results), default=1.0) or 1.0
+
+    circumference = round(2 * math.pi * 72, 2)
+    pass_arc = round(circumference * (passed / total), 2) if total else 0.0
+
+    enriched = []
+    site_groups: dict[str, list[dict[str, Any]]] = {}
+    for r in results:
+        item = dict(r)
+        dur_ms = round(float(item.get("duration_ms", 0)), 1)
+        item["duration_ms"] = dur_ms
+        item["duration_s"] = round(dur_ms / 1000.0, 2)
+        item["bar_pct"] = max(8, round((dur_ms / max_dur) * 100, 1))
+        cat = str(item.get("category", "UI FLOW")).upper()
+        item["category"] = cat
+        if "NEG" in cat:
+            item["category_class"] = "NEGATIVE"
+        elif "DYN" in cat:
+            item["category_class"] = "DYNAMIC"
+        else:
+            item["category_class"] = "DEFAULT"
+        item["evidence_json"] = _pretty_json(item.get("evidence"))
+        enriched.append(item)
+        site_groups.setdefault(item["site_name"], []).append(item)
+
+    sites_summary = []
+    for site_name, items in site_groups.items():
+        s_total = len(items)
+        s_pass = sum(1 for x in items if x["status"] == "passed")
+        s_fail = s_total - s_pass
+        s_avg_s = round((sum(x["duration_ms"] for x in items) / s_total) / 1000.0, 2) if s_total else 0.0
+        sites_summary.append(
+            {
+                "name": site_name,
+                "base_url": items[0].get("base_url", ""),
+                "total": s_total,
+                "passed": s_pass,
+                "failed": s_fail,
+                "pass_rate": round((s_pass / s_total) * 100, 1) if s_total else 0.0,
+                "avg_s": s_avg_s,
+            }
+        )
+
+    rendered = Template(HTML_TEMPLATE).render(
+        title=title,
+        framework=framework,
+        generated_at=datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        total=total,
+        passed=passed,
+        failed=failed,
+        pass_rate=pass_rate,
+        total_duration_s=total_duration_s,
+        avg_duration_s=avg_duration_s,
+        circumference=circumference,
+        pass_arc=pass_arc,
+        results=enriched,
+        sites=sites_summary,
+    )
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(rendered, encoding="utf-8")
+    return output_path

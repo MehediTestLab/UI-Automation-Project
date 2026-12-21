@@ -1,0 +1,141 @@
+[
+  {
+    "test_id": "TC-01",
+    "name": "SauceDemo — Standard User Login & Add to Cart",
+    "short_name": "SauceDemo Login & Cart",
+    "site_name": "SauceDemo",
+    "base_url": "https://www.saucedemo.com/",
+    "url": "https://www.saucedemo.com/",
+    "category": "E-COMMERCE",
+    "browser": "Chrome Headless (Selenium 4 WebDriver)",
+    "duration_ms": 1315.2,
+    "description": "Logs in with standard_user, verifies navigation to the Products inventory page, adds 'Sauce Labs Backpack' to the shopping cart, and confirms the cart badge and item.",
+    "why_important": "Validates the core revenue-critical authentication and add-to-cart e-commerce journey.",
+    "assertions": [
+      {
+        "label": "Redirected to /inventory.html after login",
+        "passed": true
+      },
+      {
+        "label": "Inventory page heading equals 'Products'",
+        "passed": true
+      },
+      {
+        "label": "Shopping cart badge updates to '1'",
+        "passed": true
+      },
+      {
+        "label": "Cart page contains 'Sauce Labs Backpack'",
+        "passed": true
+      }
+    ],
+    "evidence": {
+      "final_url": "https://www.saucedemo.com/cart.html",
+      "inventory_heading": "Products",
+      "cart_badge": "1",
+      "cart_item_name": "Sauce Labs Backpack"
+    },
+    "status": "passed",
+    "error_message": ""
+  },
+  {
+    "test_id": "TC-02",
+    "name": "SauceDemo — Locked-Out User Login Rejection",
+    "short_name": "SauceDemo Locked User",
+    "site_name": "SauceDemo",
+    "base_url": "https://www.saucedemo.com/",
+    "url": "https://www.saucedemo.com/",
+    "category": "NEGATIVE",
+    "browser": "Chrome Headless (Selenium 4 WebDriver)",
+    "duration_ms": 486.6,
+    "description": "Attempts to authenticate with locked_out_user and confirms access is denied while displaying the expected account lock error message.",
+    "why_important": "Confirms access-control enforcement and clear user-facing error handling for suspended accounts.",
+    "assertions": [
+      {
+        "label": "User remains on login page URL",
+        "passed": true
+      },
+      {
+        "label": "Error banner is visible",
+        "passed": true
+      },
+      {
+        "label": "Error message explains user is locked out",
+        "passed": true
+      }
+    ],
+    "evidence": {
+      "current_url": "https://www.saucedemo.com/",
+      "error_banner_text": "Epic sadface: Sorry, this user has been locked out."
+    },
+    "status": "passed",
+    "error_message": ""
+  },
+  {
+    "test_id": "TC-03",
+    "name": "The Internet — Checkboxes State Toggle",
+    "short_name": "The Internet Checkboxes",
+    "site_name": "The Internet",
+    "base_url": "https://the-internet.herokuapp.com",
+    "url": "https://the-internet.herokuapp.com/checkboxes",
+    "category": "UI CONTROLS",
+    "browser": "Chrome Headless (Selenium 4 WebDriver)",
+    "duration_ms": 910.3,
+    "description": "Navigates to /checkboxes, verifies default states (unchecked, checked), toggles both controls, and confirms updated DOM states.",
+    "why_important": "Verifies interactive form input handling and reliable DOM state assertions.",
+    "assertions": [
+      {
+        "label": "Page heading equals 'Checkboxes'",
+        "passed": true
+      },
+      {
+        "label": "Initial state: Checkbox 1 unchecked, Checkbox 2 checked",
+        "passed": true
+      },
+      {
+        "label": "After toggle: Checkbox 1 checked, Checkbox 2 unchecked",
+        "passed": true
+      }
+    ],
+    "evidence": {
+      "heading": "Checkboxes",
+      "final_checkbox_1_checked": true,
+      "final_checkbox_2_checked": false
+    },
+    "status": "passed",
+    "error_message": ""
+  },
+  {
+    "test_id": "TC-04",
+    "name": "The Internet — Dynamic Loading Async Element",
+    "short_name": "The Internet Dynamic Load",
+    "site_name": "The Internet",
+    "base_url": "https://the-internet.herokuapp.com",
+    "url": "https://the-internet.herokuapp.com/dynamic_loading/2",
+    "category": "DYNAMIC UI",
+    "browser": "Chrome Headless (Selenium 4 WebDriver)",
+    "duration_ms": 6135.6,
+    "description": "Clicks Start on /dynamic_loading/2 and uses Selenium WebDriverWait to verify that the asynchronously rendered 'Hello World!' heading becomes visible.",
+    "why_important": "Demonstrates explicit wait synchronization for asynchronous UI rendering without brittle sleeps.",
+    "assertions": [
+      {
+        "label": "Dynamic Loading page heading verified",
+        "passed": true
+      },
+      {
+        "label": "Clicked 'Start' to trigger async rendering",
+        "passed": true
+      },
+      {
+        "label": "Rendered element #finish h4 equals 'Hello World!'",
+        "passed": true
+      }
+    ],
+    "evidence": {
+      "heading": "Dynamically Loaded Page Elements",
+      "rendered_text": "Hello World!"
+    },
+    "status": "passed",
+    "error_message": ""
+  }
+]

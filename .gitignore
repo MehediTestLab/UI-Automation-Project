@@ -1,0 +1,37 @@
+# Python virtual environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Playwright transient test artifacts
+test-results/
+playwright-report/
+
+# Secrets, credentials, and environment files (NEVER commit)
+.env
+.env.*
+*.pem
+*.key
+*secret*
+*credentials*
+*token*.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+
+# Local AI agent skill folders
+.agents/
+.claude/
+
+# Note: The reports/ folder is intentionally NOT ignored so HTML test reports
+# can be included in the repository when you choose to upload.
