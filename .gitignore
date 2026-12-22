@@ -8,9 +8,10 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 
-# Playwright transient test artifacts (root only; keep reports/playwright-report/)
+# Playwright & Robot transient test artifacts (root only; keep reports/playwright-report/)
 /test-results/
 /playwright-report/
+selenium-screenshot-*.png
 
 # Secrets, credentials, and environment files (NEVER commit)
 .env

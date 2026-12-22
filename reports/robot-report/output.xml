@@ -1,137 +1,163 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.5.1 (Python 3.11.9 on win32)" generated="2026-12-21T19:37:20.700320" rpa="false" schemaversion="5">
+<robot generator="Robot 7.5.1 (Python 3.11.9 on win32)" generated="2026-12-21T20:27:53.079718" rpa="false" schemaversion="5">
 <suite id="s1" name="Robot Tests" source="C:\WORKSPACE\QA Testing\Automation Test\tests\robot_tests">
 <suite id="s1-s1" name="Saucedemo" source="C:\WORKSPACE\QA Testing\Automation Test\tests\robot_tests\saucedemo.robot">
-<test id="s1-s1-t1" name="SauceDemo — Standard User Login &amp; Add to Cart" line="22">
-<kw name="Open Clean Headless Chrome" type="SETUP">
+<test id="s1-s1-t1" name="SauceDemo — Standard User Login &amp; Add to Cart (POM)" line="8">
+<kw name="Open Clean Headless Chrome" owner="saucedemo_page" type="SETUP">
 <kw name="Evaluate" owner="BuiltIn">
-<msg time="2026-12-21T19:37:21.963612" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000243310CD050&gt;</msg>
+<msg time="2026-12-21T20:27:53.704803" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000206FA1C3650&gt;</msg>
 <var>${options}</var>
 <arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
 <arg>sys</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="PASS" start="2026-12-21T19:37:21.951423" elapsed="0.012189"/>
+<status status="PASS" start="2026-12-21T20:27:53.699057" elapsed="0.005746"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--headless\=new</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-12-21T19:37:21.966916" elapsed="0.002082"/>
+<status status="PASS" start="2026-12-21T20:27:53.705351" elapsed="0.000606"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--window-size\=1440,900</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-12-21T19:37:21.968998" elapsed="0.002011"/>
+<status status="PASS" start="2026-12-21T20:27:53.705957" elapsed="0.000548"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--disable-gpu</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-12-21T19:37:21.971009" elapsed="0.002008"/>
+<status status="PASS" start="2026-12-21T20:27:53.706505" elapsed="0.000375"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--no-sandbox</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-12-21T19:37:21.973017" elapsed="0.002399"/>
+<status status="PASS" start="2026-12-21T20:27:53.706880" elapsed="0.001349"/>
 </kw>
 <kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:21.977424" level="INFO">Opening browser 'chrome' to base url 'https://www.saucedemo.com/'.</msg>
+<msg time="2026-12-21T20:27:53.708229" level="INFO">Opening browser 'chrome' to base url 'https://www.saucedemo.com/'.</msg>
 <arg>${url}</arg>
 <arg>chrome</arg>
 <arg>options=${options}</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2026-12-21T19:37:21.977424" elapsed="1.673487"/>
+<status status="PASS" start="2026-12-21T20:27:53.708229" elapsed="2.140573"/>
 </kw>
 <kw name="Set Selenium Timeout" owner="SeleniumLibrary">
-<arg>15s</arg>
+<arg>${timeout}</arg>
 <doc>Sets the timeout that is used by various keywords.</doc>
-<status status="PASS" start="2026-12-21T19:37:23.653089" elapsed="0.005721"/>
+<status status="PASS" start="2026-12-21T20:27:55.848802" elapsed="0.002774"/>
 </kw>
 <arg>${SAUCEDEMO_URL}</arg>
-<status status="PASS" start="2026-12-21T19:37:21.947725" elapsed="1.711085"/>
+<status status="PASS" start="2026-12-21T20:27:53.697901" elapsed="2.154085"/>
 </kw>
+<kw name="Login To SauceDemo" owner="saucedemo_page">
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>id:user-name</arg>
+<arg>${SD_USERNAME_INPUT}</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-21T19:37:23.658810" elapsed="0.052985"/>
+<status status="PASS" start="2026-12-21T20:27:55.852989" elapsed="0.020173"/>
 </kw>
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:23.711795" level="INFO">Typing text 'standard_user' into text field 'id:user-name'.</msg>
-<arg>id:user-name</arg>
-<arg>standard_user</arg>
+<msg time="2026-12-21T20:27:55.876323" level="INFO">Typing text 'standard_user' into text field 'id:user-name'.</msg>
+<arg>${SD_USERNAME_INPUT}</arg>
+<arg>${username}</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-21T19:37:23.711795" elapsed="0.174830"/>
+<status status="PASS" start="2026-12-21T20:27:55.876323" elapsed="0.097870"/>
 </kw>
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:23.886625" level="INFO">Typing text 'secret_sauce' into text field 'id:password'.</msg>
-<arg>id:password</arg>
-<arg>secret_sauce</arg>
+<msg time="2026-12-21T20:27:55.974788" level="INFO">Typing text 'secret_sauce' into text field 'id:password'.</msg>
+<arg>${SD_PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-21T19:37:23.886625" elapsed="0.095803"/>
+<status status="PASS" start="2026-12-21T20:27:55.974788" elapsed="0.081109"/>
 </kw>
 <kw name="Click Button" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:23.983058" level="INFO">Clicking button 'id:login-button'.</msg>
-<arg>id:login-button</arg>
+<msg time="2026-12-21T20:27:56.055897" level="INFO">Clicking button 'id:login-button'.</msg>
+<arg>${SD_LOGIN_BTN}</arg>
 <doc>Clicks the button identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-21T19:37:23.983058" elapsed="0.096024"/>
+<status status="PASS" start="2026-12-21T20:27:56.055897" elapsed="0.123276"/>
 </kw>
+<arg>standard_user</arg>
+<arg>secret_sauce</arg>
+<status status="PASS" start="2026-12-21T20:27:55.851986" elapsed="0.327187"/>
+</kw>
+<kw name="Verify Inventory Page Loaded" owner="saucedemo_page">
 <kw name="Wait Until Location Contains" owner="SeleniumLibrary">
 <arg>/inventory.html</arg>
 <doc>Waits until the current URL contains ``expected``.</doc>
-<status status="PASS" start="2026-12-21T19:37:24.079082" elapsed="0.046172"/>
+<status status="PASS" start="2026-12-21T20:27:56.180718" elapsed="0.076138"/>
 </kw>
 <kw name="Element Text Should Be" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:24.125254" level="INFO">Verifying element 'css:.title' contains exact text 'Products'.</msg>
-<arg>css:.title</arg>
+<msg time="2026-12-21T20:27:56.258214" level="INFO">Verifying element 'css:.title' contains exact text 'Products'.</msg>
+<arg>${SD_PAGE_TITLE}</arg>
 <arg>Products</arg>
 <doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
-<status status="PASS" start="2026-12-21T19:37:24.125254" elapsed="0.016979"/>
+<status status="PASS" start="2026-12-21T20:27:56.258214" elapsed="0.039947"/>
 </kw>
+<status status="PASS" start="2026-12-21T20:27:56.179173" elapsed="0.118988"/>
+</kw>
+<kw name="Add Product To Cart By Slug" owner="saucedemo_page">
 <kw name="Click Button" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:24.142233" level="INFO">Clicking button 'css:[data-test='add-to-cart-sauce-labs-backpack']'.</msg>
-<arg>css:[data-test='add-to-cart-sauce-labs-backpack']</arg>
+<msg time="2026-12-21T20:27:56.298161" level="INFO">Clicking button 'css:[data-test='add-to-cart-sauce-labs-backpack']'.</msg>
+<arg>css:[data-test='add-to-cart-${slug}']</arg>
 <doc>Clicks the button identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-21T19:37:24.142233" elapsed="0.072117"/>
+<status status="PASS" start="2026-12-21T20:27:56.298161" elapsed="0.142310"/>
 </kw>
+<arg>sauce-labs-backpack</arg>
+<status status="PASS" start="2026-12-21T20:27:56.298161" elapsed="0.142797"/>
+</kw>
+<kw name="Verify Cart Badge Count" owner="saucedemo_page">
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>css:.shopping_cart_badge</arg>
+<arg>${SD_CART_BADGE}</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-21T19:37:24.214350" elapsed="0.018010"/>
+<status status="PASS" start="2026-12-21T20:27:56.443682" elapsed="0.032762"/>
 </kw>
 <kw name="Element Text Should Be" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:24.233144" level="INFO">Verifying element 'css:.shopping_cart_badge' contains exact text '1'.</msg>
-<arg>css:.shopping_cart_badge</arg>
-<arg>1</arg>
+<msg time="2026-12-21T20:27:56.476444" level="INFO">Verifying element 'css:.shopping_cart_badge' contains exact text '1'.</msg>
+<arg>${SD_CART_BADGE}</arg>
+<arg>${expected_count}</arg>
 <doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
-<status status="PASS" start="2026-12-21T19:37:24.233144" elapsed="0.012904"/>
+<status status="PASS" start="2026-12-21T20:27:56.476444" elapsed="0.039701"/>
 </kw>
+<arg>1</arg>
+<status status="PASS" start="2026-12-21T20:27:56.441673" elapsed="0.074472"/>
+</kw>
+<kw name="Open Shopping Cart" owner="saucedemo_page">
 <kw name="Click Element" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:24.246048" level="INFO">Clicking element 'css:.shopping_cart_link'.</msg>
-<arg>css:.shopping_cart_link</arg>
+<msg time="2026-12-21T20:27:56.520906" level="INFO">Clicking element 'css:.shopping_cart_link'.</msg>
+<arg>${SD_CART_LINK}</arg>
 <doc>Click the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-21T19:37:24.246048" elapsed="0.067106"/>
+<status status="PASS" start="2026-12-21T20:27:56.516145" elapsed="0.198251"/>
 </kw>
 <kw name="Wait Until Location Contains" owner="SeleniumLibrary">
 <arg>/cart.html</arg>
 <doc>Waits until the current URL contains ``expected``.</doc>
-<status status="PASS" start="2026-12-21T19:37:24.313154" elapsed="0.009037"/>
+<status status="PASS" start="2026-12-21T20:27:56.715445" elapsed="0.017964"/>
 </kw>
 <kw name="Element Text Should Be" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:24.323028" level="INFO">Verifying element 'css:.inventory_item_name' contains exact text 'Sauce Labs Backpack'.</msg>
-<arg>css:.inventory_item_name</arg>
+<msg time="2026-12-21T20:27:56.734414" level="INFO">Verifying element 'css:.title' contains exact text 'Your Cart'.</msg>
+<arg>${SD_PAGE_TITLE}</arg>
+<arg>Your Cart</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-21T20:27:56.734414" elapsed="0.025188"/>
+</kw>
+<status status="PASS" start="2026-12-21T20:27:56.516145" elapsed="0.243457"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-21T20:27:56.761609" level="INFO">Verifying element 'css:.cart_item .inventory_item_name' contains exact text 'Sauce Labs Backpack'.</msg>
+<arg>css:.cart_item .inventory_item_name</arg>
 <arg>Sauce Labs Backpack</arg>
 <doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
-<status status="PASS" start="2026-12-21T19:37:24.322191" elapsed="0.020450"/>
+<status status="PASS" start="2026-12-21T20:27:56.759602" elapsed="0.027454"/>
 </kw>
 <kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
 <doc>Closes all open browsers and resets the browser cache.</doc>
-<status status="PASS" start="2026-12-21T19:37:24.342641" elapsed="2.176987"/>
+<status status="PASS" start="2026-12-21T20:27:56.787056" elapsed="2.152404"/>
 </kw>
 <doc>test_id: TC-01
 short_name: SauceDemo Login &amp; Cart
@@ -139,113 +165,119 @@ site: SauceDemo
 base_url: https://www.saucedemo.com/
 url: https://www.saucedemo.com/
 category: E-COMMERCE
-checks: Logs in with standard_user, verifies navigation to the Products inventory page, adds 'Sauce Labs Backpack' to the shopping cart, and confirms the cart badge and item.
-why: Validates the core revenue-critical authentication and add-to-cart e-commerce journey.</doc>
+checks: Uses Robot POM resource keywords to log in with standard_user, add 'Sauce Labs Backpack' to the shopping cart, and confirm cart badge and item.
+why: Validates the core revenue-critical authentication and add-to-cart e-commerce journey with reusable POM keywords.</doc>
 <tag>e-commerce</tag>
+<tag>pom</tag>
 <tag>SauceDemo</tag>
 <tag>TC-01</tag>
-<status status="PASS" start="2026-12-21T19:37:21.935903" elapsed="4.583725"/>
+<status status="PASS" start="2026-12-21T20:27:53.695853" elapsed="5.244636"/>
 </test>
-<test id="s1-s1-t2" name="SauceDemo — Locked-Out User Login Rejection" line="46">
-<kw name="Open Clean Headless Chrome" type="SETUP">
+<test id="s1-s1-t2" name="SauceDemo — Locked-Out User Login Rejection" line="26">
+<kw name="Open Clean Headless Chrome" owner="saucedemo_page" type="SETUP">
 <kw name="Evaluate" owner="BuiltIn">
-<msg time="2026-12-21T19:37:26.534404" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x0000024331473190&gt;</msg>
+<msg time="2026-12-21T20:27:58.949107" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000206FA232950&gt;</msg>
 <var>${options}</var>
 <arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
 <arg>sys</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="PASS" start="2026-12-21T19:37:26.532287" elapsed="0.002641"/>
+<status status="PASS" start="2026-12-21T20:27:58.947330" elapsed="0.002283"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--headless\=new</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-12-21T19:37:26.535797" elapsed="0.001151"/>
+<status status="PASS" start="2026-12-21T20:27:58.949613" elapsed="0.000000"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--window-size\=1440,900</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-12-21T19:37:26.537566" elapsed="0.000637"/>
+<status status="PASS" start="2026-12-21T20:27:58.949613" elapsed="0.003078"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--disable-gpu</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-12-21T19:37:26.538823" elapsed="0.001258"/>
+<status status="PASS" start="2026-12-21T20:27:58.952691" elapsed="0.000639"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--no-sandbox</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-12-21T19:37:26.540081" elapsed="0.001717"/>
+<status status="PASS" start="2026-12-21T20:27:58.953853" elapsed="0.000793"/>
 </kw>
 <kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:26.543353" level="INFO">Opening browser 'chrome' to base url 'https://www.saucedemo.com/'.</msg>
+<msg time="2026-12-21T20:27:58.955152" level="INFO">Opening browser 'chrome' to base url 'https://www.saucedemo.com/'.</msg>
 <arg>${url}</arg>
 <arg>chrome</arg>
 <arg>options=${options}</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2026-12-21T19:37:26.543353" elapsed="1.724576"/>
+<status status="PASS" start="2026-12-21T20:27:58.955152" elapsed="2.043351"/>
 </kw>
 <kw name="Set Selenium Timeout" owner="SeleniumLibrary">
-<arg>15s</arg>
+<arg>${timeout}</arg>
 <doc>Sets the timeout that is used by various keywords.</doc>
-<status status="PASS" start="2026-12-21T19:37:28.267929" elapsed="0.003227"/>
+<status status="PASS" start="2026-12-21T20:28:00.998503" elapsed="0.004076"/>
 </kw>
 <arg>${SAUCEDEMO_URL}</arg>
-<status status="PASS" start="2026-12-21T19:37:26.530709" elapsed="1.740447"/>
+<status status="PASS" start="2026-12-21T20:27:58.946300" elapsed="2.056279"/>
 </kw>
+<kw name="Login To SauceDemo" owner="saucedemo_page">
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>id:user-name</arg>
+<arg>${SD_USERNAME_INPUT}</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-21T19:37:28.271156" elapsed="0.043089"/>
+<status status="PASS" start="2026-12-21T20:28:01.004585" elapsed="0.043465"/>
 </kw>
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:28.314245" level="INFO">Typing text 'locked_out_user' into text field 'id:user-name'.</msg>
-<arg>id:user-name</arg>
-<arg>locked_out_user</arg>
+<msg time="2026-12-21T20:28:01.050093" level="INFO">Typing text 'locked_out_user' into text field 'id:user-name'.</msg>
+<arg>${SD_USERNAME_INPUT}</arg>
+<arg>${username}</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-21T19:37:28.314245" elapsed="0.089434"/>
+<status status="PASS" start="2026-12-21T20:28:01.048050" elapsed="0.171984"/>
 </kw>
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:28.405682" level="INFO">Typing text 'secret_sauce' into text field 'id:password'.</msg>
-<arg>id:password</arg>
-<arg>secret_sauce</arg>
+<msg time="2026-12-21T20:28:01.222453" level="INFO">Typing text 'secret_sauce' into text field 'id:password'.</msg>
+<arg>${SD_PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-21T19:37:28.403679" elapsed="0.064443"/>
+<status status="PASS" start="2026-12-21T20:28:01.222453" elapsed="0.111134"/>
 </kw>
 <kw name="Click Button" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:28.468122" level="INFO">Clicking button 'id:login-button'.</msg>
-<arg>id:login-button</arg>
+<msg time="2026-12-21T20:28:01.333587" level="INFO">Clicking button 'id:login-button'.</msg>
+<arg>${SD_LOGIN_BTN}</arg>
 <doc>Clicks the button identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-21T19:37:28.468122" elapsed="0.069233"/>
+<status status="PASS" start="2026-12-21T20:28:01.333587" elapsed="0.160986"/>
+</kw>
+<arg>locked_out_user</arg>
+<arg>secret_sauce</arg>
+<status status="PASS" start="2026-12-21T20:28:01.004585" elapsed="0.489988"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>css:[data-test='error']</arg>
+<arg>${SD_ERROR_BANNER}</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-21T19:37:28.537355" elapsed="0.011160"/>
+<status status="PASS" start="2026-12-21T20:28:01.494573" elapsed="0.041831"/>
 </kw>
 <kw name="Element Should Contain" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:28.568108" level="INFO">Element 'css:[data-test='error']' contains text 'Sorry, this user has been locked out.'.</msg>
-<arg>css:[data-test='error']</arg>
+<msg time="2026-12-21T20:28:01.583794" level="INFO">Element 'css:[data-test='error']' contains text 'Sorry, this user has been locked out.'.</msg>
+<arg>${SD_ERROR_BANNER}</arg>
 <arg>Sorry, this user has been locked out.</arg>
 <doc>Verifies that element ``locator`` contains text ``expected``.</doc>
-<status status="PASS" start="2026-12-21T19:37:28.550815" elapsed="0.017293"/>
+<status status="PASS" start="2026-12-21T20:28:01.538277" elapsed="0.045517"/>
 </kw>
 <kw name="Location Should Be" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:28.572626" level="INFO">Current location is 'https://www.saucedemo.com/'.</msg>
+<msg time="2026-12-21T20:28:01.603394" level="INFO">Current location is 'https://www.saucedemo.com/'.</msg>
 <arg>${SAUCEDEMO_URL}</arg>
 <doc>Verifies that the current URL is exactly ``url``.</doc>
-<status status="PASS" start="2026-12-21T19:37:28.568108" elapsed="0.004518"/>
+<status status="PASS" start="2026-12-21T20:28:01.583794" elapsed="0.019600"/>
 </kw>
 <kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
 <doc>Closes all open browsers and resets the browser cache.</doc>
-<status status="PASS" start="2026-12-21T19:37:28.572626" elapsed="2.251227"/>
+<status status="PASS" start="2026-12-21T20:28:01.604414" elapsed="2.183034"/>
 </kw>
 <doc>test_id: TC-02
 short_name: SauceDemo Locked User
@@ -256,97 +288,98 @@ category: NEGATIVE
 checks: Attempts to authenticate with locked_out_user and confirms access is denied while displaying the expected account lock error message.
 why: Confirms access-control enforcement and clear user-facing error handling for suspended accounts.</doc>
 <tag>negative</tag>
+<tag>pom</tag>
 <tag>SauceDemo</tag>
 <tag>TC-02</tag>
-<status status="PASS" start="2026-12-21T19:37:26.524150" elapsed="4.300997"/>
+<status status="PASS" start="2026-12-21T20:27:58.942497" elapsed="4.844951"/>
 </test>
-<test id="s1-s1-t3" name="SauceDemo — Unauthorized Direct URL Access Rejection" line="65">
-<kw name="Open Clean Headless Chrome" type="SETUP">
+<test id="s1-s1-t3" name="SauceDemo — Unauthorized Direct URL Access Rejection" line="42">
+<kw name="Open Clean Headless Chrome" owner="saucedemo_page" type="SETUP">
 <kw name="Evaluate" owner="BuiltIn">
-<msg time="2026-12-21T19:37:30.836423" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x0000024331490ED0&gt;</msg>
+<msg time="2026-12-21T20:28:03.800095" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000206FA23FF10&gt;</msg>
 <var>${options}</var>
 <arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
 <arg>sys</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="PASS" start="2026-12-21T19:37:30.834415" elapsed="0.002008"/>
+<status status="PASS" start="2026-12-21T20:28:03.797411" elapsed="0.002684"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--headless\=new</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-12-21T19:37:30.836423" elapsed="0.002008"/>
+<status status="PASS" start="2026-12-21T20:28:03.800627" elapsed="0.001072"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--window-size\=1440,900</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-12-21T19:37:30.838431" elapsed="0.004330"/>
+<status status="PASS" start="2026-12-21T20:28:03.801699" elapsed="0.001724"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--disable-gpu</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-12-21T19:37:30.842761" elapsed="0.002008"/>
+<status status="PASS" start="2026-12-21T20:28:03.803947" elapsed="0.001053"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--no-sandbox</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-12-21T19:37:30.844769" elapsed="0.002008"/>
+<status status="PASS" start="2026-12-21T20:28:03.805000" elapsed="0.002007"/>
 </kw>
 <kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:30.848786" level="INFO">Opening browser 'chrome' to base url 'https://www.saucedemo.com/'.</msg>
+<msg time="2026-12-21T20:28:03.808645" level="INFO">Opening browser 'chrome' to base url 'https://www.saucedemo.com/'.</msg>
 <arg>${url}</arg>
 <arg>chrome</arg>
 <arg>options=${options}</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2026-12-21T19:37:30.846777" elapsed="1.904879"/>
+<status status="PASS" start="2026-12-21T20:28:03.808645" elapsed="2.264846"/>
 </kw>
 <kw name="Set Selenium Timeout" owner="SeleniumLibrary">
-<arg>15s</arg>
+<arg>${timeout}</arg>
 <doc>Sets the timeout that is used by various keywords.</doc>
-<status status="PASS" start="2026-12-21T19:37:32.753661" elapsed="0.002180"/>
+<status status="PASS" start="2026-12-21T20:28:06.075498" elapsed="0.004780"/>
 </kw>
 <arg>${SAUCEDEMO_URL}</arg>
-<status status="PASS" start="2026-12-21T19:37:30.831910" elapsed="1.923931"/>
+<status status="PASS" start="2026-12-21T20:28:03.795681" elapsed="2.284597"/>
 </kw>
 <kw name="Go To" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:32.755841" level="INFO">Opening url 'https://www.saucedemo.com/inventory.html'</msg>
+<msg time="2026-12-21T20:28:06.082284" level="INFO">Opening url 'https://www.saucedemo.com/inventory.html'</msg>
 <arg>${SAUCEDEMO_URL}inventory.html</arg>
 <doc>Navigates the current browser window to the provided ``url``.</doc>
-<status status="PASS" start="2026-12-21T19:37:32.755841" elapsed="0.104839"/>
+<status status="PASS" start="2026-12-21T20:28:06.082284" elapsed="0.704233"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>css:[data-test='error']</arg>
+<arg>${SD_ERROR_BANNER}</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-21T19:37:32.860680" elapsed="0.034588"/>
+<status status="PASS" start="2026-12-21T20:28:06.786517" elapsed="0.058676"/>
 </kw>
 <kw name="Location Should Be" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:32.903600" level="INFO">Current location is 'https://www.saucedemo.com/'.</msg>
+<msg time="2026-12-21T20:28:06.851707" level="INFO">Current location is 'https://www.saucedemo.com/'.</msg>
 <arg>${SAUCEDEMO_URL}</arg>
 <doc>Verifies that the current URL is exactly ``url``.</doc>
-<status status="PASS" start="2026-12-21T19:37:32.895268" elapsed="0.008332"/>
+<status status="PASS" start="2026-12-21T20:28:06.845193" elapsed="0.006514"/>
 </kw>
 <kw name="Element Should Contain" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:32.922844" level="INFO">Element 'css:[data-test='error']' contains text 'You can only access '/inventory.html' when you are logged in.'.</msg>
-<arg>css:[data-test='error']</arg>
+<msg time="2026-12-21T20:28:06.928065" level="INFO">Element 'css:[data-test='error']' contains text 'You can only access '/inventory.html' when you are logged in.'.</msg>
+<arg>${SD_ERROR_BANNER}</arg>
 <arg>You can only access '/inventory.html' when you are logged in.</arg>
 <doc>Verifies that element ``locator`` contains text ``expected``.</doc>
-<status status="PASS" start="2026-12-21T19:37:32.903600" elapsed="0.019244"/>
+<status status="PASS" start="2026-12-21T20:28:06.851707" elapsed="0.076358"/>
 </kw>
 <kw name="Element Should Be Visible" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:32.938712" level="INFO">Element 'id:login-button' is displayed.</msg>
-<arg>id:login-button</arg>
+<msg time="2026-12-21T20:28:06.943984" level="INFO">Element 'id:login-button' is displayed.</msg>
+<arg>${SD_LOGIN_BTN}</arg>
 <doc>Verifies that the element identified by ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-21T19:37:32.922844" elapsed="0.015868"/>
+<status status="PASS" start="2026-12-21T20:28:06.928669" elapsed="0.015315"/>
 </kw>
 <kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
 <doc>Closes all open browsers and resets the browser cache.</doc>
-<status status="PASS" start="2026-12-21T19:37:32.938712" elapsed="2.220702"/>
+<status status="PASS" start="2026-12-21T20:28:06.943984" elapsed="2.146704"/>
 </kw>
 <doc>test_id: TC-05
 short_name: SauceDemo Unauth Access
@@ -357,119 +390,529 @@ category: NEGATIVE
 checks: Navigates directly to /inventory.html without logging in and confirms the app redirects back to the login page with an explicit authentication-required error.
 why: Verifies route-level access control so protected product inventory cannot be bypassed via direct URL.</doc>
 <tag>negative</tag>
+<tag>pom</tag>
 <tag>SauceDemo</tag>
 <tag>TC-05</tag>
-<status status="PASS" start="2026-12-21T19:37:30.827631" elapsed="4.332471"/>
+<status status="PASS" start="2026-12-21T20:28:03.790682" elapsed="5.302019"/>
 </test>
-<doc>Robot Framework UI Tests for SauceDemo (https://www.saucedemo.com)</doc>
-<status status="PASS" start="2026-12-21T19:37:20.890359" elapsed="14.272635"/>
-</suite>
-<suite id="s1-s2" name="The Internet" source="C:\WORKSPACE\QA Testing\Automation Test\tests\robot_tests\the_internet.robot">
-<test id="s1-s2-t1" name="The Internet — Checkboxes State Toggle" line="21">
-<kw name="Open Clean Headless Chrome">
+<test id="s1-s1-t4" name="SauceDemo — Multi-Item E2E Checkout &amp; Price Calculation (POM)" line="59">
+<kw name="Open Clean Headless Chrome" owner="saucedemo_page" type="SETUP">
 <kw name="Evaluate" owner="BuiltIn">
-<msg time="2026-12-21T19:37:35.186437" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x0000024331491790&gt;</msg>
+<msg time="2026-12-21T20:28:09.104669" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000206FA23C5D0&gt;</msg>
 <var>${options}</var>
 <arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
 <arg>sys</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="PASS" start="2026-12-21T19:37:35.184854" elapsed="0.001583"/>
+<status status="PASS" start="2026-12-21T20:28:09.102540" elapsed="0.002661"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--headless\=new</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-12-21T19:37:35.186950" elapsed="0.000533"/>
+<status status="PASS" start="2026-12-21T20:28:09.106195" elapsed="0.001037"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--window-size\=1440,900</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-12-21T19:37:35.187996" elapsed="0.000666"/>
+<status status="PASS" start="2026-12-21T20:28:09.108237" elapsed="0.000000"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--disable-gpu</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-12-21T19:37:35.189175" elapsed="0.000536"/>
+<status status="PASS" start="2026-12-21T20:28:09.111026" elapsed="0.000000"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--no-sandbox</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-12-21T19:37:35.190223" elapsed="0.000534"/>
+<status status="PASS" start="2026-12-21T20:28:09.111026" elapsed="0.002529"/>
 </kw>
 <kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:35.193330" level="INFO">Opening browser 'chrome' to base url 'https://the-internet.herokuapp.com/checkboxes'.</msg>
+<msg time="2026-12-21T20:28:09.115563" level="INFO">Opening browser 'chrome' to base url 'https://www.saucedemo.com/'.</msg>
 <arg>${url}</arg>
 <arg>chrome</arg>
 <arg>options=${options}</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2026-12-21T19:37:35.191269" elapsed="1.781608"/>
+<status status="PASS" start="2026-12-21T20:28:09.113555" elapsed="2.878337"/>
 </kw>
 <kw name="Set Selenium Timeout" owner="SeleniumLibrary">
-<arg>20s</arg>
+<arg>${timeout}</arg>
 <doc>Sets the timeout that is used by various keywords.</doc>
-<status status="PASS" start="2026-12-21T19:37:36.974737" elapsed="0.003420"/>
+<status status="PASS" start="2026-12-21T20:28:11.994566" elapsed="0.007297"/>
 </kw>
-<arg>${INTERNET_URL}/checkboxes</arg>
-<status status="PASS" start="2026-12-21T19:37:35.183839" elapsed="1.794318"/>
+<arg>${SAUCEDEMO_URL}</arg>
+<status status="PASS" start="2026-12-21T20:28:09.100929" elapsed="2.900934"/>
+</kw>
+<kw name="Login To SauceDemo" owner="saucedemo_page">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${SD_USERNAME_INPUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-21T20:28:12.003872" elapsed="0.059253"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-21T20:28:12.064922" level="INFO">Typing text 'standard_user' into text field 'id:user-name'.</msg>
+<arg>${SD_USERNAME_INPUT}</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-21T20:28:12.063125" elapsed="0.158697"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-21T20:28:12.221822" level="INFO">Typing text 'secret_sauce' into text field 'id:password'.</msg>
+<arg>${SD_PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-21T20:28:12.221822" elapsed="0.083224"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-21T20:28:12.305046" level="INFO">Clicking button 'id:login-button'.</msg>
+<arg>${SD_LOGIN_BTN}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-21T20:28:12.305046" elapsed="0.090232"/>
+</kw>
+<arg>standard_user</arg>
+<arg>secret_sauce</arg>
+<status status="PASS" start="2026-12-21T20:28:12.001863" elapsed="0.393415"/>
+</kw>
+<kw name="Verify Inventory Page Loaded" owner="saucedemo_page">
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>/inventory.html</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-12-21T20:28:12.396329" elapsed="0.066636"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-21T20:28:12.465548" level="INFO">Verifying element 'css:.title' contains exact text 'Products'.</msg>
+<arg>${SD_PAGE_TITLE}</arg>
+<arg>Products</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-21T20:28:12.464543" elapsed="0.026580"/>
+</kw>
+<status status="PASS" start="2026-12-21T20:28:12.396329" elapsed="0.094794"/>
+</kw>
+<kw name="Add Product To Cart By Slug" owner="saucedemo_page">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-21T20:28:12.491123" level="INFO">Clicking button 'css:[data-test='add-to-cart-sauce-labs-backpack']'.</msg>
+<arg>css:[data-test='add-to-cart-${slug}']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-21T20:28:12.491123" elapsed="0.116147"/>
+</kw>
+<arg>sauce-labs-backpack</arg>
+<status status="PASS" start="2026-12-21T20:28:12.491123" elapsed="0.117406"/>
+</kw>
+<kw name="Add Product To Cart By Slug" owner="saucedemo_page">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-21T20:28:12.608529" level="INFO">Clicking button 'css:[data-test='add-to-cart-sauce-labs-bike-light']'.</msg>
+<arg>css:[data-test='add-to-cart-${slug}']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-21T20:28:12.608529" elapsed="0.198150"/>
+</kw>
+<arg>sauce-labs-bike-light</arg>
+<status status="PASS" start="2026-12-21T20:28:12.608529" elapsed="0.198150"/>
+</kw>
+<kw name="Verify Cart Badge Count" owner="saucedemo_page">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${SD_CART_BADGE}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-21T20:28:12.808789" elapsed="0.022190"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-21T20:28:12.832982" level="INFO">Verifying element 'css:.shopping_cart_badge' contains exact text '2'.</msg>
+<arg>${SD_CART_BADGE}</arg>
+<arg>${expected_count}</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-21T20:28:12.832982" elapsed="0.015290"/>
+</kw>
+<arg>2</arg>
+<status status="PASS" start="2026-12-21T20:28:12.808789" elapsed="0.039483"/>
+</kw>
+<kw name="Open Shopping Cart" owner="saucedemo_page">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-21T20:28:12.848272" level="INFO">Clicking element 'css:.shopping_cart_link'.</msg>
+<arg>${SD_CART_LINK}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-21T20:28:12.848272" elapsed="0.073564"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>/cart.html</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-12-21T20:28:12.922488" elapsed="0.008588"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-21T20:28:12.931076" level="INFO">Verifying element 'css:.title' contains exact text 'Your Cart'.</msg>
+<arg>${SD_PAGE_TITLE}</arg>
+<arg>Your Cart</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-21T20:28:12.931076" elapsed="0.016957"/>
+</kw>
+<status status="PASS" start="2026-12-21T20:28:12.848272" elapsed="0.099761"/>
+</kw>
+<kw name="Proceed To Checkout And Fill Info" owner="saucedemo_page">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-21T20:28:12.950038" level="INFO">Clicking button 'id:checkout'.</msg>
+<arg>${SD_CHECKOUT_BTN}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-21T20:28:12.948033" elapsed="0.078927"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>/checkout-step-one.html</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.026960" elapsed="0.007342"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${SD_FIRST_NAME}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.034302" elapsed="0.021268"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-21T20:28:13.055570" level="INFO">Clicking element 'id:first-name'.</msg>
+<arg>${SD_FIRST_NAME}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.055570" elapsed="0.062789"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-21T20:28:13.121056" level="INFO">Typing text 'Alex' into text field 'id:first-name'.</msg>
+<arg>${SD_FIRST_NAME}</arg>
+<arg>${first_name}</arg>
+<arg>clear=${False}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.118359" elapsed="0.056051"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-21T20:28:13.176695" level="INFO">Clicking element 'id:last-name'.</msg>
+<arg>${SD_LAST_NAME}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.175441" elapsed="0.099160"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-21T20:28:13.277388" level="INFO">Typing text 'QA-Analyst' into text field 'id:last-name'.</msg>
+<arg>${SD_LAST_NAME}</arg>
+<arg>${last_name}</arg>
+<arg>clear=${False}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.277388" elapsed="0.075592"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-21T20:28:13.355441" level="INFO">Clicking element 'id:postal-code'.</msg>
+<arg>${SD_POSTAL_CODE}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.352980" elapsed="0.115537"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-21T20:28:13.472379" level="INFO">Typing text '20170' into text field 'id:postal-code'.</msg>
+<arg>${SD_POSTAL_CODE}</arg>
+<arg>${postal_code}</arg>
+<arg>clear=${False}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.468517" elapsed="0.077075"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-21T20:28:13.547600" level="INFO">Clicking element 'id:continue'.</msg>
+<arg>${SD_CONTINUE_BTN}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.547600" elapsed="0.154891"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>/checkout-step-two.html</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.702491" elapsed="0.015721"/>
+</kw>
+<arg>Alex</arg>
+<arg>QA-Analyst</arg>
+<arg>20170</arg>
+<status status="PASS" start="2026-12-21T20:28:12.948033" elapsed="0.770179"/>
+</kw>
+<kw name="Verify Checkout Price Calculation And Complete Order" owner="saucedemo_page">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${SD_SUBTOTAL_LABEL}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.719227" elapsed="0.028308"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-21T20:28:13.769564" level="INFO">${sub_text} = Item total: $39.98</msg>
+<var>${sub_text}</var>
+<arg>${SD_SUBTOTAL_LABEL}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.747535" elapsed="0.025779"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-21T20:28:13.799238" level="INFO">${tax_text} = Tax: $3.20</msg>
+<var>${tax_text}</var>
+<arg>${SD_TAX_LABEL}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.773314" elapsed="0.025924"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-21T20:28:13.829881" level="INFO">${tot_text} = Total: $43.18</msg>
+<var>${tot_text}</var>
+<arg>${SD_TOTAL_LABEL}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.799238" elapsed="0.030643"/>
+</kw>
+<kw name="Extract Dollar Amount" owner="saucedemo_page">
+<kw name="Get Regexp Matches" owner="String">
+<msg time="2026-12-21T20:28:13.833893" level="INFO">${matches} = ['39.98']</msg>
+<var>${matches}</var>
+<arg>${label_text}</arg>
+<arg>\\$([0-9]+\\.[0-9]{2})</arg>
+<arg>1</arg>
+<doc>Returns a list of all non-overlapping matches in the given string.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.831887" elapsed="0.002006"/>
+</kw>
+<kw name="Convert To Number" owner="BuiltIn">
+<msg time="2026-12-21T20:28:13.835904" level="INFO">${amount} = 39.98</msg>
+<var>${amount}</var>
+<arg>${matches}[0]</arg>
+<doc>Converts the given item to a floating point number.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.833893" elapsed="0.002011"/>
+</kw>
+<return>
+<value>${amount}</value>
+<status status="PASS" start="2026-12-21T20:28:13.835904" elapsed="0.000000"/>
+</return>
+<msg time="2026-12-21T20:28:13.835904" level="INFO">${subtotal} = 39.98</msg>
+<var>${subtotal}</var>
+<arg>${sub_text}</arg>
+<status status="PASS" start="2026-12-21T20:28:13.829881" elapsed="0.006023"/>
+</kw>
+<kw name="Extract Dollar Amount" owner="saucedemo_page">
+<kw name="Get Regexp Matches" owner="String">
+<msg time="2026-12-21T20:28:13.837909" level="INFO">${matches} = ['3.20']</msg>
+<var>${matches}</var>
+<arg>${label_text}</arg>
+<arg>\\$([0-9]+\\.[0-9]{2})</arg>
+<arg>1</arg>
+<doc>Returns a list of all non-overlapping matches in the given string.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.837909" elapsed="0.000000"/>
+</kw>
+<kw name="Convert To Number" owner="BuiltIn">
+<msg time="2026-12-21T20:28:13.839914" level="INFO">${amount} = 3.2</msg>
+<var>${amount}</var>
+<arg>${matches}[0]</arg>
+<doc>Converts the given item to a floating point number.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.839914" elapsed="0.002006"/>
+</kw>
+<return>
+<value>${amount}</value>
+<status status="PASS" start="2026-12-21T20:28:13.841920" elapsed="0.000000"/>
+</return>
+<msg time="2026-12-21T20:28:13.841920" level="INFO">${tax} = 3.2</msg>
+<var>${tax}</var>
+<arg>${tax_text}</arg>
+<status status="PASS" start="2026-12-21T20:28:13.835904" elapsed="0.006016"/>
+</kw>
+<kw name="Extract Dollar Amount" owner="saucedemo_page">
+<kw name="Get Regexp Matches" owner="String">
+<msg time="2026-12-21T20:28:13.843925" level="INFO">${matches} = ['43.18']</msg>
+<var>${matches}</var>
+<arg>${label_text}</arg>
+<arg>\\$([0-9]+\\.[0-9]{2})</arg>
+<arg>1</arg>
+<doc>Returns a list of all non-overlapping matches in the given string.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.843925" elapsed="0.000000"/>
+</kw>
+<kw name="Convert To Number" owner="BuiltIn">
+<msg time="2026-12-21T20:28:13.845930" level="INFO">${amount} = 43.18</msg>
+<var>${amount}</var>
+<arg>${matches}[0]</arg>
+<doc>Converts the given item to a floating point number.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.843925" elapsed="0.002005"/>
+</kw>
+<return>
+<value>${amount}</value>
+<status status="PASS" start="2026-12-21T20:28:13.845930" elapsed="0.000000"/>
+</return>
+<msg time="2026-12-21T20:28:13.845930" level="INFO">${total} = 43.18</msg>
+<var>${total}</var>
+<arg>${tot_text}</arg>
+<status status="PASS" start="2026-12-21T20:28:13.841920" elapsed="0.004010"/>
+</kw>
+<kw name="Should Be Equal As Numbers" owner="BuiltIn">
+<msg time="2026-12-21T20:28:13.847940" level="INFO">Argument types are:
+&lt;class 'float'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${subtotal}</arg>
+<arg>${expected_subtotal}</arg>
+<arg>precision=2</arg>
+<doc>Fails if objects are unequal after converting them to real numbers.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.845930" elapsed="0.002010"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${tax} &gt; 0</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.847940" elapsed="0.002005"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-21T20:28:13.849945" level="INFO">${expected_total} = 43.18</msg>
+<var>${expected_total}</var>
+<arg>round(${subtotal} + ${tax}, 2)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.849945" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be Equal As Numbers" owner="BuiltIn">
+<arg>${total}</arg>
+<arg>${expected_total}</arg>
+<arg>precision=2</arg>
+<doc>Fails if objects are unequal after converting them to real numbers.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.851952" elapsed="0.000000"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-21T20:28:13.851952" level="INFO">Clicking button 'id:finish'.</msg>
+<arg>${SD_FINISH_BTN}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.851952" elapsed="0.098512"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>/checkout-complete.html</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.951143" elapsed="0.005527"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${SD_COMPLETE_HEADER}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.957674" elapsed="0.019246"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-21T20:28:13.978437" level="INFO">Verifying element 'css:.complete-header' contains exact text 'Thank you for your order!'.</msg>
+<arg>${SD_COMPLETE_HEADER}</arg>
+<arg>Thank you for your order!</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.976920" elapsed="0.016090"/>
+</kw>
+<arg>39.98</arg>
+<status status="PASS" start="2026-12-21T20:28:13.719227" elapsed="0.273783"/>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-21T20:28:13.993010" elapsed="2.132373"/>
+</kw>
+<doc>test_id: TC-07
+short_name: SauceDemo E2E Checkout
+site: SauceDemo
+base_url: https://www.saucedemo.com/
+url: https://www.saucedemo.com/checkout-complete.html
+category: E-COMMERCE
+checks: Executes full E2E checkout via POM resource keywords (Login -&gt; Add 2 items -&gt; Cart -&gt; Checkout Info -&gt; Subtotal + Tax = Grand Total verification -&gt; Order Confirmation).
+why: Verifies revenue-critical checkout arithmetic and end-to-end transaction completion across reusable POM keywords.</doc>
+<tag>e-commerce</tag>
+<tag>pom</tag>
+<tag>SauceDemo</tag>
+<tag>TC-07</tag>
+<status status="PASS" start="2026-12-21T20:28:09.095003" elapsed="7.030380"/>
+</test>
+<doc>Robot Framework UI Tests for SauceDemo using POM Resource (https://www.saucedemo.com)</doc>
+<status status="PASS" start="2026-12-21T20:27:53.214203" elapsed="22.914594"/>
+</suite>
+<suite id="s1-s2" name="The Internet" source="C:\WORKSPACE\QA Testing\Automation Test\tests\robot_tests\the_internet.robot">
+<test id="s1-s2-t1" name="The Internet — Checkboxes State Toggle (POM)" line="7">
+<kw name="Open Internet Page In Headless Chrome" owner="the_internet_page">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-21T20:28:16.191401" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000206FA23A7D0&gt;</msg>
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-21T20:28:16.156009" elapsed="0.035392"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--headless\=new</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-12-21T20:28:16.193406" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--window-size\=1440,900</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-12-21T20:28:16.193406" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-gpu</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-12-21T20:28:16.195411" elapsed="0.000000"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--no-sandbox</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-12-21T20:28:16.195411" elapsed="0.000000"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-21T20:28:16.197415" level="INFO">Opening browser 'chrome' to base url 'https://the-internet.herokuapp.com/checkboxes'.</msg>
+<arg>${INTERNET_URL}${path}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-21T20:28:16.195411" elapsed="2.936187"/>
+</kw>
+<kw name="Set Selenium Timeout" owner="SeleniumLibrary">
+<arg>${timeout}</arg>
+<doc>Sets the timeout that is used by various keywords.</doc>
+<status status="PASS" start="2026-12-21T20:28:19.132454" elapsed="0.000961"/>
+</kw>
+<arg>/checkboxes</arg>
+<status status="PASS" start="2026-12-21T20:28:16.154002" elapsed="2.982256"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>css:h3</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-21T19:37:36.978157" elapsed="0.022751"/>
+<status status="PASS" start="2026-12-21T20:28:19.136258" elapsed="0.035057"/>
 </kw>
 <kw name="Element Text Should Be" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:37.000908" level="INFO">Verifying element 'css:h3' contains exact text 'Checkboxes'.</msg>
+<msg time="2026-12-21T20:28:19.174331" level="INFO">Verifying element 'css:h3' contains exact text 'Checkboxes'.</msg>
 <arg>css:h3</arg>
 <arg>Checkboxes</arg>
 <doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
-<status status="PASS" start="2026-12-21T19:37:37.000908" elapsed="0.017117"/>
+<status status="PASS" start="2026-12-21T20:28:19.172320" elapsed="0.029107"/>
 </kw>
 <kw name="Checkbox Should Not Be Selected" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:37.018025" level="INFO">Verifying checkbox 'xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[1]' is not selected.</msg>
-<arg>xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[1]</arg>
+<msg time="2026-12-21T20:28:19.203214" level="INFO">Verifying checkbox 'xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[1]' is not selected.</msg>
+<arg>${TI_CHECKBOX_1}</arg>
 <doc>Verifies checkbox ``locator`` is not selected/checked.</doc>
-<status status="PASS" start="2026-12-21T19:37:37.018025" elapsed="0.025713"/>
+<status status="PASS" start="2026-12-21T20:28:19.201427" elapsed="0.072368"/>
 </kw>
 <kw name="Checkbox Should Be Selected" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:37.044368" level="INFO">Verifying checkbox 'xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[2]' is selected.</msg>
-<arg>xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[2]</arg>
+<msg time="2026-12-21T20:28:19.275803" level="INFO">Verifying checkbox 'xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[2]' is selected.</msg>
+<arg>${TI_CHECKBOX_2}</arg>
 <doc>Verifies checkbox ``locator`` is selected/checked.</doc>
-<status status="PASS" start="2026-12-21T19:37:37.044368" elapsed="0.020508"/>
+<status status="PASS" start="2026-12-21T20:28:19.275803" elapsed="0.053448"/>
 </kw>
 <kw name="Select Checkbox" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:37.064876" level="INFO">Selecting checkbox 'xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[1]'.</msg>
-<arg>xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[1]</arg>
+<msg time="2026-12-21T20:28:19.331032" level="INFO">Selecting checkbox 'xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[1]'.</msg>
+<arg>${TI_CHECKBOX_1}</arg>
 <doc>Selects the checkbox identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-21T19:37:37.064876" elapsed="0.063019"/>
+<status status="PASS" start="2026-12-21T20:28:19.330037" elapsed="0.169690"/>
 </kw>
 <kw name="Unselect Checkbox" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:37.128399" level="INFO">Unselecting checkbox 'xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[2]'.</msg>
-<arg>xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[2]</arg>
+<msg time="2026-12-21T20:28:19.501238" level="INFO">Unselecting checkbox 'xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[2]'.</msg>
+<arg>${TI_CHECKBOX_2}</arg>
 <doc>Removes the selection of checkbox identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-21T19:37:37.127895" elapsed="0.054753"/>
+<status status="PASS" start="2026-12-21T20:28:19.501238" elapsed="0.135389"/>
 </kw>
 <kw name="Checkbox Should Be Selected" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:37.183251" level="INFO">Verifying checkbox 'xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[1]' is selected.</msg>
-<arg>xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[1]</arg>
+<msg time="2026-12-21T20:28:19.640349" level="INFO">Verifying checkbox 'xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[1]' is selected.</msg>
+<arg>${TI_CHECKBOX_1}</arg>
 <doc>Verifies checkbox ``locator`` is selected/checked.</doc>
-<status status="PASS" start="2026-12-21T19:37:37.182648" elapsed="0.016713"/>
+<status status="PASS" start="2026-12-21T20:28:19.636627" elapsed="0.049969"/>
 </kw>
 <kw name="Checkbox Should Not Be Selected" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:37.201348" level="INFO">Verifying checkbox 'xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[2]' is not selected.</msg>
-<arg>xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[2]</arg>
+<msg time="2026-12-21T20:28:19.688410" level="INFO">Verifying checkbox 'xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[2]' is not selected.</msg>
+<arg>${TI_CHECKBOX_2}</arg>
 <doc>Verifies checkbox ``locator`` is not selected/checked.</doc>
-<status status="PASS" start="2026-12-21T19:37:37.199361" elapsed="0.017649"/>
+<status status="PASS" start="2026-12-21T20:28:19.688410" elapsed="0.045142"/>
 </kw>
 <kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
 <doc>Closes all open browsers and resets the browser cache.</doc>
-<status status="PASS" start="2026-12-21T19:37:37.217010" elapsed="2.171530"/>
+<status status="PASS" start="2026-12-21T20:28:19.735425" elapsed="2.189924"/>
 </kw>
 <doc>test_id: TC-03
 short_name: The Internet Checkboxes
@@ -477,101 +920,102 @@ site: The Internet
 base_url: https://the-internet.herokuapp.com
 url: https://the-internet.herokuapp.com/checkboxes
 category: UI CONTROLS
-checks: Navigates to /checkboxes, verifies default states (unchecked, checked), toggles both controls, and confirms updated DOM states.
+checks: Navigates to /checkboxes via POM resource, verifies default states (unchecked, checked), toggles both controls, and confirms updated DOM states.
 why: Verifies interactive form input handling and reliable DOM state assertions.</doc>
+<tag>pom</tag>
 <tag>TC-03</tag>
 <tag>TheInternet</tag>
 <tag>ui-controls</tag>
-<status status="PASS" start="2026-12-21T19:37:35.177918" elapsed="4.211340"/>
+<status status="PASS" start="2026-12-21T20:28:16.151996" elapsed="5.773353"/>
 </test>
-<test id="s1-s2-t2" name="The Internet — Dynamic Loading Async Element" line="42">
-<kw name="Open Clean Headless Chrome">
+<test id="s1-s2-t2" name="The Internet — Dynamic Loading Async Element (POM)" line="28">
+<kw name="Open Internet Page In Headless Chrome" owner="the_internet_page">
 <kw name="Evaluate" owner="BuiltIn">
-<msg time="2026-12-21T19:37:39.398781" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x000002433148E550&gt;</msg>
+<msg time="2026-12-21T20:28:21.936839" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000206FA0D9AD0&gt;</msg>
 <var>${options}</var>
 <arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
 <arg>sys</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="PASS" start="2026-12-21T19:37:39.397217" elapsed="0.001564"/>
+<status status="PASS" start="2026-12-21T20:28:21.934130" elapsed="0.002709"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--headless\=new</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-12-21T19:37:39.399370" elapsed="0.000521"/>
+<status status="PASS" start="2026-12-21T20:28:21.937426" elapsed="0.000600"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--window-size\=1440,900</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-12-21T19:37:39.400495" elapsed="0.000585"/>
+<status status="PASS" start="2026-12-21T20:28:21.938614" elapsed="0.000598"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--disable-gpu</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-12-21T19:37:39.401682" elapsed="0.000539"/>
+<status status="PASS" start="2026-12-21T20:28:21.939800" elapsed="0.000835"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--no-sandbox</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-12-21T19:37:39.402754" elapsed="0.000531"/>
+<status status="PASS" start="2026-12-21T20:28:21.940635" elapsed="0.000915"/>
 </kw>
 <kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:39.404667" level="INFO">Opening browser 'chrome' to base url 'https://the-internet.herokuapp.com/dynamic_loading/2'.</msg>
-<arg>${url}</arg>
+<msg time="2026-12-21T20:28:21.943596" level="INFO">Opening browser 'chrome' to base url 'https://the-internet.herokuapp.com/dynamic_loading/2'.</msg>
+<arg>${INTERNET_URL}${path}</arg>
 <arg>chrome</arg>
 <arg>options=${options}</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2026-12-21T19:37:39.404131" elapsed="1.835140"/>
+<status status="PASS" start="2026-12-21T20:28:21.942896" elapsed="3.270444"/>
 </kw>
 <kw name="Set Selenium Timeout" owner="SeleniumLibrary">
-<arg>20s</arg>
+<arg>${timeout}</arg>
 <doc>Sets the timeout that is used by various keywords.</doc>
-<status status="PASS" start="2026-12-21T19:37:41.239939" elapsed="0.003793"/>
+<status status="PASS" start="2026-12-21T20:28:25.215353" elapsed="0.005214"/>
 </kw>
-<arg>${INTERNET_URL}/dynamic_loading/2</arg>
-<status status="PASS" start="2026-12-21T19:37:39.396068" elapsed="1.847664"/>
+<arg>/dynamic_loading/2</arg>
+<status status="PASS" start="2026-12-21T20:28:21.933093" elapsed="3.287474"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>css:h3</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-21T19:37:41.245500" elapsed="0.035693"/>
+<status status="PASS" start="2026-12-21T20:28:25.220567" elapsed="0.030030"/>
 </kw>
 <kw name="Element Should Contain" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:41.307231" level="INFO">Element 'css:h3' contains text 'Dynamically Loaded Page Elements'.</msg>
+<msg time="2026-12-21T20:28:25.272706" level="INFO">Element 'css:h3' contains text 'Dynamically Loaded Page Elements'.</msg>
 <arg>css:h3</arg>
 <arg>Dynamically Loaded Page Elements</arg>
 <doc>Verifies that element ``locator`` contains text ``expected``.</doc>
-<status status="PASS" start="2026-12-21T19:37:41.281193" elapsed="0.026038"/>
+<status status="PASS" start="2026-12-21T20:28:25.250597" elapsed="0.022109"/>
 </kw>
 <kw name="Click Button" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:41.312990" level="INFO">Clicking button 'css:#start button'.</msg>
-<arg>css:#start button</arg>
+<msg time="2026-12-21T20:28:25.274452" level="INFO">Clicking button 'css:#start button'.</msg>
+<arg>${TI_DYN_START_BTN}</arg>
 <doc>Clicks the button identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-21T19:37:41.312990" elapsed="0.116984"/>
+<status status="PASS" start="2026-12-21T20:28:25.274452" elapsed="0.138750"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>css:#finish h4</arg>
+<arg>${TI_DYN_FINISH_H4}</arg>
 <arg>timeout=20s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-21T19:37:41.429974" elapsed="5.233560"/>
+<status status="PASS" start="2026-12-21T20:28:25.415211" elapsed="5.102819"/>
 </kw>
 <kw name="Element Text Should Be" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:46.666424" level="INFO">Verifying element 'css:#finish h4' contains exact text 'Hello World!'.</msg>
-<arg>css:#finish h4</arg>
+<msg time="2026-12-21T20:28:30.519851" level="INFO">Verifying element 'css:#finish h4' contains exact text 'Hello World!'.</msg>
+<arg>${TI_DYN_FINISH_H4}</arg>
 <arg>Hello World!</arg>
 <doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
-<status status="PASS" start="2026-12-21T19:37:46.663534" elapsed="0.014802"/>
+<status status="PASS" start="2026-12-21T20:28:30.519851" elapsed="0.024371"/>
 </kw>
 <kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
 <doc>Closes all open browsers and resets the browser cache.</doc>
-<status status="PASS" start="2026-12-21T19:37:46.678336" elapsed="2.200168"/>
+<status status="PASS" start="2026-12-21T20:28:30.544222" elapsed="2.188268"/>
 </kw>
 <doc>test_id: TC-04
 short_name: The Internet Dynamic Load
@@ -579,120 +1023,131 @@ site: The Internet
 base_url: https://the-internet.herokuapp.com
 url: https://the-internet.herokuapp.com/dynamic_loading/2
 category: DYNAMIC UI
-checks: Clicks Start on /dynamic_loading/2 and waits for the asynchronously rendered 'Hello World!' heading to become visible.
+checks: Clicks Start on /dynamic_loading/2 via POM resource and waits for the asynchronously rendered 'Hello World!' heading to become visible.
 why: Demonstrates explicit wait synchronization for asynchronous UI rendering without hardcoded sleeps.</doc>
 <tag>dynamic-ui</tag>
+<tag>pom</tag>
 <tag>TC-04</tag>
 <tag>TheInternet</tag>
-<status status="PASS" start="2026-12-21T19:37:39.390382" elapsed="9.488122"/>
+<status status="PASS" start="2026-12-21T20:28:21.926947" elapsed="10.806358"/>
 </test>
-<test id="s1-s2-t3" name="The Internet — Invalid Form Authentication Rejection" line="60">
-<kw name="Open Clean Headless Chrome">
+<test id="s1-s2-t3" name="The Internet — Invalid Form Authentication Rejection" line="46">
+<kw name="Open Internet Page In Headless Chrome" owner="the_internet_page">
 <kw name="Evaluate" owner="BuiltIn">
-<msg time="2026-12-21T19:37:48.892225" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000243310FD490&gt;</msg>
+<msg time="2026-12-21T20:28:32.745332" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000206FA24A650&gt;</msg>
 <var>${options}</var>
 <arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
 <arg>sys</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="PASS" start="2026-12-21T19:37:48.888503" elapsed="0.003722"/>
+<status status="PASS" start="2026-12-21T20:28:32.742781" elapsed="0.003088"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--headless\=new</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-12-21T19:37:48.893638" elapsed="0.001421"/>
+<status status="PASS" start="2026-12-21T20:28:32.746396" elapsed="0.001058"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--window-size\=1440,900</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-12-21T19:37:48.896226" elapsed="0.001044"/>
+<status status="PASS" start="2026-12-21T20:28:32.747987" elapsed="0.001071"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--disable-gpu</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-12-21T19:37:48.897951" elapsed="0.000507"/>
+<status status="PASS" start="2026-12-21T20:28:32.749588" elapsed="0.001070"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--no-sandbox</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2026-12-21T19:37:48.898458" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-21T20:28:32.751202" elapsed="0.000000"/>
 </kw>
 <kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:48.898458" level="INFO">Opening browser 'chrome' to base url 'https://the-internet.herokuapp.com/login'.</msg>
-<arg>${url}</arg>
+<msg time="2026-12-21T20:28:32.751202" level="INFO">Opening browser 'chrome' to base url 'https://the-internet.herokuapp.com/login'.</msg>
+<arg>${INTERNET_URL}${path}</arg>
 <arg>chrome</arg>
 <arg>options=${options}</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2026-12-21T19:37:48.898458" elapsed="1.784918"/>
+<status status="PASS" start="2026-12-21T20:28:32.751202" elapsed="3.366285"/>
 </kw>
 <kw name="Set Selenium Timeout" owner="SeleniumLibrary">
-<arg>20s</arg>
+<arg>${timeout}</arg>
 <doc>Sets the timeout that is used by various keywords.</doc>
-<status status="PASS" start="2026-12-21T19:37:50.683376" elapsed="0.002846"/>
+<status status="PASS" start="2026-12-21T20:28:36.118244" elapsed="0.004282"/>
 </kw>
-<arg>${INTERNET_URL}/login</arg>
-<status status="PASS" start="2026-12-21T19:37:48.887980" elapsed="1.798242"/>
+<arg>/login</arg>
+<status status="PASS" start="2026-12-21T20:28:32.741106" elapsed="3.381420"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>css:h2</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-21T19:37:50.686222" elapsed="0.023327"/>
+<status status="PASS" start="2026-12-21T20:28:36.123531" elapsed="0.030135"/>
 </kw>
 <kw name="Element Text Should Be" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:50.709549" level="INFO">Verifying element 'css:h2' contains exact text 'Login Page'.</msg>
+<msg time="2026-12-21T20:28:36.153666" level="INFO">Verifying element 'css:h2' contains exact text 'Login Page'.</msg>
 <arg>css:h2</arg>
 <arg>Login Page</arg>
 <doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
-<status status="PASS" start="2026-12-21T19:37:50.709549" elapsed="0.035903"/>
+<status status="PASS" start="2026-12-21T20:28:36.153666" elapsed="0.022147"/>
+</kw>
+<kw name="Submit Form Authentication" owner="the_internet_page">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${TI_LOGIN_USER}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-21T20:28:36.175813" elapsed="0.021879"/>
 </kw>
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:50.745452" level="INFO">Typing text 'invalid_user' into text field 'id:username'.</msg>
-<arg>id:username</arg>
-<arg>invalid_user</arg>
+<msg time="2026-12-21T20:28:36.198696" level="INFO">Typing text 'invalid_user' into text field 'id:username'.</msg>
+<arg>${TI_LOGIN_USER}</arg>
+<arg>${username}</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-21T19:37:50.745452" elapsed="0.144043"/>
+<status status="PASS" start="2026-12-21T20:28:36.197692" elapsed="0.095841"/>
 </kw>
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:50.891628" level="INFO">Typing text 'wrong_password' into text field 'id:password'.</msg>
-<arg>id:password</arg>
-<arg>wrong_password</arg>
+<msg time="2026-12-21T20:28:36.295418" level="INFO">Typing text 'wrong_password' into text field 'id:password'.</msg>
+<arg>${TI_LOGIN_PASS}</arg>
+<arg>${password}</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-21T19:37:50.889495" elapsed="0.114397"/>
+<status status="PASS" start="2026-12-21T20:28:36.295418" elapsed="0.073045"/>
 </kw>
 <kw name="Click Button" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:51.007646" level="INFO">Clicking button 'css:button[type='submit']'.</msg>
-<arg>css:button[type='submit']</arg>
+<msg time="2026-12-21T20:28:36.370654" level="INFO">Clicking button 'css:button[type='submit']'.</msg>
+<arg>${TI_LOGIN_SUBMIT}</arg>
 <doc>Clicks the button identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-21T19:37:51.003892" elapsed="0.268168"/>
+<status status="PASS" start="2026-12-21T20:28:36.370654" elapsed="0.106268"/>
+</kw>
+<arg>invalid_user</arg>
+<arg>wrong_password</arg>
+<status status="PASS" start="2026-12-21T20:28:36.175813" elapsed="0.302804"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
-<arg>id:flash</arg>
+<arg>${TI_FLASH_BANNER}</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-21T19:37:51.272060" elapsed="0.031427"/>
+<status status="PASS" start="2026-12-21T20:28:36.478617" elapsed="0.715484"/>
 </kw>
 <kw name="Location Should Be" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:51.310129" level="INFO">Current location is 'https://the-internet.herokuapp.com/login'.</msg>
+<msg time="2026-12-21T20:28:37.199747" level="INFO">Current location is 'https://the-internet.herokuapp.com/login'.</msg>
 <arg>${INTERNET_URL}/login</arg>
 <doc>Verifies that the current URL is exactly ``url``.</doc>
-<status status="PASS" start="2026-12-21T19:37:51.303487" elapsed="0.006642"/>
+<status status="PASS" start="2026-12-21T20:28:37.194101" elapsed="0.005646"/>
 </kw>
 <kw name="Element Should Contain" owner="SeleniumLibrary">
-<msg time="2026-12-21T19:37:51.336600" level="INFO">Element 'id:flash' contains text 'Your username is invalid!'.</msg>
-<arg>id:flash</arg>
+<msg time="2026-12-21T20:28:37.214540" level="INFO">Element 'id:flash' contains text 'Your username is invalid!'.</msg>
+<arg>${TI_FLASH_BANNER}</arg>
 <arg>Your username is invalid!</arg>
 <doc>Verifies that element ``locator`` contains text ``expected``.</doc>
-<status status="PASS" start="2026-12-21T19:37:51.310129" elapsed="0.026471"/>
+<status status="PASS" start="2026-12-21T20:28:37.199747" elapsed="0.014793"/>
 </kw>
 <kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
 <doc>Closes all open browsers and resets the browser cache.</doc>
-<status status="PASS" start="2026-12-21T19:37:51.336600" elapsed="2.199393"/>
+<status status="PASS" start="2026-12-21T20:28:37.214540" elapsed="2.139535"/>
 </kw>
 <doc>test_id: TC-06
 short_name: The Internet Invalid Login
@@ -700,39 +1155,42 @@ site: The Internet
 base_url: https://the-internet.herokuapp.com
 url: https://the-internet.herokuapp.com/login
 category: NEGATIVE
-checks: Submits invalid username and password credentials on /login and confirms the user remains on the login page while displaying the expected error flash banner.
+checks: Submits invalid username and password credentials on /login via POM resource and confirms the user remains on the login page while displaying the expected error flash banner.
 why: Confirms server-side credential rejection and clear error feedback against unauthorized login attempts.</doc>
 <tag>negative</tag>
+<tag>pom</tag>
 <tag>TC-06</tag>
 <tag>TheInternet</tag>
-<status status="PASS" start="2026-12-21T19:37:48.881930" elapsed="4.656072"/>
+<status status="PASS" start="2026-12-21T20:28:32.735193" elapsed="6.620698"/>
 </test>
-<doc>Robot Framework UI Tests for The Internet (https://the-internet.herokuapp.com)</doc>
-<status status="PASS" start="2026-12-21T19:37:35.165652" elapsed="18.374118"/>
+<doc>Robot Framework UI Tests for The Internet using POM Resource (https://the-internet.herokuapp.com)</doc>
+<status status="PASS" start="2026-12-21T20:28:16.131248" elapsed="23.227334"/>
 </suite>
-<status status="PASS" start="2026-12-21T19:37:20.815401" elapsed="32.728614"/>
+<status status="PASS" start="2026-12-21T20:27:53.158643" elapsed="46.202486"/>
 </suite>
 <statistics>
 <total>
-<stat pass="6" fail="0" skip="0">All Tests</stat>
+<stat pass="7" fail="0" skip="0">All Tests</stat>
 </total>
 <tag>
 <stat pass="1" fail="0" skip="0">dynamic-ui</stat>
-<stat pass="1" fail="0" skip="0">e-commerce</stat>
+<stat pass="2" fail="0" skip="0">e-commerce</stat>
 <stat pass="3" fail="0" skip="0">negative</stat>
-<stat pass="3" fail="0" skip="0">SauceDemo</stat>
+<stat pass="7" fail="0" skip="0">pom</stat>
+<stat pass="4" fail="0" skip="0">SauceDemo</stat>
 <stat pass="1" fail="0" skip="0">TC-01</stat>
 <stat pass="1" fail="0" skip="0">TC-02</stat>
 <stat pass="1" fail="0" skip="0">TC-03</stat>
 <stat pass="1" fail="0" skip="0">TC-04</stat>
 <stat pass="1" fail="0" skip="0">TC-05</stat>
 <stat pass="1" fail="0" skip="0">TC-06</stat>
+<stat pass="1" fail="0" skip="0">TC-07</stat>
 <stat pass="3" fail="0" skip="0">TheInternet</stat>
 <stat pass="1" fail="0" skip="0">ui-controls</stat>
 </tag>
 <suite>
-<stat name="Robot Tests" id="s1" pass="6" fail="0" skip="0">Robot Tests</stat>
-<stat name="Saucedemo" id="s1-s1" pass="3" fail="0" skip="0">Robot Tests.Saucedemo</stat>
+<stat name="Robot Tests" id="s1" pass="7" fail="0" skip="0">Robot Tests</stat>
+<stat name="Saucedemo" id="s1-s1" pass="4" fail="0" skip="0">Robot Tests.Saucedemo</stat>
 <stat name="The Internet" id="s1-s2" pass="3" fail="0" skip="0">Robot Tests.The Internet</stat>
 </suite>
 </statistics>

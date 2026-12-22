@@ -1,85 +1,56 @@
 [
   {
     "test_id": "TC-01",
-    "name": "SauceDemo — Standard User Login & Add to Cart",
+    "name": "SauceDemo — Standard User Login & Add to Cart (POM)",
     "short_name": "SauceDemo Login & Cart",
     "site_name": "SauceDemo",
     "base_url": "https://www.saucedemo.com/",
     "url": "https://www.saucedemo.com/",
     "category": "E-COMMERCE",
     "browser": "Chrome Headless (Robot SeleniumLibrary)",
-    "duration_ms": 4583.7,
-    "description": "Logs in with standard_user, verifies navigation to the Products inventory page, adds 'Sauce Labs Backpack' to the shopping cart, and confirms the cart badge and item.",
-    "why_important": "Validates the core revenue-critical authentication and add-to-cart e-commerce journey.",
+    "duration_ms": 5244.6,
+    "description": "Uses Robot POM resource keywords to log in with standard_user, add 'Sauce Labs Backpack' to the shopping cart, and confirm cart badge and item.",
+    "why_important": "Validates the core revenue-critical authentication and add-to-cart e-commerce journey with reusable POM keywords.",
     "assertions": [
       {
-        "label": "Wait Until Element Is Visible (id:user-name)",
+        "label": "Login To SauceDemo (standard_user, secret_sauce)",
         "passed": true
       },
       {
-        "label": "Input Text (id:user-name, standard_user)",
+        "label": "Verify Inventory Page Loaded",
         "passed": true
       },
       {
-        "label": "Input Text (id:password, secret_sauce)",
+        "label": "Add Product To Cart By Slug (sauce-labs-backpack)",
         "passed": true
       },
       {
-        "label": "Click Button (id:login-button)",
+        "label": "Verify Cart Badge Count (1)",
         "passed": true
       },
       {
-        "label": "Wait Until Location Contains (/inventory.html)",
+        "label": "Open Shopping Cart",
         "passed": true
       },
       {
-        "label": "Element Text Should Be (css:.title, Products)",
-        "passed": true
-      },
-      {
-        "label": "Click Button (css:[data-test='add-to-cart-sauce-labs-backpack'])",
-        "passed": true
-      },
-      {
-        "label": "Wait Until Element Is Visible (css:.shopping_cart_badge)",
-        "passed": true
-      },
-      {
-        "label": "Element Text Should Be (css:.shopping_cart_badge, 1)",
-        "passed": true
-      },
-      {
-        "label": "Click Element (css:.shopping_cart_link)",
-        "passed": true
-      },
-      {
-        "label": "Wait Until Location Contains (/cart.html)",
-        "passed": true
-      },
-      {
-        "label": "Element Text Should Be (css:.inventory_item_name, Sauce Labs Backpack)",
+        "label": "Element Text Should Be (css:.cart_item .inventory_item_name, Sauce Labs Backpack)",
         "passed": true
       }
     ],
     "evidence": {
       "robot_tags": [
         "e-commerce",
+        "pom",
         "SauceDemo",
         "TC-01"
       ],
       "executed_keywords": [
-        "Wait Until Element Is Visible (id:user-name)",
-        "Input Text (id:user-name, standard_user)",
-        "Input Text (id:password, secret_sauce)",
-        "Click Button (id:login-button)",
-        "Wait Until Location Contains (/inventory.html)",
-        "Element Text Should Be (css:.title, Products)",
-        "Click Button (css:[data-test='add-to-cart-sauce-labs-backpack'])",
-        "Wait Until Element Is Visible (css:.shopping_cart_badge)",
-        "Element Text Should Be (css:.shopping_cart_badge, 1)",
-        "Click Element (css:.shopping_cart_link)",
-        "Wait Until Location Contains (/cart.html)",
-        "Element Text Should Be (css:.inventory_item_name, Sauce Labs Backpack)"
+        "Login To SauceDemo (standard_user, secret_sauce)",
+        "Verify Inventory Page Loaded",
+        "Add Product To Cart By Slug (sauce-labs-backpack)",
+        "Verify Cart Badge Count (1)",
+        "Open Shopping Cart",
+        "Element Text Should Be (css:.cart_item .inventory_item_name, Sauce Labs Backpack)"
       ],
       "robot_status": "PASS"
     },
@@ -95,32 +66,20 @@
     "url": "https://www.saucedemo.com/",
     "category": "NEGATIVE",
     "browser": "Chrome Headless (Robot SeleniumLibrary)",
-    "duration_ms": 4301.0,
+    "duration_ms": 4845.0,
     "description": "Attempts to authenticate with locked_out_user and confirms access is denied while displaying the expected account lock error message.",
     "why_important": "Confirms access-control enforcement and clear user-facing error handling for suspended accounts.",
     "assertions": [
       {
-        "label": "Wait Until Element Is Visible (id:user-name)",
+        "label": "Login To SauceDemo (locked_out_user, secret_sauce)",
         "passed": true
       },
       {
-        "label": "Input Text (id:user-name, locked_out_user)",
+        "label": "Wait Until Element Is Visible (${SD_ERROR_BANNER})",
         "passed": true
       },
       {
-        "label": "Input Text (id:password, secret_sauce)",
-        "passed": true
-      },
-      {
-        "label": "Click Button (id:login-button)",
-        "passed": true
-      },
-      {
-        "label": "Wait Until Element Is Visible (css:[data-test='error'])",
-        "passed": true
-      },
-      {
-        "label": "Element Should Contain (css:[data-test='error'], Sorry, this user has been locked out.)",
+        "label": "Element Should Contain (${SD_ERROR_BANNER}, Sorry, this user has been locked out.)",
         "passed": true
       },
       {
@@ -131,16 +90,14 @@
     "evidence": {
       "robot_tags": [
         "negative",
+        "pom",
         "SauceDemo",
         "TC-02"
       ],
       "executed_keywords": [
-        "Wait Until Element Is Visible (id:user-name)",
-        "Input Text (id:user-name, locked_out_user)",
-        "Input Text (id:password, secret_sauce)",
-        "Click Button (id:login-button)",
-        "Wait Until Element Is Visible (css:[data-test='error'])",
-        "Element Should Contain (css:[data-test='error'], Sorry, this user has been locked out.)",
+        "Login To SauceDemo (locked_out_user, secret_sauce)",
+        "Wait Until Element Is Visible (${SD_ERROR_BANNER})",
+        "Element Should Contain (${SD_ERROR_BANNER}, Sorry, this user has been locked out.)",
         "Location Should Be (${SAUCEDEMO_URL})"
       ],
       "robot_status": "PASS"
@@ -157,7 +114,7 @@
     "url": "https://www.saucedemo.com/inventory.html",
     "category": "NEGATIVE",
     "browser": "Chrome Headless (Robot SeleniumLibrary)",
-    "duration_ms": 4332.5,
+    "duration_ms": 5302.0,
     "description": "Navigates directly to /inventory.html without logging in and confirms the app redirects back to the login page with an explicit authentication-required error.",
     "why_important": "Verifies route-level access control so protected product inventory cannot be bypassed via direct URL.",
     "assertions": [
@@ -166,7 +123,7 @@
         "passed": true
       },
       {
-        "label": "Wait Until Element Is Visible (css:[data-test='error'])",
+        "label": "Wait Until Element Is Visible (${SD_ERROR_BANNER})",
         "passed": true
       },
       {
@@ -174,26 +131,95 @@
         "passed": true
       },
       {
-        "label": "Element Should Contain (css:[data-test='error'], You can only access '/inventory.html' when you are logged in.)",
+        "label": "Element Should Contain (${SD_ERROR_BANNER}, You can only access '/inventory.html' when you are logged in.)",
         "passed": true
       },
       {
-        "label": "Element Should Be Visible (id:login-button)",
+        "label": "Element Should Be Visible (${SD_LOGIN_BTN})",
         "passed": true
       }
     ],
     "evidence": {
       "robot_tags": [
         "negative",
+        "pom",
         "SauceDemo",
         "TC-05"
       ],
       "executed_keywords": [
         "Go To (${SAUCEDEMO_URL}inventory.html)",
-        "Wait Until Element Is Visible (css:[data-test='error'])",
+        "Wait Until Element Is Visible (${SD_ERROR_BANNER})",
         "Location Should Be (${SAUCEDEMO_URL})",
-        "Element Should Contain (css:[data-test='error'], You can only access '/inventory.html' when you are logged in.)",
-        "Element Should Be Visible (id:login-button)"
+        "Element Should Contain (${SD_ERROR_BANNER}, You can only access '/inventory.html' when you are logged in.)",
+        "Element Should Be Visible (${SD_LOGIN_BTN})"
+      ],
+      "robot_status": "PASS"
+    },
+    "status": "passed",
+    "error_message": ""
+  },
+  {
+    "test_id": "TC-07",
+    "name": "SauceDemo — Multi-Item E2E Checkout & Price Calculation (POM)",
+    "short_name": "SauceDemo E2E Checkout",
+    "site_name": "SauceDemo",
+    "base_url": "https://www.saucedemo.com/",
+    "url": "https://www.saucedemo.com/checkout-complete.html",
+    "category": "E-COMMERCE",
+    "browser": "Chrome Headless (Robot SeleniumLibrary)",
+    "duration_ms": 7030.4,
+    "description": "Executes full E2E checkout via POM resource keywords (Login -> Add 2 items -> Cart -> Checkout Info -> Subtotal + Tax = Grand Total verification -> Order Confirmation).",
+    "why_important": "Verifies revenue-critical checkout arithmetic and end-to-end transaction completion across reusable POM keywords.",
+    "assertions": [
+      {
+        "label": "Login To SauceDemo (standard_user, secret_sauce)",
+        "passed": true
+      },
+      {
+        "label": "Verify Inventory Page Loaded",
+        "passed": true
+      },
+      {
+        "label": "Add Product To Cart By Slug (sauce-labs-backpack)",
+        "passed": true
+      },
+      {
+        "label": "Add Product To Cart By Slug (sauce-labs-bike-light)",
+        "passed": true
+      },
+      {
+        "label": "Verify Cart Badge Count (2)",
+        "passed": true
+      },
+      {
+        "label": "Open Shopping Cart",
+        "passed": true
+      },
+      {
+        "label": "Proceed To Checkout And Fill Info (Alex, QA-Analyst)",
+        "passed": true
+      },
+      {
+        "label": "Verify Checkout Price Calculation And Complete Order (39.98)",
+        "passed": true
+      }
+    ],
+    "evidence": {
+      "robot_tags": [
+        "e-commerce",
+        "pom",
+        "SauceDemo",
+        "TC-07"
+      ],
+      "executed_keywords": [
+        "Login To SauceDemo (standard_user, secret_sauce)",
+        "Verify Inventory Page Loaded",
+        "Add Product To Cart By Slug (sauce-labs-backpack)",
+        "Add Product To Cart By Slug (sauce-labs-bike-light)",
+        "Verify Cart Badge Count (2)",
+        "Open Shopping Cart",
+        "Proceed To Checkout And Fill Info (Alex, QA-Analyst)",
+        "Verify Checkout Price Calculation And Complete Order (39.98)"
       ],
       "robot_status": "PASS"
     },
@@ -202,19 +228,19 @@
   },
   {
     "test_id": "TC-03",
-    "name": "The Internet — Checkboxes State Toggle",
+    "name": "The Internet — Checkboxes State Toggle (POM)",
     "short_name": "The Internet Checkboxes",
     "site_name": "The Internet",
     "base_url": "https://the-internet.herokuapp.com",
     "url": "https://the-internet.herokuapp.com/checkboxes",
     "category": "UI CONTROLS",
     "browser": "Chrome Headless (Robot SeleniumLibrary)",
-    "duration_ms": 4211.3,
-    "description": "Navigates to /checkboxes, verifies default states (unchecked, checked), toggles both controls, and confirms updated DOM states.",
+    "duration_ms": 5773.4,
+    "description": "Navigates to /checkboxes via POM resource, verifies default states (unchecked, checked), toggles both controls, and confirms updated DOM states.",
     "why_important": "Verifies interactive form input handling and reliable DOM state assertions.",
     "assertions": [
       {
-        "label": "Open Clean Headless Chrome (${INTERNET_URL}/checkboxes)",
+        "label": "Open Internet Page In Headless Chrome (/checkboxes)",
         "passed": true
       },
       {
@@ -226,46 +252,47 @@
         "passed": true
       },
       {
-        "label": "Checkbox Should Not Be Selected (xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[1])",
+        "label": "Checkbox Should Not Be Selected (${TI_CHECKBOX_1})",
         "passed": true
       },
       {
-        "label": "Checkbox Should Be Selected (xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[2])",
+        "label": "Checkbox Should Be Selected (${TI_CHECKBOX_2})",
         "passed": true
       },
       {
-        "label": "Select Checkbox (xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[1])",
+        "label": "Select Checkbox (${TI_CHECKBOX_1})",
         "passed": true
       },
       {
-        "label": "Unselect Checkbox (xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[2])",
+        "label": "Unselect Checkbox (${TI_CHECKBOX_2})",
         "passed": true
       },
       {
-        "label": "Checkbox Should Be Selected (xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[1])",
+        "label": "Checkbox Should Be Selected (${TI_CHECKBOX_1})",
         "passed": true
       },
       {
-        "label": "Checkbox Should Not Be Selected (xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[2])",
+        "label": "Checkbox Should Not Be Selected (${TI_CHECKBOX_2})",
         "passed": true
       }
     ],
     "evidence": {
       "robot_tags": [
+        "pom",
         "TC-03",
         "TheInternet",
         "ui-controls"
       ],
       "executed_keywords": [
-        "Open Clean Headless Chrome (${INTERNET_URL}/checkboxes)",
+        "Open Internet Page In Headless Chrome (/checkboxes)",
         "Wait Until Element Is Visible (css:h3)",
         "Element Text Should Be (css:h3, Checkboxes)",
-        "Checkbox Should Not Be Selected (xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[1])",
-        "Checkbox Should Be Selected (xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[2])",
-        "Select Checkbox (xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[1])",
-        "Unselect Checkbox (xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[2])",
-        "Checkbox Should Be Selected (xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[1])",
-        "Checkbox Should Not Be Selected (xpath:(//form[@id='checkboxes']/input[@type='checkbox'])[2])"
+        "Checkbox Should Not Be Selected (${TI_CHECKBOX_1})",
+        "Checkbox Should Be Selected (${TI_CHECKBOX_2})",
+        "Select Checkbox (${TI_CHECKBOX_1})",
+        "Unselect Checkbox (${TI_CHECKBOX_2})",
+        "Checkbox Should Be Selected (${TI_CHECKBOX_1})",
+        "Checkbox Should Not Be Selected (${TI_CHECKBOX_2})"
       ],
       "robot_status": "PASS"
     },
@@ -274,19 +301,19 @@
   },
   {
     "test_id": "TC-04",
-    "name": "The Internet — Dynamic Loading Async Element",
+    "name": "The Internet — Dynamic Loading Async Element (POM)",
     "short_name": "The Internet Dynamic Load",
     "site_name": "The Internet",
     "base_url": "https://the-internet.herokuapp.com",
     "url": "https://the-internet.herokuapp.com/dynamic_loading/2",
     "category": "DYNAMIC UI",
     "browser": "Chrome Headless (Robot SeleniumLibrary)",
-    "duration_ms": 9488.1,
-    "description": "Clicks Start on /dynamic_loading/2 and waits for the asynchronously rendered 'Hello World!' heading to become visible.",
+    "duration_ms": 10806.4,
+    "description": "Clicks Start on /dynamic_loading/2 via POM resource and waits for the asynchronously rendered 'Hello World!' heading to become visible.",
     "why_important": "Demonstrates explicit wait synchronization for asynchronous UI rendering without hardcoded sleeps.",
     "assertions": [
       {
-        "label": "Open Clean Headless Chrome (${INTERNET_URL}/dynamic_loading/2)",
+        "label": "Open Internet Page In Headless Chrome (/dynamic_loading/2)",
         "passed": true
       },
       {
@@ -298,31 +325,32 @@
         "passed": true
       },
       {
-        "label": "Click Button (css:#start button)",
+        "label": "Click Button (${TI_DYN_START_BTN})",
         "passed": true
       },
       {
-        "label": "Wait Until Element Is Visible (css:#finish h4, timeout=20s)",
+        "label": "Wait Until Element Is Visible (${TI_DYN_FINISH_H4}, timeout=20s)",
         "passed": true
       },
       {
-        "label": "Element Text Should Be (css:#finish h4, Hello World!)",
+        "label": "Element Text Should Be (${TI_DYN_FINISH_H4}, Hello World!)",
         "passed": true
       }
     ],
     "evidence": {
       "robot_tags": [
         "dynamic-ui",
+        "pom",
         "TC-04",
         "TheInternet"
       ],
       "executed_keywords": [
-        "Open Clean Headless Chrome (${INTERNET_URL}/dynamic_loading/2)",
+        "Open Internet Page In Headless Chrome (/dynamic_loading/2)",
         "Wait Until Element Is Visible (css:h3)",
         "Element Should Contain (css:h3, Dynamically Loaded Page Elements)",
-        "Click Button (css:#start button)",
-        "Wait Until Element Is Visible (css:#finish h4, timeout=20s)",
-        "Element Text Should Be (css:#finish h4, Hello World!)"
+        "Click Button (${TI_DYN_START_BTN})",
+        "Wait Until Element Is Visible (${TI_DYN_FINISH_H4}, timeout=20s)",
+        "Element Text Should Be (${TI_DYN_FINISH_H4}, Hello World!)"
       ],
       "robot_status": "PASS"
     },
@@ -338,12 +366,12 @@
     "url": "https://the-internet.herokuapp.com/login",
     "category": "NEGATIVE",
     "browser": "Chrome Headless (Robot SeleniumLibrary)",
-    "duration_ms": 4656.1,
-    "description": "Submits invalid username and password credentials on /login and confirms the user remains on the login page while displaying the expected error flash banner.",
+    "duration_ms": 6620.7,
+    "description": "Submits invalid username and password credentials on /login via POM resource and confirms the user remains on the login page while displaying the expected error flash banner.",
     "why_important": "Confirms server-side credential rejection and clear error feedback against unauthorized login attempts.",
     "assertions": [
       {
-        "label": "Open Clean Headless Chrome (${INTERNET_URL}/login)",
+        "label": "Open Internet Page In Headless Chrome (/login)",
         "passed": true
       },
       {
@@ -355,19 +383,11 @@
         "passed": true
       },
       {
-        "label": "Input Text (id:username, invalid_user)",
+        "label": "Submit Form Authentication (invalid_user, wrong_password)",
         "passed": true
       },
       {
-        "label": "Input Text (id:password, wrong_password)",
-        "passed": true
-      },
-      {
-        "label": "Click Button (css:button[type='submit'])",
-        "passed": true
-      },
-      {
-        "label": "Wait Until Element Is Visible (id:flash)",
+        "label": "Wait Until Element Is Visible (${TI_FLASH_BANNER})",
         "passed": true
       },
       {
@@ -375,26 +395,25 @@
         "passed": true
       },
       {
-        "label": "Element Should Contain (id:flash, Your username is invalid!)",
+        "label": "Element Should Contain (${TI_FLASH_BANNER}, Your username is invalid!)",
         "passed": true
       }
     ],
     "evidence": {
       "robot_tags": [
         "negative",
+        "pom",
         "TC-06",
         "TheInternet"
       ],
       "executed_keywords": [
-        "Open Clean Headless Chrome (${INTERNET_URL}/login)",
+        "Open Internet Page In Headless Chrome (/login)",
         "Wait Until Element Is Visible (css:h2)",
         "Element Text Should Be (css:h2, Login Page)",
-        "Input Text (id:username, invalid_user)",
-        "Input Text (id:password, wrong_password)",
-        "Click Button (css:button[type='submit'])",
-        "Wait Until Element Is Visible (id:flash)",
+        "Submit Form Authentication (invalid_user, wrong_password)",
+        "Wait Until Element Is Visible (${TI_FLASH_BANNER})",
         "Location Should Be (${INTERNET_URL}/login)",
-        "Element Should Contain (id:flash, Your username is invalid!)"
+        "Element Should Contain (${TI_FLASH_BANNER}, Your username is invalid!)"
       ],
       "robot_status": "PASS"
     },

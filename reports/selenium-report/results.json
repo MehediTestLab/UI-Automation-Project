@@ -1,16 +1,16 @@
 [
   {
     "test_id": "TC-01",
-    "name": "SauceDemo — Standard User Login & Add to Cart",
+    "name": "SauceDemo — Standard User Login & Add to Cart (POM)",
     "short_name": "SauceDemo Login & Cart",
     "site_name": "SauceDemo",
     "base_url": "https://www.saucedemo.com/",
     "url": "https://www.saucedemo.com/",
     "category": "E-COMMERCE",
     "browser": "Chrome Headless (Selenium 4 WebDriver)",
-    "duration_ms": 744.1,
-    "description": "Logs in with standard_user, verifies navigation to the Products inventory page, adds 'Sauce Labs Backpack' to the shopping cart, and confirms the cart badge and item.",
-    "why_important": "Validates the core revenue-critical authentication and add-to-cart e-commerce journey.",
+    "duration_ms": 1915.3,
+    "description": "Uses Selenium Page Object Model classes (LoginPage -> InventoryPage -> CartPage) to log in with standard_user, add 'Sauce Labs Backpack' to cart, and verify badge and item.",
+    "why_important": "Validates the core revenue-critical authentication and add-to-cart e-commerce journey using maintainable Page Object Model abstraction.",
     "assertions": [
       {
         "label": "Redirected to /inventory.html after login",
@@ -30,10 +30,13 @@
       }
     ],
     "evidence": {
+      "architecture": "Page Object Model (POM)",
       "final_url": "https://www.saucedemo.com/cart.html",
       "inventory_heading": "Products",
       "cart_badge": "1",
-      "cart_item_name": "Sauce Labs Backpack"
+      "cart_items": [
+        "Sauce Labs Backpack"
+      ]
     },
     "status": "passed",
     "error_message": ""
@@ -47,8 +50,8 @@
     "url": "https://www.saucedemo.com/",
     "category": "NEGATIVE",
     "browser": "Chrome Headless (Selenium 4 WebDriver)",
-    "duration_ms": 570.7,
-    "description": "Attempts to authenticate with locked_out_user and confirms access is denied while displaying the expected account lock error message.",
+    "duration_ms": 2355.6,
+    "description": "Attempts to authenticate with locked_out_user via SauceDemoLoginPage and confirms access is denied while displaying the expected account lock error message.",
     "why_important": "Confirms access-control enforcement and clear user-facing error handling for suspended accounts.",
     "assertions": [
       {
@@ -80,7 +83,7 @@
     "url": "https://www.saucedemo.com/inventory.html",
     "category": "NEGATIVE",
     "browser": "Chrome Headless (Selenium 4 WebDriver)",
-    "duration_ms": 514.0,
+    "duration_ms": 1446.3,
     "description": "Navigates directly to /inventory.html without logging in and confirms the app redirects back to the login page with an explicit authentication-required error.",
     "why_important": "Verifies route-level access control so protected product inventory cannot be bypassed via direct URL.",
     "assertions": [
@@ -110,16 +113,60 @@
     "error_message": ""
   },
   {
+    "test_id": "TC-07",
+    "name": "SauceDemo — Multi-Item E2E Checkout & Price Calculation (POM)",
+    "short_name": "SauceDemo E2E Checkout",
+    "site_name": "SauceDemo",
+    "base_url": "https://www.saucedemo.com/",
+    "url": "https://www.saucedemo.com/checkout-complete.html",
+    "category": "E-COMMERCE",
+    "browser": "Chrome Headless (Selenium 4 WebDriver)",
+    "duration_ms": 3094.5,
+    "description": "Executes full E2E checkout via Selenium POM (Login -> Add 2 items -> Cart -> Checkout Info -> Price/Tax calculation validation -> Order Confirmation).",
+    "why_important": "Verifies revenue-critical checkout arithmetic (Item Total + Tax = Grand Total) and end-to-end transaction completion across 4 Page Objects.",
+    "assertions": [
+      {
+        "label": "Cart badge updates to '2' after adding Backpack & Bike Light",
+        "passed": true
+      },
+      {
+        "label": "Item subtotal equals exact sum $39.98 ($29.99 + $9.99)",
+        "passed": true
+      },
+      {
+        "label": "Calculated total matches Item Total + Tax ($43.18)",
+        "passed": true
+      },
+      {
+        "label": "Order completes with confirmation 'Thank you for your order!'",
+        "passed": true
+      }
+    ],
+    "evidence": {
+      "architecture": "Page Object Model (4 Page Objects)",
+      "cart_items": [
+        "Sauce Labs Backpack",
+        "Sauce Labs Bike Light"
+      ],
+      "item_total_usd": 39.98,
+      "tax_usd": 3.2,
+      "grand_total_usd": 43.18,
+      "confirmation_header": "Thank you for your order!"
+    },
+    "status": "passed",
+    "error_message": ""
+  },
+  {
     "test_id": "TC-03",
-    "name": "The Internet — Checkboxes State Toggle",
+    "name": "The Internet — Checkboxes State Toggle (POM)",
     "short_name": "The Internet Checkboxes",
     "site_name": "The Internet",
     "base_url": "https://the-internet.herokuapp.com",
     "url": "https://the-internet.herokuapp.com/checkboxes",
     "category": "UI CONTROLS",
     "browser": "Chrome Headless (Selenium 4 WebDriver)",
-    "duration_ms": 1002.9,
-    "description": "Navigates to /checkboxes, verifies default states (unchecked, checked), toggles both controls, and confirms updated DOM states.",
+    "duration_ms": 7139.1,
+    "description": "Navigates to /checkboxes via CheckboxesPage POM, verifies default states (unchecked, checked), toggles both controls, and confirms updated DOM states.",
     "why_important": "Verifies interactive form input handling and reliable DOM state assertions.",
     "assertions": [
       {
@@ -136,6 +183,7 @@
       }
     ],
     "evidence": {
+      "architecture": "Page Object Model (POM)",
       "heading": "Checkboxes",
       "final_checkbox_1_checked": true,
       "final_checkbox_2_checked": false
@@ -145,15 +193,15 @@
   },
   {
     "test_id": "TC-04",
-    "name": "The Internet — Dynamic Loading Async Element",
+    "name": "The Internet — Dynamic Loading Async Element (POM)",
     "short_name": "The Internet Dynamic Load",
     "site_name": "The Internet",
     "base_url": "https://the-internet.herokuapp.com",
     "url": "https://the-internet.herokuapp.com/dynamic_loading/2",
     "category": "DYNAMIC UI",
     "browser": "Chrome Headless (Selenium 4 WebDriver)",
-    "duration_ms": 6255.3,
-    "description": "Clicks Start on /dynamic_loading/2 and uses Selenium WebDriverWait to verify that the asynchronously rendered 'Hello World!' heading becomes visible.",
+    "duration_ms": 7699.6,
+    "description": "Clicks Start on /dynamic_loading/2 via DynamicLoadingPage POM and uses WebDriverWait to verify the asynchronously rendered 'Hello World!' heading.",
     "why_important": "Demonstrates explicit wait synchronization for asynchronous UI rendering without brittle sleeps.",
     "assertions": [
       {
@@ -170,6 +218,7 @@
       }
     ],
     "evidence": {
+      "architecture": "Page Object Model (POM)",
       "heading": "Dynamically Loaded Page Elements",
       "rendered_text": "Hello World!"
     },
@@ -185,8 +234,8 @@
     "url": "https://the-internet.herokuapp.com/login",
     "category": "NEGATIVE",
     "browser": "Chrome Headless (Selenium 4 WebDriver)",
-    "duration_ms": 1440.2,
-    "description": "Submits invalid username and password credentials on /login and confirms the user remains on the login page while displaying the expected error flash banner.",
+    "duration_ms": 3429.1,
+    "description": "Submits invalid username and password credentials on /login via FormAuthPage POM and confirms the user remains on the login page with the expected error flash banner.",
     "why_important": "Confirms server-side credential rejection and clear error feedback against unauthorized login attempts.",
     "assertions": [
       {

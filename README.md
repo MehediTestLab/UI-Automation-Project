@@ -6,7 +6,7 @@ A 100% Python, free & open-source automated UI testing suite covering two public
 2. **Selenium WebDriver + Pytest** (`tests/selenium_tests/`)
 3. **Robot Framework + SeleniumLibrary** (`tests/robot_tests/`)
 
-Each framework runs the same 6 end-to-end UI test cases (3 positive/functional and 3 negative security/validation tests) and automatically generates an offline-ready **Executive Dark (`#0f172a`) Graphical HTML Report** with KPI cards, Pass/Fail SVG Donut chart, Execution Time Bar chart, per-website health cards, interactive filters, and Print / Save as PDF support.
+Each framework uses a clean **Page Object Model (POM)** architecture (`pages/` classes for Playwright & Selenium, `resources/*.resource` for Robot Framework), executes 7 mirrored end-to-end UI test cases (4 positive/E2E and 3 negative security/validation tests), plus an automated **Section 508 / WCAG 2.1 AA Accessibility Audit (`TC-08`)** via Playwright + `axe-core` — automatically generating offline-ready **Executive Dark (`#0f172a`) Graphical HTML Reports** with KPI cards, Pass/Fail SVG Donut chart, Execution Time Bar chart, per-website health cards, interactive filters, and Print / Save as PDF support.
 
 > **Working Preference Note:** All three frameworks live inside a single Python virtual environment (`.venv`). All tests are executed manually on demand — no automated cron jobs or background schedules are configured.
 
@@ -24,6 +24,7 @@ Each framework runs the same 6 end-to-end UI test cases (3 positive/functional a
 | Tool / Library | License | Purpose |
 | :--- | :--- | :--- |
 | **Playwright (`playwright` + `pytest-playwright`)** | Apache-2.0 | Fast, modern browser automation with built-in auto-waiting and strict assertions. |
+| **Deque axe-core (`axe-playwright-python`)** | MIT / MPL-2.0 | Automated Section 508 / WCAG 2.1 Level A & AA accessibility scanning inside Playwright. |
 | **Selenium (`selenium` + `pytest`)** | Apache-2.0 / MIT | Industry-standard WebDriver automation using Selenium 4's built-in Selenium Manager. |
 | **Robot Framework (`robotframework` + `robotframework-seleniumlibrary`)** | Apache-2.0 | Keyword-driven UI automation with readable `.robot` test cases plus built-in `report.html` and `log.html`. |
 | **Jinja2 (`jinja2`)** | BSD-3-Clause | Renders self-contained, offline Graphical HTML Dashboards (`reporting/report_generator.py`). |
@@ -34,6 +35,16 @@ Each framework runs the same 6 end-to-end UI test cases (3 positive/functional a
 
 ```text
 Automation Test/
+├── pages/
+│   ├── playwright_pages/                # Playwright Page Object Model classes
+│   │   ├── saucedemo_pages.py           # Login, Inventory, Cart & Checkout Page Objects
+│   │   └── the_internet_pages.py        # Checkboxes, Dynamic Loading & Form Auth Page Objects
+│   └── selenium_pages/                  # Selenium Page Object Model classes
+│       ├── saucedemo_pages.py
+│       └── the_internet_pages.py
+├── resources/                           # Robot Framework POM Resource files
+│   ├── saucedemo_page.resource
+│   └── the_internet_page.resource
 ├── reporting/
 │   ├── __init__.py
 │   ├── report_generator.py              # Shared Executive Dark HTML Dashboard generator
@@ -41,14 +52,15 @@ Automation Test/
 ├── tests/
 │   ├── playwright_tests/                # Framework 1: Playwright + Pytest (Python)
 │   │   ├── conftest.py
-│   │   ├── test_saucedemo.py            # TC-01, TC-02 & TC-05
-│   │   └── test_the_internet.py         # TC-03, TC-04 & TC-06
+│   │   ├── test_saucedemo.py            # TC-01, TC-02, TC-05 & TC-07 (E2E Checkout)
+│   │   ├── test_the_internet.py         # TC-03, TC-04 & TC-06
+│   │   └── test_accessibility.py        # TC-08 (Section 508 / WCAG 2.1 AA axe-core Audit)
 │   ├── selenium_tests/                  # Framework 2: Selenium WebDriver + Pytest (Python)
 │   │   ├── conftest.py
-│   │   ├── test_saucedemo.py            # TC-01, TC-02 & TC-05
+│   │   ├── test_saucedemo.py            # TC-01, TC-02, TC-05 & TC-07 (E2E Checkout)
 │   │   └── test_the_internet.py         # TC-03, TC-04 & TC-06
 │   └── robot_tests/                     # Framework 3: Robot Framework + SeleniumLibrary (Python)
-│       ├── saucedemo.robot              # TC-01, TC-02 & TC-05
+│       ├── saucedemo.robot              # TC-01, TC-02, TC-05 & TC-07 (E2E Checkout)
 │       └── the_internet.robot           # TC-03, TC-04 & TC-06
 ├── reports/
 │   ├── playwright-report/
@@ -70,16 +82,18 @@ Automation Test/
 
 ---
 
-## Test Cases (6 Total — 3 per Website, Mirrored Across All 3 Frameworks)
+## Test Cases (22 Automated Executions: 8 Playwright + 7 Selenium + 7 Robot Framework)
 
-| ID | Website | Category | What It Checks | Why It Matters |
-| :--- | :--- | :--- | :--- | :--- |
-| **TC-01** | SauceDemo | `E-COMMERCE` | Logs in as `standard_user`, verifies `/inventory.html` (`Products`), adds `Sauce Labs Backpack` to cart, checks cart badge `1` and cart contents. | Validates the core revenue-critical login and add-to-cart user journey. |
-| **TC-02** | SauceDemo | `NEGATIVE` | Attempts login as `locked_out_user`, verifies access is denied and error banner displays `"Sorry, this user has been locked out."`. | Confirms access-control enforcement and clear user-facing error handling. |
-| **TC-03** | The Internet | `UI CONTROLS` | Opens `/checkboxes`, verifies initial states (unchecked, checked), toggles both, and asserts updated DOM states. | Validates interactive form control handling and DOM state transitions. |
-| **TC-04** | The Internet | `DYNAMIC UI` | Opens `/dynamic_loading/2`, clicks `Start`, waits for async rendering without hardcoded sleeps, and asserts `"Hello World!"`. | Demonstrates flake-free synchronization for asynchronous UI rendering. |
-| **TC-05** | SauceDemo | `NEGATIVE` | Navigates directly to `/inventory.html` without logging in, verifies redirect back to `/` and error banner `"You can only access '/inventory.html' when you are logged in."`. | Verifies route-level access control so protected inventory cannot be bypassed via direct URL. |
-| **TC-06** | The Internet | `NEGATIVE` | Submits invalid credentials on `/login`, verifies user stays on `/login` and error flash banner displays `"Your username is invalid!"`. | Confirms server-side credential rejection and clear error feedback against unauthorized login attempts. |
+| ID | Website | Category | Frameworks | What It Checks | Why It Matters |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **TC-01** | SauceDemo | `E-COMMERCE` | All 3 (POM) | Logs in as `standard_user`, verifies `/inventory.html` (`Products`), adds `Sauce Labs Backpack` to cart, checks cart badge `1` and cart contents. | Validates the core revenue-critical login and add-to-cart user journey. |
+| **TC-02** | SauceDemo | `NEGATIVE` | All 3 (POM) | Attempts login as `locked_out_user`, verifies access is denied and error banner displays `"Sorry, this user has been locked out."`. | Confirms access-control enforcement and clear user-facing error handling. |
+| **TC-03** | The Internet | `UI CONTROLS` | All 3 (POM) | Opens `/checkboxes`, verifies initial states (unchecked, checked), toggles both, and asserts updated DOM states. | Validates interactive form control handling and DOM state transitions. |
+| **TC-04** | The Internet | `DYNAMIC UI` | All 3 (POM) | Opens `/dynamic_loading/2`, clicks `Start`, waits for async rendering without hardcoded sleeps, and asserts `"Hello World!"`. | Demonstrates flake-free synchronization for asynchronous UI rendering. |
+| **TC-05** | SauceDemo | `NEGATIVE` | All 3 (POM) | Navigates directly to `/inventory.html` without logging in, verifies redirect back to `/` and error banner `"You can only access '/inventory.html' when you are logged in."`. | Verifies route-level access control so protected inventory cannot be bypassed via direct URL. |
+| **TC-06** | The Internet | `NEGATIVE` | All 3 (POM) | Submits invalid credentials on `/login`, verifies user stays on `/login` and error flash banner displays `"Your username is invalid!"`. | Confirms server-side credential rejection and clear error feedback against unauthorized login attempts. |
+| **TC-07** | SauceDemo | `E-COMMERCE` | All 3 (POM) | Full E2E multi-item checkout (`Backpack` + `Bike Light`) verifying exact `Item Total ($39.98) + Tax = Grand Total` math and `"Thank you for your order!"` confirmation. | Validates revenue-critical checkout arithmetic and full multi-page transaction flow across 4 Page Objects. |
+| **TC-08** | The Internet & SauceDemo | `ACCESSIBILITY` | Playwright (`axe-core`) | Automated WCAG 2.0/2.1 Level A & AA (Section 508 aligned) audit across both practice apps, asserting zero violations. | Verifies federal Section 508 / WCAG compliance *(note: automated scans cover ~30–50% of technical rules and complement manual assistive-tech testing)*. |
 
 ---
 
