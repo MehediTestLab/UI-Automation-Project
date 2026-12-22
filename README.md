@@ -49,6 +49,8 @@ Automation Test/
 │   ├── __init__.py
 │   ├── report_generator.py              # Shared Executive Dark HTML Dashboard generator
 │   └── robot_listener.py                # Robot Framework v3 Listener for Graphical HTML Dashboard
+├── scripts/
+│   └── generate_suite_reports.py        # Generates Master Hub (reports/index.html) + Suites 01-03 reports
 ├── tests/
 │   ├── playwright_tests/                # Framework 1: Playwright + Pytest (Python)
 │   │   ├── conftest.py
@@ -63,6 +65,10 @@ Automation Test/
 │       ├── saucedemo.robot              # TC-01, TC-02, TC-05 & TC-07 (E2E Checkout)
 │       └── the_internet.robot           # TC-03, TC-04 & TC-06
 ├── reports/
+│   ├── index.html                       # Master UI Automation Portfolio Hub (Suites 01-03 · S01-TC01..S03-TC02)
+│   ├── suite01_saucedemo_report.html    # Suite 01: SauceDemo E-Commerce & Auth (S01-TC01..04 · 3-Framework Parity)
+│   ├── suite02_the_internet_report.html # Suite 02: The Internet Interactive & Async (S02-TC01..03 · 3-Framework Parity)
+│   ├── suite03_accessibility_report.html# Suite 03: Section 508 / WCAG 2.1 AA axe-core Audit (S03-TC01..02)
 │   ├── playwright-report/
 │   │   ├── ui_test_report.html          # Playwright Graphical HTML Report
 │   │   └── results.json
@@ -81,6 +87,10 @@ Automation Test/
 ```
 
 ---
+
+## Suite-Scoped Portfolio Hub (3 Suites · 9 Unique Test Cases · Zero Duplication)
+
+Open **`reports/index.html`** for the Master UI Automation Hub linking all 3 domain Suites (`S01-TC01`–`S01-TC04` SauceDemo, `S02-TC01`–`S02-TC03` The Internet, and `S03-TC01`–`S03-TC02` Section 508 / WCAG 2.1 AA Accessibility), showing Playwright, Selenium 4, and Robot Framework parity side-by-side. Regenerate anytime via `python scripts/generate_suite_reports.py`.
 
 ## Test Cases (22 Automated Executions: 8 Playwright + 7 Selenium + 7 Robot Framework)
 
