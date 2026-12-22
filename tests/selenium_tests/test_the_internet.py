@@ -111,3 +111,58 @@ def test_internet_dynamic_loading(driver: webdriver.Chrome, report_entry: dict[s
         "heading": heading,
         "rendered_text": finish_text,
     }
+
+
+def test_internet_invalid_login_rejection(driver: webdriver.Chrome, report_entry: dict[str, Any]) -> None:
+    """TC-06: Verify invalid credentials on /login are rejected with an error flash banner."""
+    target_url = f"{BASE_URL}/login"
+    report_entry.update(
+        {
+            "test_id": "TC-06",
+            "name": "The Internet — Invalid Form Authentication Rejection",
+            "short_name": "The Internet Invalid Login",
+            "site_name": "The Internet",
+            "base_url": BASE_URL,
+            "url": target_url,
+            "category": "NEGATIVE",
+            "description": (
+                "Submits invalid username and password credentials on /login and confirms the user "
+                "remains on the login page while displaying the expected error flash banner."
+            ),
+            "why_important": (
+                "Confirms server-side credential rejection and clear error feedback against unauthorized login attempts."
+            ),
+        }
+    )
+
+    wait = WebDriverWait(driver, 15)
+    start = time.perf_counter()
+
+    driver.get(target_url)
+    heading = wait.until(EC.visibility_of_element_located((By.TAG_NAME, "h2"))).text
+    assert heading == "Login Page"
+
+    driver.find_element(By.ID, "username").send_keys("invalid_user")
+    driver.find_element(By.ID, "password").send_keys("wrong_password")
+    driver.find_element(By.CSS_SELECTOR, "button[type='submit']").click()
+
+    flash_el = wait.until(EC.visibility_of_element_located((By.ID, "flash")))
+    assert driver.current_url == target_url
+    flash_classes = flash_el.get_attribute("class") or ""
+    flash_text = flash_el.text.strip()
+    assert "error" in flash_classes
+    assert "Your username is invalid!" in flash_text
+
+    report_entry["duration_ms"] = round((time.perf_counter() - start) * 1000, 1)
+    report_entry["assertions"] = [
+        {"label": "Login page heading equals 'Login Page'", "passed": True},
+        {"label": "User remains on /login after invalid credentials", "passed": True},
+        {"label": "Flash banner renders with error CSS class", "passed": True},
+        {"label": "Flash message contains 'Your username is invalid!'", "passed": True},
+    ]
+    report_entry["evidence"] = {
+        "heading": heading,
+        "final_url": driver.current_url,
+        "flash_classes": flash_classes,
+        "flash_message": flash_text.splitlines()[0].strip(),
+    }

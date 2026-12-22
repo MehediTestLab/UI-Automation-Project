@@ -6,7 +6,7 @@ A 100% Python, free & open-source automated UI testing suite covering two public
 2. **Selenium WebDriver + Pytest** (`tests/selenium_tests/`)
 3. **Robot Framework + SeleniumLibrary** (`tests/robot_tests/`)
 
-Each framework runs the same 4 end-to-end UI test cases and automatically generates an offline-ready **Executive Light Colorful Graphical HTML Report** with KPI cards, Pass/Fail SVG Donut chart, Execution Time Bar chart, per-website breakdown, interactive filters, and Print / Save as PDF support.
+Each framework runs the same 6 end-to-end UI test cases (3 positive/functional and 3 negative security/validation tests) and automatically generates an offline-ready **Executive Dark (`#0f172a`) Graphical HTML Report** with KPI cards, Pass/Fail SVG Donut chart, Execution Time Bar chart, per-website health cards, interactive filters, and Print / Save as PDF support.
 
 > **Working Preference Note:** All three frameworks live inside a single Python virtual environment (`.venv`). All tests are executed manually on demand — no automated cron jobs or background schedules are configured.
 
@@ -36,20 +36,20 @@ Each framework runs the same 4 end-to-end UI test cases and automatically genera
 Automation Test/
 ├── reporting/
 │   ├── __init__.py
-│   ├── report_generator.py              # Shared Executive Light Colorful HTML Dashboard generator
+│   ├── report_generator.py              # Shared Executive Dark HTML Dashboard generator
 │   └── robot_listener.py                # Robot Framework v3 Listener for Graphical HTML Dashboard
 ├── tests/
 │   ├── playwright_tests/                # Framework 1: Playwright + Pytest (Python)
 │   │   ├── conftest.py
-│   │   ├── test_saucedemo.py            # TC-01 & TC-02
-│   │   └── test_the_internet.py         # TC-03 & TC-04
+│   │   ├── test_saucedemo.py            # TC-01, TC-02 & TC-05
+│   │   └── test_the_internet.py         # TC-03, TC-04 & TC-06
 │   ├── selenium_tests/                  # Framework 2: Selenium WebDriver + Pytest (Python)
 │   │   ├── conftest.py
-│   │   ├── test_saucedemo.py            # TC-01 & TC-02
-│   │   └── test_the_internet.py         # TC-03 & TC-04
+│   │   ├── test_saucedemo.py            # TC-01, TC-02 & TC-05
+│   │   └── test_the_internet.py         # TC-03, TC-04 & TC-06
 │   └── robot_tests/                     # Framework 3: Robot Framework + SeleniumLibrary (Python)
-│       ├── saucedemo.robot              # TC-01 & TC-02
-│       └── the_internet.robot           # TC-03 & TC-04
+│       ├── saucedemo.robot              # TC-01, TC-02 & TC-05
+│       └── the_internet.robot           # TC-03, TC-04 & TC-06
 ├── reports/
 │   ├── playwright-report/
 │   │   ├── ui_test_report.html          # Playwright Graphical HTML Report
@@ -70,7 +70,7 @@ Automation Test/
 
 ---
 
-## Test Cases (4 Total — 2 per Website, Mirrored Across All 3 Frameworks)
+## Test Cases (6 Total — 3 per Website, Mirrored Across All 3 Frameworks)
 
 | ID | Website | Category | What It Checks | Why It Matters |
 | :--- | :--- | :--- | :--- | :--- |
@@ -78,6 +78,8 @@ Automation Test/
 | **TC-02** | SauceDemo | `NEGATIVE` | Attempts login as `locked_out_user`, verifies access is denied and error banner displays `"Sorry, this user has been locked out."`. | Confirms access-control enforcement and clear user-facing error handling. |
 | **TC-03** | The Internet | `UI CONTROLS` | Opens `/checkboxes`, verifies initial states (unchecked, checked), toggles both, and asserts updated DOM states. | Validates interactive form control handling and DOM state transitions. |
 | **TC-04** | The Internet | `DYNAMIC UI` | Opens `/dynamic_loading/2`, clicks `Start`, waits for async rendering without hardcoded sleeps, and asserts `"Hello World!"`. | Demonstrates flake-free synchronization for asynchronous UI rendering. |
+| **TC-05** | SauceDemo | `NEGATIVE` | Navigates directly to `/inventory.html` without logging in, verifies redirect back to `/` and error banner `"You can only access '/inventory.html' when you are logged in."`. | Verifies route-level access control so protected inventory cannot be bypassed via direct URL. |
+| **TC-06** | The Internet | `NEGATIVE` | Submits invalid credentials on `/login`, verifies user stays on `/login` and error flash banner displays `"Your username is invalid!"`. | Confirms server-side credential rejection and clear error feedback against unauthorized login attempts. |
 
 ---
 

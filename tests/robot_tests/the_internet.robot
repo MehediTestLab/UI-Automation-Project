@@ -56,3 +56,24 @@ The Internet — Dynamic Loading Async Element
     Click Button    css:#start button
     Wait Until Element Is Visible    css:#finish h4    timeout=20s
     Element Text Should Be    css:#finish h4    Hello World!
+
+The Internet — Invalid Form Authentication Rejection
+    [Documentation]
+    ...    test_id: TC-06
+    ...    short_name: The Internet Invalid Login
+    ...    site: The Internet
+    ...    base_url: https://the-internet.herokuapp.com
+    ...    url: https://the-internet.herokuapp.com/login
+    ...    category: NEGATIVE
+    ...    checks: Submits invalid username and password credentials on /login and confirms the user remains on the login page while displaying the expected error flash banner.
+    ...    why: Confirms server-side credential rejection and clear error feedback against unauthorized login attempts.
+    [Tags]    TC-06    TheInternet    negative
+    Open Clean Headless Chrome    ${INTERNET_URL}/login
+    Wait Until Element Is Visible    css:h2
+    Element Text Should Be    css:h2    Login Page
+    Input Text    id:username    invalid_user
+    Input Text    id:password    wrong_password
+    Click Button    css:button[type='submit']
+    Wait Until Element Is Visible    id:flash
+    Location Should Be    ${INTERNET_URL}/login
+    Element Should Contain    id:flash    Your username is invalid!

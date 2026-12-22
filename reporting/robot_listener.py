@@ -1,4 +1,4 @@
-"""Robot Framework Listener (API v3) that builds the Executive Light Colorful Graphical HTML Report.
+"""Robot Framework Listener (API v3) that builds the Executive Dark Graphical HTML Report.
 
 Usage:
     robot --listener reporting/robot_listener.py --outputdir reports/robot-report tests/robot_tests

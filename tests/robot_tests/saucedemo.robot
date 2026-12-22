@@ -61,3 +61,20 @@ SauceDemo — Locked-Out User Login Rejection
     Wait Until Element Is Visible    css:[data-test='error']
     Element Should Contain    css:[data-test='error']    Sorry, this user has been locked out.
     Location Should Be    ${SAUCEDEMO_URL}
+
+SauceDemo — Unauthorized Direct URL Access Rejection
+    [Documentation]
+    ...    test_id: TC-05
+    ...    short_name: SauceDemo Unauth Access
+    ...    site: SauceDemo
+    ...    base_url: https://www.saucedemo.com/
+    ...    url: https://www.saucedemo.com/inventory.html
+    ...    category: NEGATIVE
+    ...    checks: Navigates directly to /inventory.html without logging in and confirms the app redirects back to the login page with an explicit authentication-required error.
+    ...    why: Verifies route-level access control so protected product inventory cannot be bypassed via direct URL.
+    [Tags]    TC-05    SauceDemo    negative
+    Go To    ${SAUCEDEMO_URL}inventory.html
+    Wait Until Element Is Visible    css:[data-test='error']
+    Location Should Be    ${SAUCEDEMO_URL}
+    Element Should Contain    css:[data-test='error']    You can only access '/inventory.html' when you are logged in.
+    Element Should Be Visible    id:login-button

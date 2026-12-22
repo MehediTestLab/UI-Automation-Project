@@ -8,7 +8,7 @@
     "url": "https://www.saucedemo.com/",
     "category": "E-COMMERCE",
     "browser": "Chromium Headless (Playwright Python)",
-    "duration_ms": 1919.6,
+    "duration_ms": 4034.8,
     "description": "Logs in with standard_user, verifies navigation to the Products inventory page, adds 'Sauce Labs Backpack' to the shopping cart, and confirms the cart badge and item.",
     "why_important": "Validates the core revenue-critical authentication and add-to-cart e-commerce journey.",
     "assertions": [
@@ -47,7 +47,7 @@
     "url": "https://www.saucedemo.com/",
     "category": "NEGATIVE",
     "browser": "Chromium Headless (Playwright Python)",
-    "duration_ms": 1133.4,
+    "duration_ms": 553.1,
     "description": "Attempts to authenticate with locked_out_user and confirms access is denied while displaying the expected account lock error message.",
     "why_important": "Confirms access-control enforcement and clear user-facing error handling for suspended accounts.",
     "assertions": [
@@ -72,6 +72,44 @@
     "error_message": ""
   },
   {
+    "test_id": "TC-05",
+    "name": "SauceDemo — Unauthorized Direct URL Access Rejection",
+    "short_name": "SauceDemo Unauth Access",
+    "site_name": "SauceDemo",
+    "base_url": "https://www.saucedemo.com/",
+    "url": "https://www.saucedemo.com/inventory.html",
+    "category": "NEGATIVE",
+    "browser": "Chromium Headless (Playwright Python)",
+    "duration_ms": 522.5,
+    "description": "Navigates directly to /inventory.html without logging in and confirms the app redirects back to the login page with an explicit authentication-required error.",
+    "why_important": "Verifies route-level access control so protected product inventory cannot be bypassed via direct URL.",
+    "assertions": [
+      {
+        "label": "Direct /inventory.html visit redirects back to login URL",
+        "passed": true
+      },
+      {
+        "label": "Authentication-required error banner is visible",
+        "passed": true
+      },
+      {
+        "label": "Error explains /inventory.html requires login",
+        "passed": true
+      },
+      {
+        "label": "Login button remains visible (inventory not exposed)",
+        "passed": true
+      }
+    ],
+    "evidence": {
+      "requested_url": "https://www.saucedemo.com/inventory.html",
+      "redirected_url": "https://www.saucedemo.com/",
+      "error_banner_text": "Epic sadface: You can only access '/inventory.html' when you are logged in."
+    },
+    "status": "passed",
+    "error_message": ""
+  },
+  {
     "test_id": "TC-03",
     "name": "The Internet — Checkboxes State Toggle",
     "short_name": "The Internet Checkboxes",
@@ -80,7 +118,7 @@
     "url": "https://the-internet.herokuapp.com/checkboxes",
     "category": "UI CONTROLS",
     "browser": "Chromium Headless (Playwright Python)",
-    "duration_ms": 1400.5,
+    "duration_ms": 722.3,
     "description": "Navigates to /checkboxes, verifies default states (unchecked, checked), toggles both controls, and confirms updated DOM states.",
     "why_important": "Verifies interactive form input handling and reliable DOM state assertions.",
     "assertions": [
@@ -114,7 +152,7 @@
     "url": "https://the-internet.herokuapp.com/dynamic_loading/2",
     "category": "DYNAMIC UI",
     "browser": "Chromium Headless (Playwright Python)",
-    "duration_ms": 6344.4,
+    "duration_ms": 5833.2,
     "description": "Clicks Start on /dynamic_loading/2 and uses auto-waiting assertions to verify that the asynchronously rendered 'Hello World!' heading becomes visible.",
     "why_important": "Demonstrates flake-free asynchronous UI synchronization without hardcoded sleep delays.",
     "assertions": [
@@ -134,6 +172,45 @@
     "evidence": {
       "heading": "Dynamically Loaded Page Elements",
       "rendered_text": "Hello World!"
+    },
+    "status": "passed",
+    "error_message": ""
+  },
+  {
+    "test_id": "TC-06",
+    "name": "The Internet — Invalid Form Authentication Rejection",
+    "short_name": "The Internet Invalid Login",
+    "site_name": "The Internet",
+    "base_url": "https://the-internet.herokuapp.com",
+    "url": "https://the-internet.herokuapp.com/login",
+    "category": "NEGATIVE",
+    "browser": "Chromium Headless (Playwright Python)",
+    "duration_ms": 1962.8,
+    "description": "Submits invalid username and password credentials on /login and confirms the user remains on the login page while displaying the expected error flash banner.",
+    "why_important": "Confirms server-side credential rejection and clear error feedback against unauthorized login attempts.",
+    "assertions": [
+      {
+        "label": "Login page heading equals 'Login Page'",
+        "passed": true
+      },
+      {
+        "label": "User remains on /login after invalid credentials",
+        "passed": true
+      },
+      {
+        "label": "Flash banner renders with error CSS class",
+        "passed": true
+      },
+      {
+        "label": "Flash message contains 'Your username is invalid!'",
+        "passed": true
+      }
+    ],
+    "evidence": {
+      "heading": "Login Page",
+      "final_url": "https://the-internet.herokuapp.com/login",
+      "flash_classes": "flash error",
+      "flash_message": "Your username is invalid!"
     },
     "status": "passed",
     "error_message": ""

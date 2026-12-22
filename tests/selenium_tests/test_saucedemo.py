@@ -113,3 +113,50 @@ def test_saucedemo_locked_out_user_error(driver: webdriver.Chrome, report_entry:
         "current_url": driver.current_url,
         "error_banner_text": error_text,
     }
+
+
+def test_saucedemo_unauthorized_inventory_access(driver: webdriver.Chrome, report_entry: dict[str, Any]) -> None:
+    """TC-05: Verify unauthenticated direct navigation to /inventory.html is blocked."""
+    protected_url = f"{BASE_URL}inventory.html"
+    report_entry.update(
+        {
+            "test_id": "TC-05",
+            "name": "SauceDemo — Unauthorized Direct URL Access Rejection",
+            "short_name": "SauceDemo Unauth Access",
+            "site_name": "SauceDemo",
+            "base_url": BASE_URL,
+            "url": protected_url,
+            "category": "NEGATIVE",
+            "description": (
+                "Navigates directly to /inventory.html without logging in and confirms the app "
+                "redirects back to the login page with an explicit authentication-required error."
+            ),
+            "why_important": (
+                "Verifies route-level access control so protected product inventory cannot be bypassed via direct URL."
+            ),
+        }
+    )
+
+    wait = WebDriverWait(driver, 15)
+    start = time.perf_counter()
+
+    driver.get(protected_url)
+    wait.until(EC.url_to_be(BASE_URL))
+    error_el = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-test='error']")))
+    error_text = error_el.text
+    assert "You can only access '/inventory.html' when you are logged in." in error_text
+    login_btn = wait.until(EC.visibility_of_element_located((By.ID, "login-button")))
+    assert login_btn.is_displayed()
+
+    report_entry["duration_ms"] = round((time.perf_counter() - start) * 1000, 1)
+    report_entry["assertions"] = [
+        {"label": "Direct /inventory.html visit redirects back to login URL", "passed": True},
+        {"label": "Authentication-required error banner is visible", "passed": True},
+        {"label": "Error explains /inventory.html requires login", "passed": True},
+        {"label": "Login button remains visible (inventory not exposed)", "passed": True},
+    ]
+    report_entry["evidence"] = {
+        "requested_url": protected_url,
+        "redirected_url": driver.current_url,
+        "error_banner_text": error_text,
+    }

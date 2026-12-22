@@ -109,3 +109,49 @@ def test_saucedemo_locked_out_user_error(page: Page, report_entry: dict[str, Any
         "current_url": page.url,
         "error_banner_text": error_text,
     }
+
+
+def test_saucedemo_unauthorized_inventory_access(page: Page, report_entry: dict[str, Any]) -> None:
+    """TC-05: Verify unauthenticated direct navigation to /inventory.html is blocked."""
+    protected_url = f"{BASE_URL}inventory.html"
+    report_entry.update(
+        {
+            "test_id": "TC-05",
+            "name": "SauceDemo — Unauthorized Direct URL Access Rejection",
+            "short_name": "SauceDemo Unauth Access",
+            "site_name": "SauceDemo",
+            "base_url": BASE_URL,
+            "url": protected_url,
+            "category": "NEGATIVE",
+            "description": (
+                "Navigates directly to /inventory.html without logging in and confirms the app "
+                "redirects back to the login page with an explicit authentication-required error."
+            ),
+            "why_important": (
+                "Verifies route-level access control so protected product inventory cannot be bypassed via direct URL."
+            ),
+        }
+    )
+
+    start = time.perf_counter()
+    page.goto(protected_url, wait_until="domcontentloaded")
+
+    expect(page).to_have_url(BASE_URL)
+    error_locator = page.locator("[data-test='error']")
+    expect(error_locator).to_be_visible()
+    error_text = error_locator.inner_text()
+    assert "You can only access '/inventory.html' when you are logged in." in error_text
+    expect(page.locator("#login-button")).to_be_visible()
+
+    report_entry["duration_ms"] = round((time.perf_counter() - start) * 1000, 1)
+    report_entry["assertions"] = [
+        {"label": "Direct /inventory.html visit redirects back to login URL", "passed": True},
+        {"label": "Authentication-required error banner is visible", "passed": True},
+        {"label": "Error explains /inventory.html requires login", "passed": True},
+        {"label": "Login button remains visible (inventory not exposed)", "passed": True},
+    ]
+    report_entry["evidence"] = {
+        "requested_url": protected_url,
+        "redirected_url": page.url,
+        "error_banner_text": error_text,
+    }
