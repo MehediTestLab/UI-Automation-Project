@@ -142,7 +142,8 @@
     .code-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; }
     .code-lbl { font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:6px; }
     pre { background:#090f1d; border:1px solid var(--border); border-radius:12px; padding:13px 15px; overflow-x:auto; font-size:.77rem; color:#e2e8f0; max-height:260px; overflow-y:auto; line-height:1.5; }
-    .suite-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px; }
+    .suite-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    @media (max-width:760px) { .suite-grid { grid-template-columns:1fr; } }
     .suite-card { padding:22px 24px; border-left:5px solid var(--indigo); display:flex; flex-direction:column; gap:14px; }
     .suite-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
     .suite-badge { display:inline-block; font-size:.72rem; font-weight:800; padding:2px 10px; border-radius:999px; border:1px solid var(--indigo); margin-bottom:6px; text-transform:uppercase; }
@@ -189,7 +190,7 @@
           <span><strong>Architecture:</strong> Page Object Model (Playwright, Selenium, Robot)</span>
           <span><strong>Privacy Hygiene:</strong> Public Demo Sites Only (0 PII)</span>
         </div>
-        <span class="num">Generated: 2026-12-22 21:27:05 UTC</span>
+        <span class="num">Generated: 2026-12-25 04:51:57 UTC</span>
       </div>
     </header>
 
@@ -205,17 +206,17 @@
       </div>
       <div class="card kpi-card indigo">
         <div class="kpi-top"><span class="kpi-label">Playwright Avg</span><span class="kpi-icon">&#9889;</span></div>
-        <div class="kpi-value num">3507 ms</div>
+        <div class="kpi-value num">2720 ms</div>
         <div class="kpi-foot"><span class="mini-pill">Auto-wait</span><span class="kpi-hint">Chromium</span></div>
       </div>
       <div class="card kpi-card teal">
         <div class="kpi-top"><span class="kpi-label">Selenium Avg</span><span class="kpi-icon">&#9201;</span></div>
-        <div class="kpi-value num">6089 ms</div>
+        <div class="kpi-value num">2653 ms</div>
         <div class="kpi-foot"><span class="mini-pill">WebDriverWait</span><span class="kpi-hint">Explicit waits</span></div>
       </div>
       <div class="card kpi-card amber">
         <div class="kpi-top"><span class="kpi-label">Robot Avg</span><span class="kpi-icon">&#129302;</span></div>
-        <div class="kpi-value num">7734 ms</div>
+        <div class="kpi-value num">6175 ms</div>
         <div class="kpi-foot"><span class="mini-pill">Keyword Wait</span><span class="kpi-hint">SeleniumLib</span></div>
       </div></section>
 
@@ -236,18 +237,18 @@
         <div class="panel-head"><div><h2>Execution Time (S02-TC01 &rarr; S02-TC03)</h2><div class="panel-sub">Average headless browser duration per unique UI scenario</div></div><span class="tag-pill">Zero Duplication</span></div>
         <div class="bar-list">          <div class="bar-row">
             <div class="bar-label" title="S02-TC01: The Internet — Checkboxes State Toggle (POM)"><span class="bar-tc">S02-TC01</span><span>The Internet Checkboxes</span></div>
-            <div class="bar-track"><div class="bar-fill teal" style="width:57.1%;"></div></div>
-            <div class="bar-val num">4770 ms</div>
+            <div class="bar-track"><div class="bar-fill teal" style="width:30.9%;"></div></div>
+            <div class="bar-val num">2149 ms</div>
           </div>
           <div class="bar-row">
             <div class="bar-label" title="S02-TC02: The Internet — Dynamic Loading Async Element (POM)"><span class="bar-tc">S02-TC02</span><span>The Internet Dynamic Load</span></div>
             <div class="bar-track"><div class="bar-fill teal" style="width:100.0%;"></div></div>
-            <div class="bar-val num">8346 ms</div>
+            <div class="bar-val num">6962 ms</div>
           </div>
           <div class="bar-row">
             <div class="bar-label" title="S02-TC03: The Internet — Invalid Form Authentication Rejection"><span class="bar-tc">S02-TC03</span><span>The Internet Invalid Login</span></div>
-            <div class="bar-track"><div class="bar-fill teal" style="width:50.5%;"></div></div>
-            <div class="bar-val num">4214 ms</div>
+            <div class="bar-track"><div class="bar-fill teal" style="width:35.0%;"></div></div>
+            <div class="bar-val num">2436 ms</div>
           </div></div>
       </div>
     </section>
@@ -271,7 +272,7 @@
             <span class="test-title">The Internet — Checkboxes State Toggle (POM)</span>
           </div>
           <div class="test-right">
-            <span class="dur-pill num">PW 1397ms · Sel 7139ms · Rob 5773ms</span>
+            <span class="dur-pill num">PW 894ms · Sel 783ms · Rob 4769ms</span>
             <span class="status-pill passed">PASSED</span>
             <span class="chevron no-print">&#9660;</span>
           </div>
@@ -281,22 +282,22 @@
             <div class="info-box"><div class="lbl">Target Application</div><div class="val">The Internet</div></div>
             <div class="info-box"><div class="lbl">URL Under Test</div><div class="val mono">https://the-internet.herokuapp.com/checkboxes</div></div>
             <div class="info-box"><div class="lbl">Execution Frameworks</div><div class="val">Playwright · Selenium · Robot</div></div>
-            <div class="info-box"><div class="lbl">Measured Timing</div><div class="val mono num">PW 1397ms · Sel 7139ms · Rob 5773ms</div></div>
+            <div class="info-box"><div class="lbl">Measured Timing</div><div class="val mono num">PW 894ms · Sel 783ms · Rob 4769ms</div></div>
           </div>
           <div class="callout-grid">
             <div class="callout blue"><div class="callout-title">What This Test Checks</div><div>Navigates to /checkboxes via CheckboxesPage POM, verifies default states (unchecked, checked), toggles both controls, and confirms updated DOM states.</div></div>
             <div class="callout teal"><div class="callout-title">Why It Matters</div><div>Verifies interactive form input handling and reliable DOM state assertions.</div></div>
           </div>
           <div class="assertions-title">Verified Assertions (4)</div>
-          <ul class="assertions"><li><span class="chk">&#10004;</span><span>Page heading equals &#x27;Checkboxes&#x27;</span></li><li><span class="chk">&#10004;</span><span>Initial state: Checkbox 1 unchecked, Checkbox 2 checked</span></li><li><span class="chk">&#10004;</span><span>After toggle: Checkbox 1 checked, Checkbox 2 unchecked</span></li><li><span class="chk">&#10004;</span><span>3-Framework POM Parity Verified: Playwright (1397 ms) · Selenium (7139 ms) · Robot (5773 ms)</span></li></ul>
+          <ul class="assertions"><li><span class="chk">&#10004;</span><span>Page heading equals &#x27;Checkboxes&#x27;</span></li><li><span class="chk">&#10004;</span><span>Initial state: Checkbox 1 unchecked, Checkbox 2 checked</span></li><li><span class="chk">&#10004;</span><span>After toggle: Checkbox 1 checked, Checkbox 2 unchecked</span></li><li><span class="chk">&#10004;</span><span>3-Framework POM Parity Verified: Playwright (894 ms) · Selenium (783 ms) · Robot (4769 ms)</span></li></ul>
           <div class="code-grid">
             <div><div class="code-lbl">POM / Framework Coverage</div><pre>Suite: Suite 02 (S02-TC01)
 Engines: Playwright · Selenium · Robot
 Architecture: Page Object Model (POM) &amp; Headless Chromium/Chrome</pre></div>
             <div><div class="code-lbl">Verified DOM / Accessibility Evidence (JSON)</div><pre>{
-  &quot;playwright_ms&quot;: 1397.2,
-  &quot;selenium_ms&quot;: 7139.1,
-  &quot;robot_ms&quot;: 5773.4,
+  &quot;playwright_ms&quot;: 893.8,
+  &quot;selenium_ms&quot;: 783.2,
+  &quot;robot_ms&quot;: 4769.3,
   &quot;verified_dom_evidence&quot;: {
     &quot;architecture&quot;: &quot;Page Object Model (POM)&quot;,
     &quot;heading&quot;: &quot;Checkboxes&quot;,
@@ -316,7 +317,7 @@ Architecture: Page Object Model (POM) &amp; Headless Chromium/Chrome</pre></div>
             <span class="test-title">The Internet — Dynamic Loading Async Element (POM)</span>
           </div>
           <div class="test-right">
-            <span class="dur-pill num">PW 6533ms · Sel 7700ms · Rob 10806ms</span>
+            <span class="dur-pill num">PW 5847ms · Sel 5854ms · Rob 9184ms</span>
             <span class="status-pill passed">PASSED</span>
             <span class="chevron no-print">&#9660;</span>
           </div>
@@ -326,22 +327,22 @@ Architecture: Page Object Model (POM) &amp; Headless Chromium/Chrome</pre></div>
             <div class="info-box"><div class="lbl">Target Application</div><div class="val">The Internet</div></div>
             <div class="info-box"><div class="lbl">URL Under Test</div><div class="val mono">https://the-internet.herokuapp.com/dynamic_loading/2</div></div>
             <div class="info-box"><div class="lbl">Execution Frameworks</div><div class="val">Playwright · Selenium · Robot</div></div>
-            <div class="info-box"><div class="lbl">Measured Timing</div><div class="val mono num">PW 6533ms · Sel 7700ms · Rob 10806ms</div></div>
+            <div class="info-box"><div class="lbl">Measured Timing</div><div class="val mono num">PW 5847ms · Sel 5854ms · Rob 9184ms</div></div>
           </div>
           <div class="callout-grid">
             <div class="callout blue"><div class="callout-title">What This Test Checks</div><div>Clicks Start on /dynamic_loading/2 via DynamicLoadingPage POM and uses auto-waiting assertions to verify the asynchronously rendered &#x27;Hello World!&#x27; heading.</div></div>
             <div class="callout teal"><div class="callout-title">Why It Matters</div><div>Demonstrates flake-free asynchronous UI synchronization without hardcoded sleep delays.</div></div>
           </div>
           <div class="assertions-title">Verified Assertions (4)</div>
-          <ul class="assertions"><li><span class="chk">&#10004;</span><span>Dynamic Loading page heading verified</span></li><li><span class="chk">&#10004;</span><span>Clicked &#x27;Start&#x27; to trigger async rendering</span></li><li><span class="chk">&#10004;</span><span>Rendered element #finish h4 equals &#x27;Hello World!&#x27;</span></li><li><span class="chk">&#10004;</span><span>3-Framework POM Parity Verified: Playwright (6533 ms) · Selenium (7700 ms) · Robot (10806 ms)</span></li></ul>
+          <ul class="assertions"><li><span class="chk">&#10004;</span><span>Dynamic Loading page heading verified</span></li><li><span class="chk">&#10004;</span><span>Clicked &#x27;Start&#x27; to trigger async rendering</span></li><li><span class="chk">&#10004;</span><span>Rendered element #finish h4 equals &#x27;Hello World!&#x27;</span></li><li><span class="chk">&#10004;</span><span>3-Framework POM Parity Verified: Playwright (5847 ms) · Selenium (5854 ms) · Robot (9184 ms)</span></li></ul>
           <div class="code-grid">
             <div><div class="code-lbl">POM / Framework Coverage</div><pre>Suite: Suite 02 (S02-TC02)
 Engines: Playwright · Selenium · Robot
 Architecture: Page Object Model (POM) &amp; Headless Chromium/Chrome</pre></div>
             <div><div class="code-lbl">Verified DOM / Accessibility Evidence (JSON)</div><pre>{
-  &quot;playwright_ms&quot;: 6532.9,
-  &quot;selenium_ms&quot;: 7699.6,
-  &quot;robot_ms&quot;: 10806.4,
+  &quot;playwright_ms&quot;: 5846.8,
+  &quot;selenium_ms&quot;: 5854.0,
+  &quot;robot_ms&quot;: 9183.9,
   &quot;verified_dom_evidence&quot;: {
     &quot;architecture&quot;: &quot;Page Object Model (POM)&quot;,
     &quot;heading&quot;: &quot;Dynamically Loaded Page Elements&quot;,
@@ -360,7 +361,7 @@ Architecture: Page Object Model (POM) &amp; Headless Chromium/Chrome</pre></div>
             <span class="test-title">The Internet — Invalid Form Authentication Rejection</span>
           </div>
           <div class="test-right">
-            <span class="dur-pill num">PW 2592ms · Sel 3429ms · Rob 6621ms</span>
+            <span class="dur-pill num">PW 1418ms · Sel 1321ms · Rob 4571ms</span>
             <span class="status-pill passed">PASSED</span>
             <span class="chevron no-print">&#9660;</span>
           </div>
@@ -370,22 +371,22 @@ Architecture: Page Object Model (POM) &amp; Headless Chromium/Chrome</pre></div>
             <div class="info-box"><div class="lbl">Target Application</div><div class="val">The Internet</div></div>
             <div class="info-box"><div class="lbl">URL Under Test</div><div class="val mono">https://the-internet.herokuapp.com/login</div></div>
             <div class="info-box"><div class="lbl">Execution Frameworks</div><div class="val">Playwright · Selenium · Robot</div></div>
-            <div class="info-box"><div class="lbl">Measured Timing</div><div class="val mono num">PW 2592ms · Sel 3429ms · Rob 6621ms</div></div>
+            <div class="info-box"><div class="lbl">Measured Timing</div><div class="val mono num">PW 1418ms · Sel 1321ms · Rob 4571ms</div></div>
           </div>
           <div class="callout-grid">
             <div class="callout blue"><div class="callout-title">What This Test Checks</div><div>Submits invalid username and password credentials on /login via FormAuthPage POM and confirms the user remains on the login page with the expected error flash banner.</div></div>
             <div class="callout teal"><div class="callout-title">Why It Matters</div><div>Confirms server-side credential rejection and clear error feedback against unauthorized login attempts.</div></div>
           </div>
           <div class="assertions-title">Verified Assertions (5)</div>
-          <ul class="assertions"><li><span class="chk">&#10004;</span><span>Login page heading equals &#x27;Login Page&#x27;</span></li><li><span class="chk">&#10004;</span><span>User remains on /login after invalid credentials</span></li><li><span class="chk">&#10004;</span><span>Flash banner renders with error CSS class</span></li><li><span class="chk">&#10004;</span><span>Flash message contains &#x27;Your username is invalid!&#x27;</span></li><li><span class="chk">&#10004;</span><span>3-Framework POM Parity Verified: Playwright (2592 ms) · Selenium (3429 ms) · Robot (6621 ms)</span></li></ul>
+          <ul class="assertions"><li><span class="chk">&#10004;</span><span>Login page heading equals &#x27;Login Page&#x27;</span></li><li><span class="chk">&#10004;</span><span>User remains on /login after invalid credentials</span></li><li><span class="chk">&#10004;</span><span>Flash banner renders with error CSS class</span></li><li><span class="chk">&#10004;</span><span>Flash message contains &#x27;Your username is invalid!&#x27;</span></li><li><span class="chk">&#10004;</span><span>3-Framework POM Parity Verified: Playwright (1418 ms) · Selenium (1321 ms) · Robot (4571 ms)</span></li></ul>
           <div class="code-grid">
             <div><div class="code-lbl">POM / Framework Coverage</div><pre>Suite: Suite 02 (S02-TC03)
 Engines: Playwright · Selenium · Robot
 Architecture: Page Object Model (POM) &amp; Headless Chromium/Chrome</pre></div>
             <div><div class="code-lbl">Verified DOM / Accessibility Evidence (JSON)</div><pre>{
-  &quot;playwright_ms&quot;: 2592.0,
-  &quot;selenium_ms&quot;: 3429.1,
-  &quot;robot_ms&quot;: 6620.7,
+  &quot;playwright_ms&quot;: 1418.3,
+  &quot;selenium_ms&quot;: 1320.7,
+  &quot;robot_ms&quot;: 4570.6,
   &quot;verified_dom_evidence&quot;: {
     &quot;heading&quot;: &quot;Login Page&quot;,
     &quot;final_url&quot;: &quot;https://the-internet.herokuapp.com/login&quot;,
@@ -413,7 +414,7 @@ Architecture: Page Object Model (POM) &amp; Headless Chromium/Chrome</pre></div>
       });
     }
     const chart = echarts.init(document.getElementById('suiteChart'));
-    chart.setOption({"tooltip": {"trigger": "axis", "axisPointer": {"type": "shadow"}}, "legend": {"textStyle": {"color": "#cbd5e1", "fontSize": 11}, "top": 0}, "grid": {"left": 26, "right": 26, "top": 48, "bottom": 24, "containLabel": true}, "xAxis": {"type": "category", "data": ["S02-TC01\nThe Internet Check", "S02-TC02\nThe Internet Dynam", "S02-TC03\nThe Internet Inval"], "axisLabel": {"color": "#cbd5e1", "fontSize": 10, "interval": 0}, "axisLine": {"lineStyle": {"color": "#334155"}}}, "yAxis": {"type": "value", "name": "ms", "nameGap": 14, "nameTextStyle": {"color": "#94a3b8"}, "axisLabel": {"color": "#94a3b8", "fontSize": 11}, "splitLine": {"lineStyle": {"color": "rgba(51,65,85,.55)"}}}, "series": [{"name": "Playwright", "type": "bar", "data": [1397.2, 6532.9, 2592.0], "itemStyle": {"color": "#38bdf8", "borderRadius": [4, 4, 0, 0]}}, {"name": "Selenium 4", "type": "bar", "data": [7139.1, 7699.6, 3429.1], "itemStyle": {"color": "#2dd4bf", "borderRadius": [4, 4, 0, 0]}}, {"name": "Robot Framework", "type": "bar", "data": [5773.4, 10806.4, 6620.7], "itemStyle": {"color": "#f59e0b", "borderRadius": [4, 4, 0, 0]}}]});
+    chart.setOption({"tooltip": {"trigger": "axis", "axisPointer": {"type": "shadow"}}, "legend": {"textStyle": {"color": "#cbd5e1", "fontSize": 11}, "top": 0}, "grid": {"left": 26, "right": 26, "top": 48, "bottom": 24, "containLabel": true}, "xAxis": {"type": "category", "data": ["S02-TC01\nThe Internet Check", "S02-TC02\nThe Internet Dynam", "S02-TC03\nThe Internet Inval"], "axisLabel": {"color": "#cbd5e1", "fontSize": 10, "interval": 0}, "axisLine": {"lineStyle": {"color": "#334155"}}}, "yAxis": {"type": "value", "name": "ms", "nameGap": 14, "nameTextStyle": {"color": "#94a3b8"}, "axisLabel": {"color": "#94a3b8", "fontSize": 11}, "splitLine": {"lineStyle": {"color": "rgba(51,65,85,.55)"}}}, "series": [{"name": "Playwright", "type": "bar", "data": [893.8, 5846.8, 1418.3], "itemStyle": {"color": "#38bdf8", "borderRadius": [4, 4, 0, 0]}}, {"name": "Selenium 4", "type": "bar", "data": [783.2, 5854.0, 1320.7], "itemStyle": {"color": "#2dd4bf", "borderRadius": [4, 4, 0, 0]}}, {"name": "Robot Framework", "type": "bar", "data": [4769.3, 9183.9, 4570.6], "itemStyle": {"color": "#f59e0b", "borderRadius": [4, 4, 0, 0]}}]});
     window.addEventListener('resize', () => chart.resize());
   </script>
 </body>

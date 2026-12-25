@@ -1,16 +1,17 @@
 """Generate Suite-Scoped Executive Dark (#0f172a) HTML Reports & Master Portfolio Hub
 for the UI Automation Project (Playwright + Selenium + Robot Framework).
 
-Organizes tests into 3 distinct UI-domain Suites with ZERO duplication (9 unique TCs:
-S01-TC01..S01-TC04, S02-TC01..S02-TC03, and S03-TC01..S03-TC02), showing 3-framework
-POM execution parity (Playwright, Selenium, Robot Framework) inside every card and
-interactive Apache ECharts latency comparisons.
+Organizes tests into 4 distinct UI-domain Suites with ZERO duplication (11 unique TCs:
+S01-TC01..S01-TC04, S02-TC01..S02-TC03, S03-TC01..S03-TC02, and S04-TC01..S04-TC02),
+showing 3-framework POM execution parity (Playwright, Selenium, Robot Framework) inside
+every card and interactive Apache ECharts latency comparisons.
 
 Outputs:
   - reports/index.html                         (Master UI Automation Hub)
   - reports/suite01_saucedemo_report.html      (Suite 01: S01-TC01..S01-TC04)
   - reports/suite02_the_internet_report.html   (Suite 02: S02-TC01..S02-TC03)
   - reports/suite03_accessibility_report.html  (Suite 03: S03-TC01..S03-TC02)
+  - reports/suite04_demoqa_report.html         (Suite 04: S04-TC01..S04-TC02)
 """
 
 from __future__ import annotations
@@ -165,7 +166,8 @@ COMMON_CSS = """
     .code-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; }
     .code-lbl { font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:6px; }
     pre { background:#090f1d; border:1px solid var(--border); border-radius:12px; padding:13px 15px; overflow-x:auto; font-size:.77rem; color:#e2e8f0; max-height:260px; overflow-y:auto; line-height:1.5; }
-    .suite-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px; }
+    .suite-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    @media (max-width:760px) { .suite-grid { grid-template-columns:1fr; } }
     .suite-card { padding:22px 24px; border-left:5px solid var(--indigo); display:flex; flex-direction:column; gap:14px; }
     .suite-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
     .suite-badge { display:inline-block; font-size:.72rem; font-weight:800; padding:2px 10px; border-radius:999px; border:1px solid var(--indigo); margin-bottom:6px; text-transform:uppercase; }
@@ -411,11 +413,26 @@ Architecture: Page Object Model (POM) &amp; Headless Chromium/Chrome</pre></div>
 </html>"""
 
 
-def render_hub(suites: list[dict], pw_avg: float, sel_avg: float, rob_avg: float, generated_utc: str) -> str:
+def render_hub(
+    suites: list[dict],
+    pw_avg: float,
+    sel_avg: float,
+    rob_avg: float,
+    shared_count: int,
+    total_runs: int,
+    wcag_rules_total: int,
+    generated_utc: str,
+) -> str:
+    suite_count = len(suites)
+    last_suite_num = f"{suite_count:02d}"
+    next_suite_num = f"{suite_count + 1:02d}"
     total_tcs = sum(len(s["items"]) for s in suites)
+    first_tc_id = suites[0]["items"][0]["id"]
+    last_tc_id = suites[-1]["items"][-1]["id"]
     circ = round(2.0 * math.pi * 72.0, 2)
     cards_html = []
     rows_html = []
+    filter_btns = [f'<button class="filter-btn active" onclick="filterHub(\'all\', this)">All ({total_tcs})</button>']
 
     for s in suites:
         chips = "".join(f'<span class="tc-chip mono">{html.escape(x["id"])}</span>' for x in s["items"])
@@ -432,6 +449,9 @@ def render_hub(suites: list[dict], pw_avg: float, sel_avg: float, rob_avg: float
         <div class="suite-metrics num"><span>{html.escape(s['m_left'])}</span><span>{html.escape(s['m_right'])}</span></div>
         <div><a class="open-btn" href="{html.escape(s['file'])}">Open {html.escape(s['id'])} Report &rarr;</a></div>
       </article>""")
+        filter_btns.append(
+            f'<button class="filter-btn" onclick="filterHub(\'{html.escape(s["key"])}\', this)">{html.escape(s["id"])}: {html.escape(s["filter_label"])} ({len(s["items"])})</button>'
+        )
         for x in s["items"]:
             rows_html.append(f"""        <tr data-suite="{s['key']}">
           <td><span class="tc-id">{html.escape(x['id'])}</span></td>
@@ -466,7 +486,7 @@ def render_hub(suites: list[dict], pw_avg: float, sel_avg: float, rob_avg: float
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="{FAVICON}" />
-  <title>UI Automation Portfolio Hub — Suites 01 to 03 ({total_tcs} Unique TCs)</title>
+  <title>UI Automation Portfolio Hub — Suites 01 to {last_suite_num} ({total_tcs} Unique TCs)</title>
   <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
   <style>{COMMON_CSS}</style>
 </head>
@@ -475,32 +495,32 @@ def render_hub(suites: list[dict], pw_avg: float, sel_avg: float, rob_avg: float
     <header class="card header-card">
       <div class="header-banner">
         <div>
-          <div class="header-pill"><span>&#10004; All {total_tcs}/{total_tcs} Unique UI &amp; Accessibility Checks Passing</span><span>&middot;</span><span>Suite-Scoped Architecture (S01&ndash;S03)</span></div>
+          <div class="header-pill"><span>&#10004; All {total_tcs}/{total_tcs} Unique UI &amp; Accessibility Checks Passing</span><span>&middot;</span><span>Suite-Scoped Architecture (S01&ndash;S{last_suite_num})</span></div>
           <h1>UI Automation &amp; Accessibility Portfolio &mdash; Master Hub</h1>
           <div class="header-sub">
             <span>Frameworks: <strong>Playwright + Selenium 4 + Robot Framework (POM) + axe-core WCAG 2.1 AA</strong></span>
-            <span>Suites: <strong class="num">3 Distinct UI Suites</strong></span>
-            <span>Unique TCs: <strong class="num">S01-TC01 &rarr; S03-TC02 ({total_tcs} Zero-Duplication Cases)</strong></span>
+            <span>Suites: <strong class="num">{suite_count} Distinct UI Suites</strong></span>
+            <span>Unique TCs: <strong class="num">{html.escape(first_tc_id)} &rarr; {html.escape(last_tc_id)} ({total_tcs} Zero-Duplication Cases)</strong></span>
           </div>
         </div>
         <button type="button" class="print-btn no-print" onclick="window.print()"><span>&#128424; Print / Save as PDF</span></button>
       </div>
       <div class="meta-strip">
         <div class="meta-strip-left">
-          <span><span class="status-dot"></span><strong>Portfolio Status:</strong> 3/3 Suites Green (22 Total Framework Runs)</span>
+          <span><span class="status-dot"></span><strong>Portfolio Status:</strong> {suite_count}/{suite_count} Suites Green ({total_runs} Total Framework Runs)</span>
           <span><strong>Numbering Standard:</strong> Suite-Scoped Unique IDs (S0X-TCXX) &mdash; Expandable</span>
-          <span><strong>Compliance:</strong> 40 WCAG 2.1 AA / Section 508 Rules Passed (0 Violations)</span>
+          <span><strong>Compliance:</strong> {wcag_rules_total} WCAG 2.1 AA / Section 508 Rules Passed (0 Violations)</span>
         </div>
         <span class="num">Generated: {html.escape(generated_utc)}</span>
       </div>
     </header>
 
     <section class="kpi-grid">
-      <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Active Suites</span><span class="kpi-icon">&#128193;</span></div><div class="kpi-value num">3</div><div class="kpi-foot"><span class="mini-pill">Suite 01 &ndash; 03</span><span class="kpi-hint">Zero overlap</span></div></div>
-      <div class="card kpi-card emerald"><div class="kpi-top"><span class="kpi-label">Unique TCs</span><span class="kpi-icon">&#10004;</span></div><div class="kpi-value num">{total_tcs}/{total_tcs}</div><div class="kpi-foot"><span class="mini-pill">100% Passed</span><span class="kpi-hint">S01..S03</span></div></div>
+      <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Active Suites</span><span class="kpi-icon">&#128193;</span></div><div class="kpi-value num">{suite_count}</div><div class="kpi-foot"><span class="mini-pill">Suite 01 &ndash; {last_suite_num}</span><span class="kpi-hint">Zero overlap</span></div></div>
+      <div class="card kpi-card emerald"><div class="kpi-top"><span class="kpi-label">Unique TCs</span><span class="kpi-icon">&#10004;</span></div><div class="kpi-value num">{total_tcs}/{total_tcs}</div><div class="kpi-foot"><span class="mini-pill">100% Passed</span><span class="kpi-hint">S01..S{last_suite_num}</span></div></div>
       <div class="card kpi-card indigo"><div class="kpi-top"><span class="kpi-label">Playwright Avg</span><span class="kpi-icon">&#9889;</span></div><div class="kpi-value num">{pw_avg:.0f} ms</div><div class="kpi-foot"><span class="mini-pill">Fastest engine</span><span class="kpi-hint">Chromium POM</span></div></div>
       <div class="card kpi-card teal"><div class="kpi-top"><span class="kpi-label">Selenium Avg</span><span class="kpi-icon">&#9201;</span></div><div class="kpi-value num">{sel_avg:.0f} ms</div><div class="kpi-foot"><span class="mini-pill">WebDriver 4</span><span class="kpi-hint">Chrome POM</span></div></div>
-      <div class="card kpi-card amber"><div class="kpi-top"><span class="kpi-label">WCAG / 508</span><span class="kpi-icon">&#9855;</span></div><div class="kpi-value num">40 Rules</div><div class="kpi-foot"><span class="mini-pill">0 Violations</span><span class="kpi-hint">axe-core AA</span></div></div>
+      <div class="card kpi-card amber"><div class="kpi-top"><span class="kpi-label">WCAG / 508</span><span class="kpi-icon">&#9855;</span></div><div class="kpi-value num">{wcag_rules_total} Rules</div><div class="kpi-foot"><span class="mini-pill">0 Violations</span><span class="kpi-hint">axe-core AA</span></div></div>
     </section>
 
     <section class="charts-grid">
@@ -517,7 +537,7 @@ def render_hub(suites: list[dict], pw_avg: float, sel_avg: float, rob_avg: float
         </div>
       </div>
       <div class="card panel">
-        <div class="panel-head"><div><h2>Cross-Framework Speed Comparison (Shared 7 UI Flows)</h2><div class="panel-sub">Mean headless test duration across Playwright, Selenium 4, and Robot Framework (ms)</div></div><span class="tag-pill">Apache ECharts</span></div>
+        <div class="panel-head"><div><h2>Cross-Framework Speed Comparison (Shared {shared_count} UI Flows)</h2><div class="panel-sub">Mean headless test duration across Playwright, Selenium 4, and Robot Framework (ms)</div></div><span class="tag-pill">Apache ECharts</span></div>
         <div id="hubChart" class="chart-box" style="height:260px;"></div>
       </div>
     </section>
@@ -527,10 +547,7 @@ def render_hub(suites: list[dict], pw_avg: float, sel_avg: float, rob_avg: float
     <section class="toolbar">
       <h2>Master Unique UI Test Case Registry ({total_tcs} Non-Duplicated Scenarios)</h2>
       <div class="filter-group no-print">
-        <button class="filter-btn active" onclick="filterHub('all', this)">All ({total_tcs})</button>
-        <button class="filter-btn" onclick="filterHub('s01', this)">Suite 01: SauceDemo (4)</button>
-        <button class="filter-btn" onclick="filterHub('s02', this)">Suite 02: The Internet (3)</button>
-        <button class="filter-btn" onclick="filterHub('s03', this)">Suite 03: Accessibility (2)</button>
+        {chr(10).join(filter_btns)}
       </div>
     </section>
 
@@ -542,7 +559,7 @@ def render_hub(suites: list[dict], pw_avg: float, sel_avg: float, rob_avg: float
     </section>
 
     <footer class="card footer">
-      <span><strong>UI Automation Portfolio Hub</strong> &bull; Modular Suite-Scoped IDs (S01&ndash;S03, expandable to S04+)</span>
+      <span><strong>UI Automation Portfolio Hub</strong> &bull; Modular Suite-Scoped IDs (S01&ndash;S{last_suite_num}, expandable to S{next_suite_num}+)</span>
       <span class="num">Executive Dark Standard &bull; Zero Duplication &bull; Print / PDF Ready</span>
     </footer>
   </div>
@@ -718,19 +735,49 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    shared7 = s01 + s02
-    pw_avg = round(sum(x["pw_ms"] for x in shared7) / len(shared7), 1)
-    sel_avg = round(sum(x["sel_ms"] for x in shared7) / len(shared7), 1)
-    rob_avg = round(sum(x["rob_ms"] for x in shared7) / len(shared7), 1)
+    # Suite 04: DemoQA Complex Forms & Web Tables CRUD (2 unique TCs)
+    s04 = _merge_3way(pw_map, sel_map, rob_map, [
+        ("S04-TC01", "TC-09"),
+        ("S04-TC02", "TC-10"),
+    ])
+
+    # Write Suite 04
+    (REPORTS_DIR / "suite04_demoqa_report.html").write_text(
+        render_suite_html(
+            "Suite 04", "DemoQA Practice Form & Web Tables CRUD", "https://demoqa.com/ (Forms & Web Tables)", s04, "amber",
+            "3-Framework Execution Comparison (DemoQA Flows)", "Headless browser execution duration across Playwright, Selenium 4, and Robot Framework (ms)",
+            _chart_3way(s04),
+            [
+                ("Suite 04 Cases", "&#9776;", "2", "S04-TC01..02", "Zero duplication", ""),
+                ("Pass Rate", "&#10004;", "100%", "6/6 Runs", "3 frameworks", "emerald"),
+                ("Playwright Avg", "&#9889;", f"{sum(x['pw_ms'] for x in s04)/len(s04):.0f} ms", "Chromium POM", "Fastest", "indigo"),
+                ("Selenium Avg", "&#9201;", f"{sum(x['sel_ms'] for x in s04)/len(s04):.0f} ms", "ChromeDriver", "WebDriver 4", "teal"),
+                ("Robot Avg", "&#129302;", f"{sum(x['rob_ms'] for x in s04)/len(s04):.0f} ms", "Keyword POM", "SeleniumLib", "amber"),
+            ],
+            now_utc,
+        ),
+        encoding="utf-8",
+    )
+
+    shared_ui = s01 + s02 + s04
+    pw_avg = round(sum(x["pw_ms"] for x in shared_ui) / len(shared_ui), 1)
+    sel_avg = round(sum(x["sel_ms"] for x in shared_ui) / len(shared_ui), 1)
+    rob_avg = round(sum(x["rob_ms"] for x in shared_ui) / len(shared_ui), 1)
+    total_runs = len(pw_map) + len(sel_map) + len(rob_map)
+    wcag_rules_total = ti_ev.get("passed_rules_count", 22) + sd_ev.get("passed_rules_count", 18)
 
     suites = [
-        {"id": "Suite 01", "key": "s01", "title": "SauceDemo E-Commerce POM & Auth Flows", "target": "https://www.saucedemo.com/ (3 Frameworks)", "file": "suite01_saucedemo_report.html", "accent": "#38bdf8", "items": s01, "m_left": "12/12 framework runs passed", "m_right": "Login, Cart, Guard & E2E Math"},
-        {"id": "Suite 02", "key": "s02", "title": "The Internet Interactive & Async UI Controls", "target": "https://the-internet.herokuapp.com/ (3 Frameworks)", "file": "suite02_the_internet_report.html", "accent": "#2dd4bf", "items": s02, "m_left": "9/9 framework runs passed", "m_right": "Checkboxes, Async Wait & Auth Guard"},
-        {"id": "Suite 03", "key": "s03", "title": "Section 508 & WCAG 2.1 AA Accessibility Audit", "target": "The Internet & SauceDemo (Deque axe-core)", "file": "suite03_accessibility_report.html", "accent": "#a78bfa", "items": s03, "m_left": "40 WCAG rules passed", "m_right": "0 Critical/Serious Violations"},
+        {"id": "Suite 01", "key": "s01", "filter_label": "SauceDemo", "title": "SauceDemo E-Commerce POM & Auth Flows", "target": "https://www.saucedemo.com/ (3 Frameworks)", "file": "suite01_saucedemo_report.html", "accent": "#38bdf8", "items": s01, "m_left": "12/12 framework runs passed", "m_right": "Login, Cart, Guard & E2E Math"},
+        {"id": "Suite 02", "key": "s02", "filter_label": "The Internet", "title": "The Internet Interactive & Async UI Controls", "target": "https://the-internet.herokuapp.com/ (3 Frameworks)", "file": "suite02_the_internet_report.html", "accent": "#2dd4bf", "items": s02, "m_left": "9/9 framework runs passed", "m_right": "Checkboxes, Async Wait & Auth Guard"},
+        {"id": "Suite 03", "key": "s03", "filter_label": "Accessibility", "title": "Section 508 & WCAG 2.1 AA Accessibility Audit", "target": "The Internet & SauceDemo (Deque axe-core)", "file": "suite03_accessibility_report.html", "accent": "#a78bfa", "items": s03, "m_left": f"{wcag_rules_total} WCAG rules passed", "m_right": "0 Critical/Serious Violations"},
+        {"id": "Suite 04", "key": "s04", "filter_label": "DemoQA", "title": "DemoQA Practice Form & Web Tables CRUD", "target": "https://demoqa.com/ (3 Frameworks)", "file": "suite04_demoqa_report.html", "accent": "#f59e0b", "items": s04, "m_left": "6/6 framework runs passed", "m_right": "Form Validation, Modal & Table CRUD"},
     ]
-    (REPORTS_DIR / "index.html").write_text(render_hub(suites, pw_avg, sel_avg, rob_avg, now_utc), encoding="utf-8")
+    (REPORTS_DIR / "index.html").write_text(
+        render_hub(suites, pw_avg, sel_avg, rob_avg, len(shared_ui), total_runs, wcag_rules_total, now_utc),
+        encoding="utf-8",
+    )
     print(f"Generated UI Suite-Scoped Reports & Master Hub in {REPORTS_DIR}")
-    print(f"  Suites: 3 | Unique TCs: {len(s01) + len(s02) + len(s03)} (S01-TC01..S03-TC02)")
+    print(f"  Suites: {len(suites)} | Unique TCs: {len(s01) + len(s02) + len(s03) + len(s04)} (S01-TC01..S04-TC02)")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,226 @@
 [
   {
+    "test_id": "TC-09",
+    "name": "DemoQA — Practice Form Validation & Submission Modal (POM)",
+    "short_name": "DemoQA Practice Form",
+    "site_name": "DemoQA",
+    "base_url": "https://demoqa.com",
+    "url": "https://demoqa.com/automation-practice-form",
+    "category": "FORMS",
+    "browser": "Chrome Headless (Robot SeleniumLibrary)",
+    "duration_ms": 8788.7,
+    "description": "Submits an empty Practice Form to confirm required-field validation, then fills student details, submits, and verifies the confirmation modal summary table.",
+    "why_important": "Validates both negative client-side required-field constraints and accurate end-to-end form submission rendering across inputs, radios, checkboxes, and modals.",
+    "assertions": [
+      {
+        "label": "Open DemoQA Page In Headless Chrome (${DQ_FORM_PATH})",
+        "passed": true
+      },
+      {
+        "label": "Wait Until Element Is Visible (${DQ_FIRST_NAME})",
+        "passed": true
+      },
+      {
+        "label": "Dismiss DemoQA Overlays",
+        "passed": true
+      },
+      {
+        "label": "Element Text Should Be (css:h1, Practice Form)",
+        "passed": true
+      },
+      {
+        "label": "Verify Empty Practice Form Validation",
+        "passed": true
+      },
+      {
+        "label": "Fill And Submit Practice Form (Test, Student)",
+        "passed": true
+      },
+      {
+        "label": "Wait Until Element Is Visible (${DQ_MODAL_CONTENT})",
+        "passed": true
+      },
+      {
+        "label": "Element Text Should Be (${DQ_MODAL_TITLE}, Thanks for submitting the form)",
+        "passed": true
+      },
+      {
+        "label": "Element Should Contain (${DQ_MODAL_BODY}, Test Student)",
+        "passed": true
+      },
+      {
+        "label": "Element Should Contain (${DQ_MODAL_BODY}, Male)",
+        "passed": true
+      },
+      {
+        "label": "Element Should Contain (${DQ_MODAL_BODY}, 1234567890)",
+        "passed": true
+      },
+      {
+        "label": "Element Should Contain (${DQ_MODAL_BODY}, Sports)",
+        "passed": true
+      },
+      {
+        "label": "Element Should Contain (${DQ_MODAL_BODY}, 123 QA Automation Ave)",
+        "passed": true
+      }
+    ],
+    "evidence": {
+      "robot_tags": [
+        "DemoQA",
+        "forms",
+        "pom",
+        "TC-09"
+      ],
+      "executed_keywords": [
+        "Open DemoQA Page In Headless Chrome (${DQ_FORM_PATH})",
+        "Wait Until Element Is Visible (${DQ_FIRST_NAME})",
+        "Dismiss DemoQA Overlays",
+        "Element Text Should Be (css:h1, Practice Form)",
+        "Verify Empty Practice Form Validation",
+        "Fill And Submit Practice Form (Test, Student)",
+        "Wait Until Element Is Visible (${DQ_MODAL_CONTENT})",
+        "Element Text Should Be (${DQ_MODAL_TITLE}, Thanks for submitting the form)",
+        "Element Should Contain (${DQ_MODAL_BODY}, Test Student)",
+        "Element Should Contain (${DQ_MODAL_BODY}, Male)",
+        "Element Should Contain (${DQ_MODAL_BODY}, 1234567890)",
+        "Element Should Contain (${DQ_MODAL_BODY}, Sports)",
+        "Element Should Contain (${DQ_MODAL_BODY}, 123 QA Automation Ave)"
+      ],
+      "robot_status": "PASS"
+    },
+    "status": "passed",
+    "error_message": ""
+  },
+  {
+    "test_id": "TC-10",
+    "name": "DemoQA — Web Tables Add, Search & Delete Record (POM)",
+    "short_name": "DemoQA Web Tables CRUD",
+    "site_name": "DemoQA",
+    "base_url": "https://demoqa.com",
+    "url": "https://demoqa.com/webtables",
+    "category": "TABLES",
+    "browser": "Chrome Headless (Robot SeleniumLibrary)",
+    "duration_ms": 9016.4,
+    "description": "Adds a synthetic record via the DemoQA Web Tables modal, searches by department to verify the created row, deletes the record, and confirms original row count restoration.",
+    "why_important": "Verifies dynamic CRUD table operations, modal form persistence, real-time search filtering, and row deletion state consistency.",
+    "assertions": [
+      {
+        "label": "Open DemoQA Page In Headless Chrome (${DQ_TABLES_PATH})",
+        "passed": true
+      },
+      {
+        "label": "Wait Until Element Is Visible (${DQ_ADD_BTN})",
+        "passed": true
+      },
+      {
+        "label": "Dismiss DemoQA Overlays",
+        "passed": true
+      },
+      {
+        "label": "Get Element Count (${DQ_TABLE_ROWS})",
+        "passed": true
+      },
+      {
+        "label": "Should Be True (${initial_count} >= 1)",
+        "passed": true
+      },
+      {
+        "label": "Add Web Table Record (Sample, Record)",
+        "passed": true
+      },
+      {
+        "label": "Evaluate (${initial_count} + 1)",
+        "passed": true
+      },
+      {
+        "label": "Get Element Count (${DQ_TABLE_ROWS})",
+        "passed": true
+      },
+      {
+        "label": "Should Be Equal As Integers (${after_add_count}, ${expected_after_add})",
+        "passed": true
+      },
+      {
+        "label": "Input Text (${DQ_SEARCH_BOX}, QA Engineering)",
+        "passed": true
+      },
+      {
+        "label": "Get Element Count (${DQ_TABLE_ROWS})",
+        "passed": true
+      },
+      {
+        "label": "Should Be Equal As Integers (${matched_count}, 1)",
+        "passed": true
+      },
+      {
+        "label": "Element Should Contain (${DQ_TABLE_ROWS}, Sample)",
+        "passed": true
+      },
+      {
+        "label": "Element Should Contain (${DQ_TABLE_ROWS}, QA Engineering)",
+        "passed": true
+      },
+      {
+        "label": "Scroll And Click Element (${DQ_WT_FIRST_DELETE})",
+        "passed": true
+      },
+      {
+        "label": "Get Element Count (${DQ_TABLE_ROWS})",
+        "passed": true
+      },
+      {
+        "label": "Should Be Equal As Integers (${after_delete_filtered}, 0)",
+        "passed": true
+      },
+      {
+        "label": "Clear Search Box",
+        "passed": true
+      },
+      {
+        "label": "Get Element Count (${DQ_TABLE_ROWS})",
+        "passed": true
+      },
+      {
+        "label": "Should Be Equal As Integers (${final_count}, ${initial_count})",
+        "passed": true
+      }
+    ],
+    "evidence": {
+      "robot_tags": [
+        "DemoQA",
+        "pom",
+        "tables",
+        "TC-10"
+      ],
+      "executed_keywords": [
+        "Open DemoQA Page In Headless Chrome (${DQ_TABLES_PATH})",
+        "Wait Until Element Is Visible (${DQ_ADD_BTN})",
+        "Dismiss DemoQA Overlays",
+        "Get Element Count (${DQ_TABLE_ROWS})",
+        "Should Be True (${initial_count} >= 1)",
+        "Add Web Table Record (Sample, Record)",
+        "Evaluate (${initial_count} + 1)",
+        "Get Element Count (${DQ_TABLE_ROWS})",
+        "Should Be Equal As Integers (${after_add_count}, ${expected_after_add})",
+        "Input Text (${DQ_SEARCH_BOX}, QA Engineering)",
+        "Get Element Count (${DQ_TABLE_ROWS})",
+        "Should Be Equal As Integers (${matched_count}, 1)",
+        "Element Should Contain (${DQ_TABLE_ROWS}, Sample)",
+        "Element Should Contain (${DQ_TABLE_ROWS}, QA Engineering)",
+        "Scroll And Click Element (${DQ_WT_FIRST_DELETE})",
+        "Get Element Count (${DQ_TABLE_ROWS})",
+        "Should Be Equal As Integers (${after_delete_filtered}, 0)",
+        "Clear Search Box",
+        "Get Element Count (${DQ_TABLE_ROWS})",
+        "Should Be Equal As Integers (${final_count}, ${initial_count})"
+      ],
+      "robot_status": "PASS"
+    },
+    "status": "passed",
+    "error_message": ""
+  },
+  {
     "test_id": "TC-01",
     "name": "SauceDemo — Standard User Login & Add to Cart (POM)",
     "short_name": "SauceDemo Login & Cart",
@@ -8,7 +229,7 @@
     "url": "https://www.saucedemo.com/",
     "category": "E-COMMERCE",
     "browser": "Chrome Headless (Robot SeleniumLibrary)",
-    "duration_ms": 5244.6,
+    "duration_ms": 5410.1,
     "description": "Uses Robot POM resource keywords to log in with standard_user, add 'Sauce Labs Backpack' to the shopping cart, and confirm cart badge and item.",
     "why_important": "Validates the core revenue-critical authentication and add-to-cart e-commerce journey with reusable POM keywords.",
     "assertions": [
@@ -66,7 +287,7 @@
     "url": "https://www.saucedemo.com/",
     "category": "NEGATIVE",
     "browser": "Chrome Headless (Robot SeleniumLibrary)",
-    "duration_ms": 4845.0,
+    "duration_ms": 4947.4,
     "description": "Attempts to authenticate with locked_out_user and confirms access is denied while displaying the expected account lock error message.",
     "why_important": "Confirms access-control enforcement and clear user-facing error handling for suspended accounts.",
     "assertions": [
@@ -114,7 +335,7 @@
     "url": "https://www.saucedemo.com/inventory.html",
     "category": "NEGATIVE",
     "browser": "Chrome Headless (Robot SeleniumLibrary)",
-    "duration_ms": 5302.0,
+    "duration_ms": 4605.0,
     "description": "Navigates directly to /inventory.html without logging in and confirms the app redirects back to the login page with an explicit authentication-required error.",
     "why_important": "Verifies route-level access control so protected product inventory cannot be bypassed via direct URL.",
     "assertions": [
@@ -167,7 +388,7 @@
     "url": "https://www.saucedemo.com/checkout-complete.html",
     "category": "E-COMMERCE",
     "browser": "Chrome Headless (Robot SeleniumLibrary)",
-    "duration_ms": 7030.4,
+    "duration_ms": 6744.1,
     "description": "Executes full E2E checkout via POM resource keywords (Login -> Add 2 items -> Cart -> Checkout Info -> Subtotal + Tax = Grand Total verification -> Order Confirmation).",
     "why_important": "Verifies revenue-critical checkout arithmetic and end-to-end transaction completion across reusable POM keywords.",
     "assertions": [
@@ -235,7 +456,7 @@
     "url": "https://the-internet.herokuapp.com/checkboxes",
     "category": "UI CONTROLS",
     "browser": "Chrome Headless (Robot SeleniumLibrary)",
-    "duration_ms": 5773.4,
+    "duration_ms": 4769.3,
     "description": "Navigates to /checkboxes via POM resource, verifies default states (unchecked, checked), toggles both controls, and confirms updated DOM states.",
     "why_important": "Verifies interactive form input handling and reliable DOM state assertions.",
     "assertions": [
@@ -308,7 +529,7 @@
     "url": "https://the-internet.herokuapp.com/dynamic_loading/2",
     "category": "DYNAMIC UI",
     "browser": "Chrome Headless (Robot SeleniumLibrary)",
-    "duration_ms": 10806.4,
+    "duration_ms": 9183.9,
     "description": "Clicks Start on /dynamic_loading/2 via POM resource and waits for the asynchronously rendered 'Hello World!' heading to become visible.",
     "why_important": "Demonstrates explicit wait synchronization for asynchronous UI rendering without hardcoded sleeps.",
     "assertions": [
@@ -366,7 +587,7 @@
     "url": "https://the-internet.herokuapp.com/login",
     "category": "NEGATIVE",
     "browser": "Chrome Headless (Robot SeleniumLibrary)",
-    "duration_ms": 6620.7,
+    "duration_ms": 4570.6,
     "description": "Submits invalid username and password credentials on /login via POM resource and confirms the user remains on the login page while displaying the expected error flash banner.",
     "why_important": "Confirms server-side credential rejection and clear error feedback against unauthorized login attempts.",
     "assertions": [

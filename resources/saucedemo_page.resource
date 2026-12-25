@@ -27,10 +27,13 @@ ${SD_COMPLETE_HEADER}       css:.complete-header
 Open Clean Headless Chrome
     [Arguments]    ${url}    ${timeout}=15s
     ${options}=    Evaluate    sys.modules['selenium.webdriver'].ChromeOptions()    sys
+    ${prefs}=    Create Dictionary    credentials_enable_service=${False}    profile.password_manager_enabled=${False}    profile.password_manager_leak_detection=${False}
     Call Method    ${options}    add_argument    --headless\=new
     Call Method    ${options}    add_argument    --window-size\=1440,900
     Call Method    ${options}    add_argument    --disable-gpu
     Call Method    ${options}    add_argument    --no-sandbox
+    Call Method    ${options}    add_argument    --disable-dev-shm-usage
+    Call Method    ${options}    add_experimental_option    prefs    ${prefs}
     Open Browser    ${url}    chrome    options=${options}
     Set Selenium Timeout    ${timeout}
 

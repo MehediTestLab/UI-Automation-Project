@@ -682,7 +682,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </section>
 
     <footer class="card footer">
-      <span>Generated locally with <strong>{{ framework }}</strong> &bull; Free &amp; Open-Source UI Automation Suite (SauceDemo &amp; The Internet)</span>
+      <span>Generated locally with <strong>{{ framework }}</strong> &bull; Free &amp; Open-Source UI Automation Suite ({{ sites | map(attribute='name') | join(', ') }})</span>
       <span class="num">Executive Dark Dashboard &bull; Print / PDF Ready</span>
     </footer>
   </div>

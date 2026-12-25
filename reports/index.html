@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e1b4b'/%3E%3Crect x='6' y='8' width='20' height='15' rx='3' fill='none' stroke='%232dd4bf' stroke-width='2.2'/%3E%3Cpath d='M12 26h8' stroke='%2338bdf8' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <title>UI Automation Portfolio Hub — Suites 01 to 03 (9 Unique TCs)</title>
+  <title>UI Automation Portfolio Hub — Suites 01 to 04 (11 Unique TCs)</title>
   <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
   <style>
     :root {
@@ -142,7 +142,8 @@
     .code-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; }
     .code-lbl { font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:6px; }
     pre { background:#090f1d; border:1px solid var(--border); border-radius:12px; padding:13px 15px; overflow-x:auto; font-size:.77rem; color:#e2e8f0; max-height:260px; overflow-y:auto; line-height:1.5; }
-    .suite-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px; }
+    .suite-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    @media (max-width:760px) { .suite-grid { grid-template-columns:1fr; } }
     .suite-card { padding:22px 24px; border-left:5px solid var(--indigo); display:flex; flex-direction:column; gap:14px; }
     .suite-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
     .suite-badge { display:inline-block; font-size:.72rem; font-weight:800; padding:2px 10px; border-radius:999px; border:1px solid var(--indigo); margin-bottom:6px; text-transform:uppercase; }
@@ -170,31 +171,31 @@
     <header class="card header-card">
       <div class="header-banner">
         <div>
-          <div class="header-pill"><span>&#10004; All 9/9 Unique UI &amp; Accessibility Checks Passing</span><span>&middot;</span><span>Suite-Scoped Architecture (S01&ndash;S03)</span></div>
+          <div class="header-pill"><span>&#10004; All 11/11 Unique UI &amp; Accessibility Checks Passing</span><span>&middot;</span><span>Suite-Scoped Architecture (S01&ndash;S04)</span></div>
           <h1>UI Automation &amp; Accessibility Portfolio &mdash; Master Hub</h1>
           <div class="header-sub">
             <span>Frameworks: <strong>Playwright + Selenium 4 + Robot Framework (POM) + axe-core WCAG 2.1 AA</strong></span>
-            <span>Suites: <strong class="num">3 Distinct UI Suites</strong></span>
-            <span>Unique TCs: <strong class="num">S01-TC01 &rarr; S03-TC02 (9 Zero-Duplication Cases)</strong></span>
+            <span>Suites: <strong class="num">4 Distinct UI Suites</strong></span>
+            <span>Unique TCs: <strong class="num">S01-TC01 &rarr; S04-TC02 (11 Zero-Duplication Cases)</strong></span>
           </div>
         </div>
         <button type="button" class="print-btn no-print" onclick="window.print()"><span>&#128424; Print / Save as PDF</span></button>
       </div>
       <div class="meta-strip">
         <div class="meta-strip-left">
-          <span><span class="status-dot"></span><strong>Portfolio Status:</strong> 3/3 Suites Green (22 Total Framework Runs)</span>
+          <span><span class="status-dot"></span><strong>Portfolio Status:</strong> 4/4 Suites Green (28 Total Framework Runs)</span>
           <span><strong>Numbering Standard:</strong> Suite-Scoped Unique IDs (S0X-TCXX) &mdash; Expandable</span>
           <span><strong>Compliance:</strong> 40 WCAG 2.1 AA / Section 508 Rules Passed (0 Violations)</span>
         </div>
-        <span class="num">Generated: 2026-12-22 21:27:05 UTC</span>
+        <span class="num">Generated: 2026-12-25 04:51:57 UTC</span>
       </div>
     </header>
 
     <section class="kpi-grid">
-      <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Active Suites</span><span class="kpi-icon">&#128193;</span></div><div class="kpi-value num">3</div><div class="kpi-foot"><span class="mini-pill">Suite 01 &ndash; 03</span><span class="kpi-hint">Zero overlap</span></div></div>
-      <div class="card kpi-card emerald"><div class="kpi-top"><span class="kpi-label">Unique TCs</span><span class="kpi-icon">&#10004;</span></div><div class="kpi-value num">9/9</div><div class="kpi-foot"><span class="mini-pill">100% Passed</span><span class="kpi-hint">S01..S03</span></div></div>
-      <div class="card kpi-card indigo"><div class="kpi-top"><span class="kpi-label">Playwright Avg</span><span class="kpi-icon">&#9889;</span></div><div class="kpi-value num">2596 ms</div><div class="kpi-foot"><span class="mini-pill">Fastest engine</span><span class="kpi-hint">Chromium POM</span></div></div>
-      <div class="card kpi-card teal"><div class="kpi-top"><span class="kpi-label">Selenium Avg</span><span class="kpi-icon">&#9201;</span></div><div class="kpi-value num">3868 ms</div><div class="kpi-foot"><span class="mini-pill">WebDriver 4</span><span class="kpi-hint">Chrome POM</span></div></div>
+      <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Active Suites</span><span class="kpi-icon">&#128193;</span></div><div class="kpi-value num">4</div><div class="kpi-foot"><span class="mini-pill">Suite 01 &ndash; 04</span><span class="kpi-hint">Zero overlap</span></div></div>
+      <div class="card kpi-card emerald"><div class="kpi-top"><span class="kpi-label">Unique TCs</span><span class="kpi-icon">&#10004;</span></div><div class="kpi-value num">11/11</div><div class="kpi-foot"><span class="mini-pill">100% Passed</span><span class="kpi-hint">S01..S04</span></div></div>
+      <div class="card kpi-card indigo"><div class="kpi-top"><span class="kpi-label">Playwright Avg</span><span class="kpi-icon">&#9889;</span></div><div class="kpi-value num">2545 ms</div><div class="kpi-foot"><span class="mini-pill">Fastest engine</span><span class="kpi-hint">Chromium POM</span></div></div>
+      <div class="card kpi-card teal"><div class="kpi-top"><span class="kpi-label">Selenium Avg</span><span class="kpi-icon">&#9201;</span></div><div class="kpi-value num">2936 ms</div><div class="kpi-foot"><span class="mini-pill">WebDriver 4</span><span class="kpi-hint">Chrome POM</span></div></div>
       <div class="card kpi-card amber"><div class="kpi-top"><span class="kpi-label">WCAG / 508</span><span class="kpi-icon">&#9855;</span></div><div class="kpi-value num">40 Rules</div><div class="kpi-foot"><span class="mini-pill">0 Violations</span><span class="kpi-hint">axe-core AA</span></div></div>
     </section>
 
@@ -206,13 +207,13 @@
             <circle cx="98" cy="98" r="72" fill="none" stroke="rgba(244,63,94,.22)" stroke-width="22" />
             <circle cx="98" cy="98" r="72" fill="none" stroke="#10b981" stroke-width="22" stroke-dasharray="452.39 452.39" transform="rotate(-90 98 98)" />
             <text x="98" y="94" text-anchor="middle" fill="#f1f5f9" font-size="28" font-weight="800">100%</text>
-            <text x="98" y="116" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="700">9/9 UNIQUE</text>
+            <text x="98" y="116" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="700">11/11 UNIQUE</text>
           </svg>
-          <div class="legend"><span class="legend-item"><span class="dot" style="background:#10b981;"></span>Passed (9)</span><span class="legend-item"><span class="dot" style="background:#f43f5e;"></span>Failed (0)</span></div>
+          <div class="legend"><span class="legend-item"><span class="dot" style="background:#10b981;"></span>Passed (11)</span><span class="legend-item"><span class="dot" style="background:#f43f5e;"></span>Failed (0)</span></div>
         </div>
       </div>
       <div class="card panel">
-        <div class="panel-head"><div><h2>Cross-Framework Speed Comparison (Shared 7 UI Flows)</h2><div class="panel-sub">Mean headless test duration across Playwright, Selenium 4, and Robot Framework (ms)</div></div><span class="tag-pill">Apache ECharts</span></div>
+        <div class="panel-head"><div><h2>Cross-Framework Speed Comparison (Shared 9 UI Flows)</h2><div class="panel-sub">Mean headless test duration across Playwright, Selenium 4, and Robot Framework (ms)</div></div><span class="tag-pill">Apache ECharts</span></div>
         <div id="hubChart" class="chart-box" style="height:260px;"></div>
       </div>
     </section>
@@ -255,15 +256,29 @@
         <div class="tc-chip-row"><span class="tc-chip mono">S03-TC01</span><span class="tc-chip mono">S03-TC02</span></div>
         <div class="suite-metrics num"><span>40 WCAG rules passed</span><span>0 Critical/Serious Violations</span></div>
         <div><a class="open-btn" href="suite03_accessibility_report.html">Open Suite 03 Report &rarr;</a></div>
+      </article>
+      <article class="card suite-card" style="border-left-color:#f59e0b;">
+        <div class="suite-top">
+          <div>
+            <span class="suite-badge" style="border-color:#f59e0b; color:#f59e0b;">Suite 04 &middot; 2 Unique TCs</span>
+            <h3>DemoQA Practice Form &amp; Web Tables CRUD</h3>
+            <div class="suite-target mono">https://demoqa.com/ (3 Frameworks)</div>
+          </div>
+          <span class="status-pill passed">2/2 PASSED</span>
+        </div>
+        <div class="tc-chip-row"><span class="tc-chip mono">S04-TC01</span><span class="tc-chip mono">S04-TC02</span></div>
+        <div class="suite-metrics num"><span>6/6 framework runs passed</span><span>Form Validation, Modal &amp; Table CRUD</span></div>
+        <div><a class="open-btn" href="suite04_demoqa_report.html">Open Suite 04 Report &rarr;</a></div>
       </article></section>
 
     <section class="toolbar">
-      <h2>Master Unique UI Test Case Registry (9 Non-Duplicated Scenarios)</h2>
+      <h2>Master Unique UI Test Case Registry (11 Non-Duplicated Scenarios)</h2>
       <div class="filter-group no-print">
-        <button class="filter-btn active" onclick="filterHub('all', this)">All (9)</button>
-        <button class="filter-btn" onclick="filterHub('s01', this)">Suite 01: SauceDemo (4)</button>
-        <button class="filter-btn" onclick="filterHub('s02', this)">Suite 02: The Internet (3)</button>
-        <button class="filter-btn" onclick="filterHub('s03', this)">Suite 03: Accessibility (2)</button>
+        <button class="filter-btn active" onclick="filterHub('all', this)">All (11)</button>
+<button class="filter-btn" onclick="filterHub('s01', this)">Suite 01: SauceDemo (4)</button>
+<button class="filter-btn" onclick="filterHub('s02', this)">Suite 02: The Internet (3)</button>
+<button class="filter-btn" onclick="filterHub('s03', this)">Suite 03: Accessibility (2)</button>
+<button class="filter-btn" onclick="filterHub('s04', this)">Suite 04: DemoQA (2)</button>
       </div>
     </section>
 
@@ -350,12 +365,30 @@
           <td>Playwright + Deque axe-core</td>
           <td><span class="status-pill passed">PASSED</span></td>
           <td><a class="row-link" href="suite03_accessibility_report.html">View Report &rarr;</a></td>
+        </tr>
+        <tr data-suite="s04">
+          <td><span class="tc-id">S04-TC01</span></td>
+          <td><span class="api-tag">Suite 04</span></td>
+          <td><span class="method-pill ">FORMS</span></td>
+          <td class="tc-desc"><strong>DemoQA — Practice Form Validation &amp; Submission Modal (POM)</strong></td>
+          <td>Playwright · Selenium · Robot</td>
+          <td><span class="status-pill passed">PASSED</span></td>
+          <td><a class="row-link" href="suite04_demoqa_report.html">View Report &rarr;</a></td>
+        </tr>
+        <tr data-suite="s04">
+          <td><span class="tc-id">S04-TC02</span></td>
+          <td><span class="api-tag">Suite 04</span></td>
+          <td><span class="method-pill ">TABLES</span></td>
+          <td class="tc-desc"><strong>DemoQA — Web Tables Add, Search &amp; Delete Record (POM)</strong></td>
+          <td>Playwright · Selenium · Robot</td>
+          <td><span class="status-pill passed">PASSED</span></td>
+          <td><a class="row-link" href="suite04_demoqa_report.html">View Report &rarr;</a></td>
         </tr></tbody>
       </table>
     </section>
 
     <footer class="card footer">
-      <span><strong>UI Automation Portfolio Hub</strong> &bull; Modular Suite-Scoped IDs (S01&ndash;S03, expandable to S04+)</span>
+      <span><strong>UI Automation Portfolio Hub</strong> &bull; Modular Suite-Scoped IDs (S01&ndash;S04, expandable to S05+)</span>
       <span class="num">Executive Dark Standard &bull; Zero Duplication &bull; Print / PDF Ready</span>
     </footer>
   </div>
@@ -368,7 +401,7 @@
       });
     }
     const chart = echarts.init(document.getElementById('hubChart'));
-    chart.setOption({"tooltip": {"trigger": "axis", "axisPointer": {"type": "shadow"}}, "grid": {"left": 26, "right": 26, "top": 48, "bottom": 20, "containLabel": true}, "xAxis": {"type": "category", "data": ["Playwright (Python)", "Selenium 4 (Pytest)", "Robot Framework"], "axisLabel": {"color": "#cbd5e1", "fontSize": 11, "interval": 0}, "axisLine": {"lineStyle": {"color": "#334155"}}}, "yAxis": {"type": "value", "name": "Avg ms", "nameGap": 14, "nameTextStyle": {"color": "#94a3b8"}, "axisLabel": {"color": "#94a3b8", "fontSize": 11}, "splitLine": {"lineStyle": {"color": "rgba(51,65,85,.55)"}}}, "series": [{"name": "Avg Test Duration (ms)", "type": "bar", "barMaxWidth": 62, "data": [{"value": 2595.7, "itemStyle": {"color": "#38bdf8", "borderRadius": [6, 6, 0, 0]}}, {"value": 3868.5, "itemStyle": {"color": "#2dd4bf", "borderRadius": [6, 6, 0, 0]}}, {"value": 6517.5, "itemStyle": {"color": "#f59e0b", "borderRadius": [6, 6, 0, 0]}}]}]});
+    chart.setOption({"tooltip": {"trigger": "axis", "axisPointer": {"type": "shadow"}}, "grid": {"left": 26, "right": 26, "top": 48, "bottom": 20, "containLabel": true}, "xAxis": {"type": "category", "data": ["Playwright (Python)", "Selenium 4 (Pytest)", "Robot Framework"], "axisLabel": {"color": "#cbd5e1", "fontSize": 11, "interval": 0}, "axisLine": {"lineStyle": {"color": "#334155"}}}, "yAxis": {"type": "value", "name": "Avg ms", "nameGap": 14, "nameTextStyle": {"color": "#94a3b8"}, "axisLabel": {"color": "#94a3b8", "fontSize": 11}, "splitLine": {"lineStyle": {"color": "rgba(51,65,85,.55)"}}}, "series": [{"name": "Avg Test Duration (ms)", "type": "bar", "barMaxWidth": 62, "data": [{"value": 2544.7, "itemStyle": {"color": "#38bdf8", "borderRadius": [6, 6, 0, 0]}}, {"value": 2935.9, "itemStyle": {"color": "#2dd4bf", "borderRadius": [6, 6, 0, 0]}}, {"value": 6448.4, "itemStyle": {"color": "#f59e0b", "borderRadius": [6, 6, 0, 0]}}]}]});
     window.addEventListener('resize', () => chart.resize());
   </script>
 </body>

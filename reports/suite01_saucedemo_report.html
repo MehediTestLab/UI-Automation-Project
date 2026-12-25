@@ -142,7 +142,8 @@
     .code-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; }
     .code-lbl { font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:6px; }
     pre { background:#090f1d; border:1px solid var(--border); border-radius:12px; padding:13px 15px; overflow-x:auto; font-size:.77rem; color:#e2e8f0; max-height:260px; overflow-y:auto; line-height:1.5; }
-    .suite-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px; }
+    .suite-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    @media (max-width:760px) { .suite-grid { grid-template-columns:1fr; } }
     .suite-card { padding:22px 24px; border-left:5px solid var(--indigo); display:flex; flex-direction:column; gap:14px; }
     .suite-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
     .suite-badge { display:inline-block; font-size:.72rem; font-weight:800; padding:2px 10px; border-radius:999px; border:1px solid var(--indigo); margin-bottom:6px; text-transform:uppercase; }
@@ -189,7 +190,7 @@
           <span><strong>Architecture:</strong> Page Object Model (Playwright, Selenium, Robot)</span>
           <span><strong>Privacy Hygiene:</strong> Public Demo Sites Only (0 PII)</span>
         </div>
-        <span class="num">Generated: 2026-12-22 21:27:05 UTC</span>
+        <span class="num">Generated: 2026-12-25 04:51:57 UTC</span>
       </div>
     </header>
 
@@ -205,17 +206,17 @@
       </div>
       <div class="card kpi-card indigo">
         <div class="kpi-top"><span class="kpi-label">Playwright Avg</span><span class="kpi-icon">&#9889;</span></div>
-        <div class="kpi-value num">1912 ms</div>
+        <div class="kpi-value num">1114 ms</div>
         <div class="kpi-foot"><span class="mini-pill">Chromium POM</span><span class="kpi-hint">Fastest</span></div>
       </div>
       <div class="card kpi-card teal">
         <div class="kpi-top"><span class="kpi-label">Selenium Avg</span><span class="kpi-icon">&#9201;</span></div>
-        <div class="kpi-value num">2203 ms</div>
+        <div class="kpi-value num">1066 ms</div>
         <div class="kpi-foot"><span class="mini-pill">ChromeDriver</span><span class="kpi-hint">WebDriver 4</span></div>
       </div>
       <div class="card kpi-card amber">
         <div class="kpi-top"><span class="kpi-label">Robot Avg</span><span class="kpi-icon">&#129302;</span></div>
-        <div class="kpi-value num">5606 ms</div>
+        <div class="kpi-value num">5427 ms</div>
         <div class="kpi-foot"><span class="mini-pill">Keyword POM</span><span class="kpi-hint">SeleniumLib</span></div>
       </div></section>
 
@@ -236,23 +237,23 @@
         <div class="panel-head"><div><h2>Execution Time (S01-TC01 &rarr; S01-TC04)</h2><div class="panel-sub">Average headless browser duration per unique UI scenario</div></div><span class="tag-pill">Zero Duplication</span></div>
         <div class="bar-list">          <div class="bar-row">
             <div class="bar-label" title="S01-TC01: SauceDemo — Standard User Login &amp; Add to Cart (POM)"><span class="bar-tc">S01-TC01</span><span>SauceDemo Login &amp; Cart</span></div>
-            <div class="bar-track"><div class="bar-fill " style="width:72.9%;"></div></div>
-            <div class="bar-val num">3056 ms</div>
+            <div class="bar-track"><div class="bar-fill " style="width:62.7%;"></div></div>
+            <div class="bar-val num">2344 ms</div>
           </div>
           <div class="bar-row">
             <div class="bar-label" title="S01-TC02: SauceDemo — Locked-Out User Login Rejection"><span class="bar-tc">S01-TC02</span><span>SauceDemo Locked User</span></div>
-            <div class="bar-track"><div class="bar-fill " style="width:66.0%;"></div></div>
-            <div class="bar-val num">2768 ms</div>
+            <div class="bar-track"><div class="bar-fill " style="width:56.7%;"></div></div>
+            <div class="bar-val num">2120 ms</div>
           </div>
           <div class="bar-row">
             <div class="bar-label" title="S01-TC03: SauceDemo — Unauthorized Direct URL Access Rejection"><span class="bar-tc">S01-TC03</span><span>SauceDemo Unauth Access</span></div>
-            <div class="bar-track"><div class="bar-fill " style="width:70.3%;"></div></div>
-            <div class="bar-val num">2945 ms</div>
+            <div class="bar-track"><div class="bar-fill " style="width:51.8%;"></div></div>
+            <div class="bar-val num">1937 ms</div>
           </div>
           <div class="bar-row">
             <div class="bar-label" title="S01-TC04: SauceDemo — Multi-Item E2E Checkout &amp; Price Calculation (POM)"><span class="bar-tc">S01-TC04</span><span>SauceDemo E2E Checkout</span></div>
             <div class="bar-track"><div class="bar-fill " style="width:100.0%;"></div></div>
-            <div class="bar-val num">4192 ms</div>
+            <div class="bar-val num">3740 ms</div>
           </div></div>
       </div>
     </section>
@@ -276,7 +277,7 @@
             <span class="test-title">SauceDemo — Standard User Login &amp; Add to Cart (POM)</span>
           </div>
           <div class="test-right">
-            <span class="dur-pill num">PW 2007ms · Sel 1915ms · Rob 5245ms</span>
+            <span class="dur-pill num">PW 858ms · Sel 765ms · Rob 5410ms</span>
             <span class="status-pill passed">PASSED</span>
             <span class="chevron no-print">&#9660;</span>
           </div>
@@ -286,22 +287,22 @@
             <div class="info-box"><div class="lbl">Target Application</div><div class="val">SauceDemo</div></div>
             <div class="info-box"><div class="lbl">URL Under Test</div><div class="val mono">https://www.saucedemo.com/</div></div>
             <div class="info-box"><div class="lbl">Execution Frameworks</div><div class="val">Playwright · Selenium · Robot</div></div>
-            <div class="info-box"><div class="lbl">Measured Timing</div><div class="val mono num">PW 2007ms · Sel 1915ms · Rob 5245ms</div></div>
+            <div class="info-box"><div class="lbl">Measured Timing</div><div class="val mono num">PW 858ms · Sel 765ms · Rob 5410ms</div></div>
           </div>
           <div class="callout-grid">
             <div class="callout blue"><div class="callout-title">What This Test Checks</div><div>Uses Page Object Model classes (LoginPage -&gt; InventoryPage -&gt; CartPage) to log in with standard_user, add &#x27;Sauce Labs Backpack&#x27; to cart, and verify cart badge and item.</div></div>
             <div class="callout teal"><div class="callout-title">Why It Matters</div><div>Validates the core revenue-critical authentication and add-to-cart e-commerce journey using maintainable Page Object Model abstraction.</div></div>
           </div>
           <div class="assertions-title">Verified Assertions (5)</div>
-          <ul class="assertions"><li><span class="chk">&#10004;</span><span>Redirected to /inventory.html after login</span></li><li><span class="chk">&#10004;</span><span>Inventory page heading equals &#x27;Products&#x27;</span></li><li><span class="chk">&#10004;</span><span>Shopping cart badge updates to &#x27;1&#x27;</span></li><li><span class="chk">&#10004;</span><span>Cart page contains &#x27;Sauce Labs Backpack&#x27;</span></li><li><span class="chk">&#10004;</span><span>3-Framework POM Parity Verified: Playwright (2007 ms) · Selenium (1915 ms) · Robot (5245 ms)</span></li></ul>
+          <ul class="assertions"><li><span class="chk">&#10004;</span><span>Redirected to /inventory.html after login</span></li><li><span class="chk">&#10004;</span><span>Inventory page heading equals &#x27;Products&#x27;</span></li><li><span class="chk">&#10004;</span><span>Shopping cart badge updates to &#x27;1&#x27;</span></li><li><span class="chk">&#10004;</span><span>Cart page contains &#x27;Sauce Labs Backpack&#x27;</span></li><li><span class="chk">&#10004;</span><span>3-Framework POM Parity Verified: Playwright (858 ms) · Selenium (765 ms) · Robot (5410 ms)</span></li></ul>
           <div class="code-grid">
             <div><div class="code-lbl">POM / Framework Coverage</div><pre>Suite: Suite 01 (S01-TC01)
 Engines: Playwright · Selenium · Robot
 Architecture: Page Object Model (POM) &amp; Headless Chromium/Chrome</pre></div>
             <div><div class="code-lbl">Verified DOM / Accessibility Evidence (JSON)</div><pre>{
-  &quot;playwright_ms&quot;: 2006.9,
-  &quot;selenium_ms&quot;: 1915.3,
-  &quot;robot_ms&quot;: 5244.6,
+  &quot;playwright_ms&quot;: 857.9,
+  &quot;selenium_ms&quot;: 765.0,
+  &quot;robot_ms&quot;: 5410.1,
   &quot;verified_dom_evidence&quot;: {
     &quot;architecture&quot;: &quot;Page Object Model (POM)&quot;,
     &quot;final_url&quot;: &quot;https://www.saucedemo.com/cart.html&quot;,
@@ -324,7 +325,7 @@ Architecture: Page Object Model (POM) &amp; Headless Chromium/Chrome</pre></div>
             <span class="test-title">SauceDemo — Locked-Out User Login Rejection</span>
           </div>
           <div class="test-right">
-            <span class="dur-pill num">PW 1103ms · Sel 2356ms · Rob 4845ms</span>
+            <span class="dur-pill num">PW 842ms · Sel 572ms · Rob 4947ms</span>
             <span class="status-pill passed">PASSED</span>
             <span class="chevron no-print">&#9660;</span>
           </div>
@@ -334,22 +335,22 @@ Architecture: Page Object Model (POM) &amp; Headless Chromium/Chrome</pre></div>
             <div class="info-box"><div class="lbl">Target Application</div><div class="val">SauceDemo</div></div>
             <div class="info-box"><div class="lbl">URL Under Test</div><div class="val mono">https://www.saucedemo.com/</div></div>
             <div class="info-box"><div class="lbl">Execution Frameworks</div><div class="val">Playwright · Selenium · Robot</div></div>
-            <div class="info-box"><div class="lbl">Measured Timing</div><div class="val mono num">PW 1103ms · Sel 2356ms · Rob 4845ms</div></div>
+            <div class="info-box"><div class="lbl">Measured Timing</div><div class="val mono num">PW 842ms · Sel 572ms · Rob 4947ms</div></div>
           </div>
           <div class="callout-grid">
             <div class="callout blue"><div class="callout-title">What This Test Checks</div><div>Attempts to authenticate with locked_out_user via SauceDemoLoginPage and confirms access is denied while displaying the expected account lock error message.</div></div>
             <div class="callout teal"><div class="callout-title">Why It Matters</div><div>Confirms access-control enforcement and clear user-facing error handling for suspended accounts.</div></div>
           </div>
           <div class="assertions-title">Verified Assertions (4)</div>
-          <ul class="assertions"><li><span class="chk">&#10004;</span><span>User remains on login page URL</span></li><li><span class="chk">&#10004;</span><span>Error banner is visible</span></li><li><span class="chk">&#10004;</span><span>Error message explains user is locked out</span></li><li><span class="chk">&#10004;</span><span>3-Framework POM Parity Verified: Playwright (1103 ms) · Selenium (2356 ms) · Robot (4845 ms)</span></li></ul>
+          <ul class="assertions"><li><span class="chk">&#10004;</span><span>User remains on login page URL</span></li><li><span class="chk">&#10004;</span><span>Error banner is visible</span></li><li><span class="chk">&#10004;</span><span>Error message explains user is locked out</span></li><li><span class="chk">&#10004;</span><span>3-Framework POM Parity Verified: Playwright (842 ms) · Selenium (572 ms) · Robot (4947 ms)</span></li></ul>
           <div class="code-grid">
             <div><div class="code-lbl">POM / Framework Coverage</div><pre>Suite: Suite 01 (S01-TC02)
 Engines: Playwright · Selenium · Robot
 Architecture: Page Object Model (POM) &amp; Headless Chromium/Chrome</pre></div>
             <div><div class="code-lbl">Verified DOM / Accessibility Evidence (JSON)</div><pre>{
-  &quot;playwright_ms&quot;: 1102.8,
-  &quot;selenium_ms&quot;: 2355.6,
-  &quot;robot_ms&quot;: 4845.0,
+  &quot;playwright_ms&quot;: 841.5,
+  &quot;selenium_ms&quot;: 572.2,
+  &quot;robot_ms&quot;: 4947.4,
   &quot;verified_dom_evidence&quot;: {
     &quot;current_url&quot;: &quot;https://www.saucedemo.com/&quot;,
     &quot;error_banner_text&quot;: &quot;Epic sadface: Sorry, this user has been locked out.&quot;
@@ -367,7 +368,7 @@ Architecture: Page Object Model (POM) &amp; Headless Chromium/Chrome</pre></div>
             <span class="test-title">SauceDemo — Unauthorized Direct URL Access Rejection</span>
           </div>
           <div class="test-right">
-            <span class="dur-pill num">PW 2087ms · Sel 1446ms · Rob 5302ms</span>
+            <span class="dur-pill num">PW 819ms · Sel 386ms · Rob 4605ms</span>
             <span class="status-pill passed">PASSED</span>
             <span class="chevron no-print">&#9660;</span>
           </div>
@@ -377,22 +378,22 @@ Architecture: Page Object Model (POM) &amp; Headless Chromium/Chrome</pre></div>
             <div class="info-box"><div class="lbl">Target Application</div><div class="val">SauceDemo</div></div>
             <div class="info-box"><div class="lbl">URL Under Test</div><div class="val mono">https://www.saucedemo.com/inventory.html</div></div>
             <div class="info-box"><div class="lbl">Execution Frameworks</div><div class="val">Playwright · Selenium · Robot</div></div>
-            <div class="info-box"><div class="lbl">Measured Timing</div><div class="val mono num">PW 2087ms · Sel 1446ms · Rob 5302ms</div></div>
+            <div class="info-box"><div class="lbl">Measured Timing</div><div class="val mono num">PW 819ms · Sel 386ms · Rob 4605ms</div></div>
           </div>
           <div class="callout-grid">
             <div class="callout blue"><div class="callout-title">What This Test Checks</div><div>Navigates directly to /inventory.html without logging in and confirms the app redirects back to the login page with an explicit authentication-required error.</div></div>
             <div class="callout teal"><div class="callout-title">Why It Matters</div><div>Verifies route-level access control so protected product inventory cannot be bypassed via direct URL.</div></div>
           </div>
           <div class="assertions-title">Verified Assertions (5)</div>
-          <ul class="assertions"><li><span class="chk">&#10004;</span><span>Direct /inventory.html visit redirects back to login URL</span></li><li><span class="chk">&#10004;</span><span>Authentication-required error banner is visible</span></li><li><span class="chk">&#10004;</span><span>Error explains /inventory.html requires login</span></li><li><span class="chk">&#10004;</span><span>Login button remains visible (inventory not exposed)</span></li><li><span class="chk">&#10004;</span><span>3-Framework POM Parity Verified: Playwright (2087 ms) · Selenium (1446 ms) · Robot (5302 ms)</span></li></ul>
+          <ul class="assertions"><li><span class="chk">&#10004;</span><span>Direct /inventory.html visit redirects back to login URL</span></li><li><span class="chk">&#10004;</span><span>Authentication-required error banner is visible</span></li><li><span class="chk">&#10004;</span><span>Error explains /inventory.html requires login</span></li><li><span class="chk">&#10004;</span><span>Login button remains visible (inventory not exposed)</span></li><li><span class="chk">&#10004;</span><span>3-Framework POM Parity Verified: Playwright (819 ms) · Selenium (386 ms) · Robot (4605 ms)</span></li></ul>
           <div class="code-grid">
             <div><div class="code-lbl">POM / Framework Coverage</div><pre>Suite: Suite 01 (S01-TC03)
 Engines: Playwright · Selenium · Robot
 Architecture: Page Object Model (POM) &amp; Headless Chromium/Chrome</pre></div>
             <div><div class="code-lbl">Verified DOM / Accessibility Evidence (JSON)</div><pre>{
-  &quot;playwright_ms&quot;: 2086.8,
-  &quot;selenium_ms&quot;: 1446.3,
-  &quot;robot_ms&quot;: 5302.0,
+  &quot;playwright_ms&quot;: 819.4,
+  &quot;selenium_ms&quot;: 386.3,
+  &quot;robot_ms&quot;: 4605.0,
   &quot;verified_dom_evidence&quot;: {
     &quot;requested_url&quot;: &quot;https://www.saucedemo.com/inventory.html&quot;,
     &quot;redirected_url&quot;: &quot;https://www.saucedemo.com/&quot;,
@@ -411,7 +412,7 @@ Architecture: Page Object Model (POM) &amp; Headless Chromium/Chrome</pre></div>
             <span class="test-title">SauceDemo — Multi-Item E2E Checkout &amp; Price Calculation (POM)</span>
           </div>
           <div class="test-right">
-            <span class="dur-pill num">PW 2451ms · Sel 3094ms · Rob 7030ms</span>
+            <span class="dur-pill num">PW 1936ms · Sel 2541ms · Rob 6744ms</span>
             <span class="status-pill passed">PASSED</span>
             <span class="chevron no-print">&#9660;</span>
           </div>
@@ -421,22 +422,22 @@ Architecture: Page Object Model (POM) &amp; Headless Chromium/Chrome</pre></div>
             <div class="info-box"><div class="lbl">Target Application</div><div class="val">SauceDemo</div></div>
             <div class="info-box"><div class="lbl">URL Under Test</div><div class="val mono">https://www.saucedemo.com/checkout-complete.html</div></div>
             <div class="info-box"><div class="lbl">Execution Frameworks</div><div class="val">Playwright · Selenium · Robot</div></div>
-            <div class="info-box"><div class="lbl">Measured Timing</div><div class="val mono num">PW 2451ms · Sel 3094ms · Rob 7030ms</div></div>
+            <div class="info-box"><div class="lbl">Measured Timing</div><div class="val mono num">PW 1936ms · Sel 2541ms · Rob 6744ms</div></div>
           </div>
           <div class="callout-grid">
             <div class="callout blue"><div class="callout-title">What This Test Checks</div><div>Executes full E2E checkout via POM (Login -&gt; Add 2 items -&gt; Cart -&gt; Checkout Info -&gt; Price/Tax calculation validation -&gt; Order Confirmation).</div></div>
             <div class="callout teal"><div class="callout-title">Why It Matters</div><div>Verifies revenue-critical checkout arithmetic (Item Total + Tax = Grand Total) and end-to-end transaction completion across 4 Page Objects.</div></div>
           </div>
           <div class="assertions-title">Verified Assertions (5)</div>
-          <ul class="assertions"><li><span class="chk">&#10004;</span><span>Cart badge updates to &#x27;2&#x27; after adding Backpack &amp; Bike Light</span></li><li><span class="chk">&#10004;</span><span>Item subtotal equals exact sum $39.98 ($29.99 + $9.99)</span></li><li><span class="chk">&#10004;</span><span>Calculated total matches Item Total + Tax ($43.18)</span></li><li><span class="chk">&#10004;</span><span>Order completes with confirmation &#x27;Thank you for your order!&#x27;</span></li><li><span class="chk">&#10004;</span><span>3-Framework POM Parity Verified: Playwright (2451 ms) · Selenium (3094 ms) · Robot (7030 ms)</span></li></ul>
+          <ul class="assertions"><li><span class="chk">&#10004;</span><span>Cart badge updates to &#x27;2&#x27; after adding Backpack &amp; Bike Light</span></li><li><span class="chk">&#10004;</span><span>Item subtotal equals exact sum $39.98 ($29.99 + $9.99)</span></li><li><span class="chk">&#10004;</span><span>Calculated total matches Item Total + Tax ($43.18)</span></li><li><span class="chk">&#10004;</span><span>Order completes with confirmation &#x27;Thank you for your order!&#x27;</span></li><li><span class="chk">&#10004;</span><span>3-Framework POM Parity Verified: Playwright (1936 ms) · Selenium (2541 ms) · Robot (6744 ms)</span></li></ul>
           <div class="code-grid">
             <div><div class="code-lbl">POM / Framework Coverage</div><pre>Suite: Suite 01 (S01-TC04)
 Engines: Playwright · Selenium · Robot
 Architecture: Page Object Model (POM) &amp; Headless Chromium/Chrome</pre></div>
             <div><div class="code-lbl">Verified DOM / Accessibility Evidence (JSON)</div><pre>{
-  &quot;playwright_ms&quot;: 2451.4,
-  &quot;selenium_ms&quot;: 3094.5,
-  &quot;robot_ms&quot;: 7030.4,
+  &quot;playwright_ms&quot;: 1936.2,
+  &quot;selenium_ms&quot;: 2541.3,
+  &quot;robot_ms&quot;: 6744.1,
   &quot;verified_dom_evidence&quot;: {
     &quot;architecture&quot;: &quot;Page Object Model (4 Page Objects)&quot;,
     &quot;cart_items&quot;: [
@@ -469,7 +470,7 @@ Architecture: Page Object Model (POM) &amp; Headless Chromium/Chrome</pre></div>
       });
     }
     const chart = echarts.init(document.getElementById('suiteChart'));
-    chart.setOption({"tooltip": {"trigger": "axis", "axisPointer": {"type": "shadow"}}, "legend": {"textStyle": {"color": "#cbd5e1", "fontSize": 11}, "top": 0}, "grid": {"left": 26, "right": 26, "top": 48, "bottom": 24, "containLabel": true}, "xAxis": {"type": "category", "data": ["S01-TC01\nSauceDemo Login & ", "S01-TC02\nSauceDemo Locked U", "S01-TC03\nSauceDemo Unauth A", "S01-TC04\nSauceDemo E2E Chec"], "axisLabel": {"color": "#cbd5e1", "fontSize": 10, "interval": 0}, "axisLine": {"lineStyle": {"color": "#334155"}}}, "yAxis": {"type": "value", "name": "ms", "nameGap": 14, "nameTextStyle": {"color": "#94a3b8"}, "axisLabel": {"color": "#94a3b8", "fontSize": 11}, "splitLine": {"lineStyle": {"color": "rgba(51,65,85,.55)"}}}, "series": [{"name": "Playwright", "type": "bar", "data": [2006.9, 1102.8, 2086.8, 2451.4], "itemStyle": {"color": "#38bdf8", "borderRadius": [4, 4, 0, 0]}}, {"name": "Selenium 4", "type": "bar", "data": [1915.3, 2355.6, 1446.3, 3094.5], "itemStyle": {"color": "#2dd4bf", "borderRadius": [4, 4, 0, 0]}}, {"name": "Robot Framework", "type": "bar", "data": [5244.6, 4845.0, 5302.0, 7030.4], "itemStyle": {"color": "#f59e0b", "borderRadius": [4, 4, 0, 0]}}]});
+    chart.setOption({"tooltip": {"trigger": "axis", "axisPointer": {"type": "shadow"}}, "legend": {"textStyle": {"color": "#cbd5e1", "fontSize": 11}, "top": 0}, "grid": {"left": 26, "right": 26, "top": 48, "bottom": 24, "containLabel": true}, "xAxis": {"type": "category", "data": ["S01-TC01\nSauceDemo Login & ", "S01-TC02\nSauceDemo Locked U", "S01-TC03\nSauceDemo Unauth A", "S01-TC04\nSauceDemo E2E Chec"], "axisLabel": {"color": "#cbd5e1", "fontSize": 10, "interval": 0}, "axisLine": {"lineStyle": {"color": "#334155"}}}, "yAxis": {"type": "value", "name": "ms", "nameGap": 14, "nameTextStyle": {"color": "#94a3b8"}, "axisLabel": {"color": "#94a3b8", "fontSize": 11}, "splitLine": {"lineStyle": {"color": "rgba(51,65,85,.55)"}}}, "series": [{"name": "Playwright", "type": "bar", "data": [857.9, 841.5, 819.4, 1936.2], "itemStyle": {"color": "#38bdf8", "borderRadius": [4, 4, 0, 0]}}, {"name": "Selenium 4", "type": "bar", "data": [765.0, 572.2, 386.3, 2541.3], "itemStyle": {"color": "#2dd4bf", "borderRadius": [4, 4, 0, 0]}}, {"name": "Robot Framework", "type": "bar", "data": [5410.1, 4947.4, 4605.0, 6744.1], "itemStyle": {"color": "#f59e0b", "borderRadius": [4, 4, 0, 0]}}]});
     window.addEventListener('resize', () => chart.resize());
   </script>
 </body>

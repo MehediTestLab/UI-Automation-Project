@@ -142,7 +142,8 @@
     .code-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; }
     .code-lbl { font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:6px; }
     pre { background:#090f1d; border:1px solid var(--border); border-radius:12px; padding:13px 15px; overflow-x:auto; font-size:.77rem; color:#e2e8f0; max-height:260px; overflow-y:auto; line-height:1.5; }
-    .suite-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px; }
+    .suite-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    @media (max-width:760px) { .suite-grid { grid-template-columns:1fr; } }
     .suite-card { padding:22px 24px; border-left:5px solid var(--indigo); display:flex; flex-direction:column; gap:14px; }
     .suite-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
     .suite-badge { display:inline-block; font-size:.72rem; font-weight:800; padding:2px 10px; border-radius:999px; border:1px solid var(--indigo); margin-bottom:6px; text-transform:uppercase; }
@@ -189,7 +190,7 @@
           <span><strong>Architecture:</strong> Page Object Model (Playwright, Selenium, Robot)</span>
           <span><strong>Privacy Hygiene:</strong> Public Demo Sites Only (0 PII)</span>
         </div>
-        <span class="num">Generated: 2026-12-22 21:27:05 UTC</span>
+        <span class="num">Generated: 2026-12-25 04:51:57 UTC</span>
       </div>
     </header>
 
@@ -215,7 +216,7 @@
       </div>
       <div class="card kpi-card amber">
         <div class="kpi-top"><span class="kpi-label">Total Scan Time</span><span class="kpi-icon">&#9201;</span></div>
-        <div class="kpi-value num">3991 ms</div>
+        <div class="kpi-value num">5019 ms</div>
         <div class="kpi-foot"><span class="mini-pill">Playwright</span><span class="kpi-hint">Headless</span></div>
       </div></section>
 
@@ -237,12 +238,12 @@
         <div class="bar-list">          <div class="bar-row">
             <div class="bar-label" title="S03-TC01: The Internet (/login) — Section 508 &amp; WCAG 2.1 Level A/AA Audit (axe-core)"><span class="bar-tc">S03-TC01</span><span>The Internet WCAG 2.1 AA</span></div>
             <div class="bar-track"><div class="bar-fill amber" style="width:100.0%;"></div></div>
-            <div class="bar-val num">1996 ms</div>
+            <div class="bar-val num">2510 ms</div>
           </div>
           <div class="bar-row">
             <div class="bar-label" title="S03-TC02: SauceDemo (/) — Section 508 &amp; WCAG 2.1 Level A/AA Audit (axe-core)"><span class="bar-tc">S03-TC02</span><span>SauceDemo WCAG 2.1 AA</span></div>
             <div class="bar-track"><div class="bar-fill amber" style="width:100.0%;"></div></div>
-            <div class="bar-val num">1996 ms</div>
+            <div class="bar-val num">2510 ms</div>
           </div></div>
       </div>
     </section>
@@ -266,7 +267,7 @@
             <span class="test-title">The Internet (/login) — Section 508 &amp; WCAG 2.1 Level A/AA Audit (axe-core)</span>
           </div>
           <div class="test-right">
-            <span class="dur-pill num">Playwright axe-core: 1996ms</span>
+            <span class="dur-pill num">Playwright axe-core: 2510ms</span>
             <span class="status-pill passed">PASSED</span>
             <span class="chevron no-print">&#9660;</span>
           </div>
@@ -276,7 +277,7 @@
             <div class="info-box"><div class="lbl">Target Application</div><div class="val">The Internet</div></div>
             <div class="info-box"><div class="lbl">URL Under Test</div><div class="val mono">https://the-internet.herokuapp.com/login</div></div>
             <div class="info-box"><div class="lbl">Execution Frameworks</div><div class="val">Playwright + Deque axe-core</div></div>
-            <div class="info-box"><div class="lbl">Measured Timing</div><div class="val mono num">Playwright axe-core: 1996ms</div></div>
+            <div class="info-box"><div class="lbl">Measured Timing</div><div class="val mono num">Playwright axe-core: 2510ms</div></div>
           </div>
           <div class="callout-grid">
             <div class="callout blue"><div class="callout-title">What This Test Checks</div><div>Injects Deque axe-core into https://the-internet.herokuapp.com/login to audit WCAG 2.0/2.1 Level A &amp; AA criteria aligned with U.S. Federal Section 508.</div></div>
@@ -314,7 +315,7 @@ Architecture: Page Object Model (POM) &amp; Headless Chromium/Chrome</pre></div>
             <span class="test-title">SauceDemo (/) — Section 508 &amp; WCAG 2.1 Level A/AA Audit (axe-core)</span>
           </div>
           <div class="test-right">
-            <span class="dur-pill num">Playwright axe-core: 1996ms</span>
+            <span class="dur-pill num">Playwright axe-core: 2510ms</span>
             <span class="status-pill passed">PASSED</span>
             <span class="chevron no-print">&#9660;</span>
           </div>
@@ -324,7 +325,7 @@ Architecture: Page Object Model (POM) &amp; Headless Chromium/Chrome</pre></div>
             <div class="info-box"><div class="lbl">Target Application</div><div class="val">SauceDemo</div></div>
             <div class="info-box"><div class="lbl">URL Under Test</div><div class="val mono">https://www.saucedemo.com/</div></div>
             <div class="info-box"><div class="lbl">Execution Frameworks</div><div class="val">Playwright + Deque axe-core</div></div>
-            <div class="info-box"><div class="lbl">Measured Timing</div><div class="val mono num">Playwright axe-core: 1996ms</div></div>
+            <div class="info-box"><div class="lbl">Measured Timing</div><div class="val mono num">Playwright axe-core: 2510ms</div></div>
           </div>
           <div class="callout-grid">
             <div class="callout blue"><div class="callout-title">What This Test Checks</div><div>Injects Deque axe-core into https://www.saucedemo.com/ login portal to verify WCAG 2.1 Level A/AA and Section 508 conformance.</div></div>

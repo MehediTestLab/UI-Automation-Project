@@ -8,7 +8,7 @@
     "url": "https://the-internet.herokuapp.com/login & https://www.saucedemo.com/",
     "category": "ACCESSIBILITY",
     "browser": "Chromium Headless (Playwright Python)",
-    "duration_ms": 3991.2,
+    "duration_ms": 5019.3,
     "description": "Injects Deque's open-source axe-core engine via Playwright to audit both The Internet (/login) and SauceDemo (/) against WCAG 2.0/2.1 Level A & AA criteria aligned with U.S. Federal Section 508.",
     "why_important": "Verifies federal Section 508 & WCAG 2.1 AA compliance (color contrast, ARIA roles, semantic labels, landmarks). Note: Automated scanning covers ~30-50% of technical rules and complements manual screen-reader QA.",
     "assertions": [
@@ -67,6 +67,85 @@
     "error_message": ""
   },
   {
+    "test_id": "TC-09",
+    "name": "DemoQA — Practice Form Validation & Submission Modal (POM)",
+    "short_name": "DemoQA Practice Form",
+    "site_name": "DemoQA",
+    "base_url": "https://demoqa.com",
+    "url": "https://demoqa.com/automation-practice-form",
+    "category": "FORMS",
+    "browser": "Chromium Headless (Playwright Python)",
+    "duration_ms": 5857.8,
+    "description": "Submits an empty Practice Form to confirm HTML5/Bootstrap required-field validation, then populates student details, submits the form, and verifies the confirmation modal table.",
+    "why_important": "Validates both negative client-side required-field constraints and accurate end-to-end form submission rendering across text inputs, radio buttons, checkboxes, and modals.",
+    "assertions": [
+      {
+        "label": "Empty submit triggers 'was-validated' state and blocks submission modal",
+        "passed": true
+      },
+      {
+        "label": "Valid form submission displays 'Thanks for submitting the form' modal",
+        "passed": true
+      },
+      {
+        "label": "Modal table accurately reflects submitted fields (Gender, Mobile, Hobbies & Address)",
+        "passed": true
+      }
+    ],
+    "evidence": {
+      "architecture": "Page Object Model (POM)",
+      "heading": "Practice Form",
+      "modal_title": "Thanks for submitting the form",
+      "validation_triggered": true,
+      "gender": "Male",
+      "hobbies": "Sports",
+      "verified_fields_count": 5
+    },
+    "status": "passed",
+    "error_message": ""
+  },
+  {
+    "test_id": "TC-10",
+    "name": "DemoQA — Web Tables Add, Search & Delete Record (POM)",
+    "short_name": "DemoQA Web Tables CRUD",
+    "site_name": "DemoQA",
+    "base_url": "https://demoqa.com",
+    "url": "https://demoqa.com/webtables",
+    "category": "TABLES",
+    "browser": "Chromium Headless (Playwright Python)",
+    "duration_ms": 4430.8,
+    "description": "Adds a synthetic record via the DemoQA Web Tables modal, filters the table by department to verify the created row, deletes the record, and confirms table count restoration.",
+    "why_important": "Verifies dynamic CRUD table operations, modal form persistence, real-time search filtering, and row deletion state consistency.",
+    "assertions": [
+      {
+        "label": "Adding new record increments table rows from 3 to 4",
+        "passed": true
+      },
+      {
+        "label": "Searching by department filters down to the single newly added row",
+        "passed": true
+      },
+      {
+        "label": "Deleting the filtered record removes it from search results (0 rows)",
+        "passed": true
+      },
+      {
+        "label": "Clearing search restores original table row count (3)",
+        "passed": true
+      }
+    ],
+    "evidence": {
+      "architecture": "Page Object Model (POM)",
+      "initial_row_count": 3,
+      "after_add_row_count": 4,
+      "search_department": "QA Engineering",
+      "filtered_row_count": 1,
+      "final_row_count": 3
+    },
+    "status": "passed",
+    "error_message": ""
+  },
+  {
     "test_id": "TC-01",
     "name": "SauceDemo — Standard User Login & Add to Cart (POM)",
     "short_name": "SauceDemo Login & Cart",
@@ -75,7 +154,7 @@
     "url": "https://www.saucedemo.com/",
     "category": "E-COMMERCE",
     "browser": "Chromium Headless (Playwright Python)",
-    "duration_ms": 2006.9,
+    "duration_ms": 857.9,
     "description": "Uses Page Object Model classes (LoginPage -> InventoryPage -> CartPage) to log in with standard_user, add 'Sauce Labs Backpack' to cart, and verify cart badge and item.",
     "why_important": "Validates the core revenue-critical authentication and add-to-cart e-commerce journey using maintainable Page Object Model abstraction.",
     "assertions": [
@@ -117,7 +196,7 @@
     "url": "https://www.saucedemo.com/",
     "category": "NEGATIVE",
     "browser": "Chromium Headless (Playwright Python)",
-    "duration_ms": 1102.8,
+    "duration_ms": 841.5,
     "description": "Attempts to authenticate with locked_out_user via SauceDemoLoginPage and confirms access is denied while displaying the expected account lock error message.",
     "why_important": "Confirms access-control enforcement and clear user-facing error handling for suspended accounts.",
     "assertions": [
@@ -150,7 +229,7 @@
     "url": "https://www.saucedemo.com/inventory.html",
     "category": "NEGATIVE",
     "browser": "Chromium Headless (Playwright Python)",
-    "duration_ms": 2086.8,
+    "duration_ms": 819.4,
     "description": "Navigates directly to /inventory.html without logging in and confirms the app redirects back to the login page with an explicit authentication-required error.",
     "why_important": "Verifies route-level access control so protected product inventory cannot be bypassed via direct URL.",
     "assertions": [
@@ -188,7 +267,7 @@
     "url": "https://www.saucedemo.com/checkout-complete.html",
     "category": "E-COMMERCE",
     "browser": "Chromium Headless (Playwright Python)",
-    "duration_ms": 2451.4,
+    "duration_ms": 1936.2,
     "description": "Executes full E2E checkout via POM (Login -> Add 2 items -> Cart -> Checkout Info -> Price/Tax calculation validation -> Order Confirmation).",
     "why_important": "Verifies revenue-critical checkout arithmetic (Item Total + Tax = Grand Total) and end-to-end transaction completion across 4 Page Objects.",
     "assertions": [
@@ -232,7 +311,7 @@
     "url": "https://the-internet.herokuapp.com/checkboxes",
     "category": "UI CONTROLS",
     "browser": "Chromium Headless (Playwright Python)",
-    "duration_ms": 1397.2,
+    "duration_ms": 893.8,
     "description": "Navigates to /checkboxes via CheckboxesPage POM, verifies default states (unchecked, checked), toggles both controls, and confirms updated DOM states.",
     "why_important": "Verifies interactive form input handling and reliable DOM state assertions.",
     "assertions": [
@@ -267,7 +346,7 @@
     "url": "https://the-internet.herokuapp.com/dynamic_loading/2",
     "category": "DYNAMIC UI",
     "browser": "Chromium Headless (Playwright Python)",
-    "duration_ms": 6532.9,
+    "duration_ms": 5846.8,
     "description": "Clicks Start on /dynamic_loading/2 via DynamicLoadingPage POM and uses auto-waiting assertions to verify the asynchronously rendered 'Hello World!' heading.",
     "why_important": "Demonstrates flake-free asynchronous UI synchronization without hardcoded sleep delays.",
     "assertions": [
@@ -301,7 +380,7 @@
     "url": "https://the-internet.herokuapp.com/login",
     "category": "NEGATIVE",
     "browser": "Chromium Headless (Playwright Python)",
-    "duration_ms": 2592.0,
+    "duration_ms": 1418.3,
     "description": "Submits invalid username and password credentials on /login via FormAuthPage POM and confirms the user remains on the login page with the expected error flash banner.",
     "why_important": "Confirms server-side credential rejection and clear error feedback against unauthorized login attempts.",
     "assertions": [
